@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "一篇中文长文（题目自拟，800 字左右）的排版微调前后对比：字号阶梯、行高、字距、行长、对齐。文章用虚构专栏「知远评论 · 人机之间」第 42 期《当算法开始替我们记住》（作者林知远），读者是关注科技与社会议题的普通读者、手机与桌面各半；初稿直接套浏览器默认样式，要求按技能流程先评估再建立字阶与中文排版参数，最后用计算值核对。",
+  "basis": [
+    "「Are we using invisible defaults? (Inter, Roboto, Arial, Open Sans, system defaults)」（Assess · Font choices）→ 页面 01 节问题清单第 1 条据此判定初稿字体是「看不见的默认值」（Times/宋体，未做过选择），02 节改为显式选择的衬线族 + 无衬线元信息。",
+    "「Are font sizes too close together? (14px, 15px, 16px = muddy hierarchy)」与「5 sizes cover most needs」（倍率取技能所列 1.25、1.333、1.5 中的一致比例，本例用 1.333）→ 01 节第 2 条把 20/17/16/14 四档判为泥泞层级；02/03 节建立 1.333 倍率、7 级、带语义名的字阶。",
+    "「Ensure body text is at least 16px / 1rem」（NEVER 列表「Set body text below 16px」）→ 01 节第 3 条指出初稿 14 px 低于下限；正文定为 17 px，04 节验证表标「≥ 16 px ✓」。",
+    "「Are line lengths comfortable? (45-75 characters ideal)」→ 01 节第 5 条把通栏约 74 汉字/行判为行长失控；02 节设 --measure-body: 36em，04 节按汉字宽度换算 ≈72 个西文字符核对落在区间内。",
+    "「Use semantic token names (`--text-body`, `--text-heading`), not value names (`--font-16`)」→ 02 节代码区与 .after 的 CSS 全部用 --text-caption/--text-secondary/--text-body/--text-display 等语义令牌，无一处按数值命名。"
+  ],
+  "notes": "案例页由上一轮执行产出、执行过程记录未保留；以下是对照 SKILL.md 复核出的事实与偏差。核对所用的原文就是本页展示的 skills.sh 版本（全文完整），内容对应仓库 .claude/skills/typeset/SKILL.md 的打包版，案例页引用与它逐字吻合；仓库里另有 skill/SKILL.src.md + skill/reference/typeset.md 的新架构版本，内容不同，没有采用。偏差：(1) 打包版 MANDATORY PREPARATION 要求先 Invoke /frontend-design 并遵循其 Context Gathering Protocol、无上下文时必须先跑 /teach-impeccable，案例页无任何执行记录，页脚自述「impeccable 启动器无法运行，上下文按 SKILL.md 手工补齐」——前置协议未真实执行，页首载体/读者/字体/宽度四项为手工代拟。(2) 中文正文行高取 1.85，超出技能给出的 looser for body (1.5-1.7)，页面自述为针对中文的调整。(3) 行长用 36em 按汉字宽度换算成约 72 个西文字符来满足 45-75 characters ideal，而非技能建议的 max-width: 65ch。(4) 问题清单第 8 条引用的「Pick either space between paragraphs OR first-line indentation. Never both.」（标注 Reference · Paragraph rhythm）在现行仓库的 typeset SKILL.md、frontend-design SKILL.md 及 typography/spatial 参考中均未找到逐字来源（规则本身被执行：只留段距、删除缩进）。(5) Verify 要求的 Performance（字体加载策略）页面未涉及；200% 缩放、真实浏览器换行、macOS/Android 字形均由页面在「未验证」注记中如实承认未跑。04 节对比度数值页面声称按计算值核对，因无过程记录无法证实其计算方式。品牌「知远评论」「人机之间」、作者林知远与文中「1.8 秒」等数据均为虚构。",
+  "limits": "前置的 frontend-design 技能与 Context Gathering Protocol 未真实运行（按页脚自述为启动器不可用后手工补齐上下文），浏览器内的渲染与缩放验证也未执行。"
+}

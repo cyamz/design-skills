@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 · ai-image-generation（RunComfy CLI） · 晨野咖啡产地故事插图</title>
+<style>
+  :root{--paper:#F4F1EA;--paper2:#ECE7DC;--paper3:#E3DDD0;--ink:#15130F;--ink2:#4A453C;--ink3:#7A736A;--line:rgba(21,19,15,.14);--line2:rgba(21,19,15,.32);--accent:#1F4FD8;--serif:Georgia,"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;--sans:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"Cascadia Code",Consolas,"SF Mono",Menlo,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans)}
+  .notice{background:var(--paper2);color:var(--ink3);font-size:12px;line-height:1.6;padding:7px 24px;border-bottom:1px solid var(--line)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px 72px}
+  header{padding:40px 0 24px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.08em;color:var(--ink3);margin:0 0 10px;text-transform:uppercase}
+  h1{font:600 34px/1.25 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
+  .lede{font-size:16px;color:var(--ink2);margin:0;max-width:800px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12px;padding:3px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2)}
+  .tag.acc{border-color:var(--accent);color:var(--accent)}
+  .tag.warn{border-color:#B5743A;color:#8A4B16}
+  section{margin-top:40px}
+  h2{font:600 21px/1.3 var(--serif);margin:0 0 12px}
+  h3{font:600 15px/1.4 var(--sans);margin:20px 0 8px}
+  p{margin:0 0 12px}
+  .muted{color:var(--ink3)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 12px}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font-weight:600;color:var(--ink3);font-size:12px;letter-spacing:.04em}
+  td:first-child{white-space:nowrap;font-weight:600}
+  code{font:13px var(--mono);background:var(--paper2);padding:1px 5px;border-radius:3px}
+  pre{position:relative;background:#1C1A16;color:#EDE8DF;padding:18px 20px;border-radius:6px;font:12.5px/1.65 var(--mono);white-space:pre-wrap;word-break:break-word;margin:0}
+  .codeblock{margin:10px 0 16px}
+  .codehead{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--ink3);margin-bottom:6px}
+  .copy{font:12px var(--sans);background:var(--paper2);border:1px solid var(--line2);border-radius:4px;padding:3px 10px;cursor:pointer;color:var(--ink)}
+  .copy:hover{background:var(--paper3)}
+  .frame{position:relative;aspect-ratio:3/2;border:1.5px dashed var(--line2);border-radius:6px;background:var(--paper2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:var(--ink3);font-size:13px;margin:12px 0 8px;max-width:720px}
+  .frame b{font:600 15px var(--serif);color:var(--ink2)}
+  .basis{counter-reset:b;list-style:none;padding:0;margin:0}
+  .basis li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--line);font-size:14px}
+  .basis li::before{counter-increment:b;content:counter(b);position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 12px/24px var(--sans);text-align:center}
+  .note{background:var(--paper2);border-left:3px solid var(--accent);padding:12px 16px;border-radius:0 6px 6px 0;font-size:13.5px;color:var(--ink2)}
+  .note ul{margin:6px 0 0;padding-left:18px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:860px){.two{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+
+<style data-atlas-narrow>
+/* 图谱窄屏适配（视口不超过 480px 时生效）：网格允许收缩、长串折行、代码块与表格在自身内横向滚动。更宽的屏幕上呈现不变。 */
+@media (max-width:480px){
+*,*::before,*::after{min-width:0}
+body{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+td pre,th pre{white-space:pre-wrap;overflow-x:visible}
+/* 表格保留舒适列宽（自然宽度，最宽 560px），放不下时在上一级容器里横向滚动，而不是把列压到只剩一个字 */
+:has(> table){overflow-x:auto}
+table{display:table;width:max-content;max-width:max(560px,100%);min-width:100%}
+img,video,canvas{max-width:100%;height:auto}
+svg[viewBox]{max-width:100%;height:auto}
+.two{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="notice">产出依据：ai-image-generation（RunComfy CLI 图像路由） · 需求：为云南保山的小批量烘焙品牌「晨野咖啡」生成一张产地故事插图，用在品牌故事页与包装内</div>
+<div class="wrap">
+<header>
+  <p class="kicker">真实案例 · 图像类 · 提示词 + 调用代码（成图为 Nano Banana 替代出图）</p>
+  <h1>产地故事插图：晨野咖啡 · 保山清晨</h1>
+  <p class="lede">ai-image-generation 技能不做「一个模型打天下」，而是先按意图在 11+ 个模型里选路由，再给出该模型 schema 对应的 <code>runcomfy run</code> 命令。本例：单张、无图内文字的纪实插画 → t2i Route 1「FLUX 2 Klein 9B」，25 步终稿，1536×1024。RunComfy 命令没有执行（无账号、CLI 不支持 Windows），成图由 Nano Banana（Gemini 网页版）按本页提示词替代生成，见「生成结果」。</p>
+  <div class="tags"><span class="tag acc">image 类</span><span class="tag">模型：blackforestlabs/flux-2-klein/9b/text-to-image</span><span class="tag">steps 25 · 1536×1024</span><span class="tag warn">RunComfy 未调用</span><span class="tag">成图：Nano Banana 替代 · 2026-12-10</span></div>
+</header>
+
+<section>
+  <h2>需求</h2>
+  <p>为云南保山的小批量烘焙品牌「晨野咖啡」生成一张产地故事插图，用在品牌故事页与包装内页。要讲的场景是「清晨的雾气里，一位咖农背着竹篓走过结满红果的咖啡树」。风格要温暖、有纪实插画感，不要文字，不要正脸。</p>
+</section>
+
+<section>
+  <h2>第一步：按意图选路由</h2>
+  <table>
+    <thead><tr><th>候选</th><th>SKILL.md 对它的定位</th><th>本例取舍</th></tr></thead>
+    <tbody>
+      <tr><td>FLUX 2 Klein 9B<br><span class="muted">t2i Route 1（默认）</span></td><td>Step-distilled，4–25 步，强 photoreal + illustration 全能款；「Pick for: intent unclear, fast iteration, multi-ref styling, general-purpose」。图内文字是弱项。</td><td><b>选用。</b>单张、无文字的插画正落在它的强项；也是技能的默认路由。</td></tr>
+      <tr><td>Dreamina 4-0</td><td>ByteDance illustration / concept-art lean，stylized characters；适合概念艺术、插画主视觉。</td><td>备选。风格更「概念化」，本例要的是克制的纪实感，默认路由已足够。</td></tr>
+      <tr><td>GPT Image 2<br><span class="muted">Route 2</span></td><td>图内文字最强（日文假名、西里尔、阿拉伯文），版式指令遵循好。</td><td>不选。本例明确「不要文字」。</td></tr>
+      <tr><td>Nano Banana 2<br><span class="muted">Route 3</span></td><td>Flash 级延迟，适合快速迭代与 4 张一批的灵感轮。</td><td>不选。本例是单张终稿，不需要批量。</td></tr>
+      <tr><td>Seedream 5 Lite / 4-5<br><span class="muted">Route 4</span></td><td>写实人像、产品、东亚审美。</td><td>不选。本例是插画，不是摄影人像。</td></tr>
+    </tbody>
+  </table>
+  <h3>Route 1 的参数（Schema 原文 → 本例取值）</h3>
+  <table>
+    <thead><tr><th>字段</th><th>类型 / 默认</th><th>SKILL.md 说明</th><th>本例</th></tr></thead>
+    <tbody>
+      <tr><td><code>prompt</code></td><td>string，必填</td><td>约 512 token 以内，更长会劣化；subject-first declarative</td><td>见下方提示词，约 110 词</td></tr>
+      <tr><td><code>steps</code></td><td>int，默认 25（9B）</td><td>4–8 步够做灵感，约 25 步做终稿，超过 25 收益很小</td><td><code>25</code>（终稿）</td></tr>
+      <tr><td><code>width</code></td><td>int，默认 1024</td><td>常见 512–1536，总量最大约 2K，画幅上限 16:9</td><td><code>1536</code></td></tr>
+      <tr><td><code>height</code></td><td>int，默认 1024</td><td>与 width 的画幅意图匹配</td><td><code>1024</code>（3:2 横图，适配故事页）</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>第二步：提示词（subject first → scene → modifiers）</h2>
+  <div class="codeblock">
+    <div class="codehead"><span>写入 --input 的 prompt 字段 · 无图内文字</span><button class="copy" type="button">复制</button></div>
+<pre>A coffee farmer in a worn indigo jacket and a woven straw hat, seen from behind, walking along a narrow red-earth path between rows of coffee trees heavy with ripe red cherries, a wicker basket slung over one shoulder. Baoshan, Yunnan highlands at dawn, soft mist drifting through the valley, low golden sunlight filtering through wet leaves, distant blue-green ridges fading into haze. Warm editorial illustration with gouache-like texture, muted earthy palette of moss green, cherry red, ochre and cream, gentle brush edges, restrained contrast, quiet documentary mood, figures rendered as simple illustrated shapes without facial detail. No text, no logos, no visible faces, no photoreal people.</pre>
+  </div>
+  <p class="muted">结构对照：第一句主体（咖农、背影、竹篓），第二句场景（保山、清晨、雾、光线），第三句风格修饰（水粉质感、土色系、克制对比），最后排除项（无文字、无 logo、无正脸）。实际出图时把这段提示词原样发给 Nano Banana（Gemini 网页版），并在末尾补了一行「Aspect ratio: 3:2, landscape.」，见下一节的说明。</p>
+</section>
+
+<section>
+  <h2>第三步：统一调用代码</h2>
+  <p>技能所有路由的调用形式都一样：<code>runcomfy run &lt;endpoint&gt; --input '{…}' --output-dir &lt;dir&gt;</code>。下面是本例填好的版本，以及操作者需要先完成一次的前置步骤。</p>
+  <div class="codeblock">
+    <div class="codehead"><span>bash · 前置（操作者执行一次）</span><button class="copy" type="button">复制</button></div>
+<pre># 安装（二选一）。注意：@runcomfy/cli@0.2.0 的 os 字段只有 darwin/linux，Windows 原生会报 EBADPLATFORM，需在 WSL2 / macOS / Linux 里运行
+npm i -g @runcomfy/cli
+npx -y @runcomfy/cli --version
+
+# 登录：交互式打开浏览器，或在 CI / 容器里用 token
+runcomfy login
+export RUNCOMFY_TOKEN=&lt;token-from-runcomfy.com/profile&gt;</pre>
+  </div>
+  <div class="codeblock">
+    <div class="codehead"><span>bash · 生成：FLUX 2 Klein 9B，25 步终稿，1536×1024</span><button class="copy" type="button">复制</button></div>
+<pre>runcomfy run blackforestlabs/flux-2-klein/9b/text-to-image \
+  --input '{
+    "prompt": "A coffee farmer in a worn indigo jacket and a woven straw hat, seen from behind, walking along a narrow red-earth path between rows of coffee trees heavy with ripe red cherries, a wicker basket slung over one shoulder. Baoshan, Yunnan highlands at dawn, soft mist drifting through the valley, low golden sunlight filtering through wet leaves, distant blue-green ridges fading into haze. Warm editorial illustration with gouache-like texture, muted earthy palette of moss green, cherry red, ochre and cream, gentle brush edges, restrained contrast, quiet documentary mood, figures rendered as simple illustrated shapes without facial detail. No text, no logos, no visible faces, no photoreal people.",
+    "steps": 25,
+    "width": 1536,
+    "height": 1024
+  }' \
+  --output-dir ./out/chenye-origin
+
+# 预期：CLI 轮询完成后，把生成结果下载到 ./out/chenye-origin/</pre>
+  </div>
+  <p class="muted">这条命令按 SKILL.md 构造、保持可执行形态，但没有运行：执行环境没有 RunComfy 账号与 RUNCOMFY_TOKEN，CLI 也装不上（见「偏差与说明」）。2026-12-10 实际出图走的是 Nano Banana（Gemini 网页版），发送的提示词 = 上面 JSON 里的 prompt 原文，末尾以空行补一行「Aspect ratio: 3:2, landscape.」——网页版的宽高比下拉没有 3:2，原命令用 width/height 表达的画幅意图改由提示词承担。</p>
+  <h3>退出码判读（SKILL.md「Exit codes」）</h3>
+  <table>
+    <thead><tr><th>code</th><th>含义</th><th>处理</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>成功</td><td>到 --output-dir 取图</td></tr>
+      <tr><td>64 / 65</td><td>CLI 参数错误 / 输入 JSON 不符合 schema</td><td>核对 endpoint 名与字段名、取值范围</td></tr>
+      <tr><td>69 / 75</td><td>上游 5xx / 可重试的超时与 429</td><td>稍后重试；75 可直接重跑</td></tr>
+      <tr><td>77</td><td>未登录或 token 被拒</td><td>重新 runcomfy login 或更新 RUNCOMFY_TOKEN</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>生成结果</h2>
+  <div class="two">
+    <div>
+      <img src="../assets/examples/gencraft-labs-skills-ai-image-generation.jpg" alt="生成结果：水粉质感插画，一位戴竹编斗笠、穿靛蓝外套的咖农背对观者，斜挎竹篮沿红土小路走过结满红果的咖啡树，远处山脊在晨雾中渐淡成蓝绿色" width="2496" height="1664" loading="lazy" style="max-width:100%;height:auto;border:1px solid var(--line2);border-radius:6px">
+      <p class="muted">Nano Banana 生成 · 2026-12-10 · 2496 × 1664</p>
+    </div>
+    <div>
+      <p>横构图：一条红土小路从画面左下伸向中景，两侧是结满红果的咖啡树，湿叶上有细碎的晨光。画面中心偏左是一位背对观者的咖农，靛蓝外套、竹编斗笠、肩上竹篓，人物只用简洁的插画块面表现，没有五官。远处保山的山脊在雾里逐层变淡成蓝绿色，天空留出浅暖的雾白。</p>
+      <p>质感是水粉般的温和笔触，色板限定在苔绿、樱桃红、赭石与奶油色，对比克制；没有文字、没有 logo、没有正脸。</p>
+      <p class="muted">对照上面的画面描述：背影人物、红土路、红果咖啡树、雾中蓝绿色山脊与水粉笔触都已呈现，画内无文字、无正脸；成图由 Nano Banana 网页版按本页提示词生成，非 RunComfy / FLUX 2 Klein 9B 的产出。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>依据：哪些决定直接来自 SKILL.md</h2>
+  <ol class="basis">
+    <li><b>路由选择</b>——「Pick the right model for the user's intent」：单张、无图内文字的插画 → t2i Route 1 FLUX 2 Klein 9B（默认全能款）；不需要文字所以不选 Route 2 GPT Image 2。</li>
+    <li><b>参数取值</b>——Route 1 Schema：prompt ≤ ~512 token、steps 默认 25、width/height 默认 1024 且常见 512–1536、画幅上限 16:9 → 取 25 步、1536×1024。</li>
+    <li><b>提示词结构</b>——Prompting tips「Subject first, scene second, modifiers last」「~25 for polish」→ 主体 → 场景 → 风格修饰的顺序，25 步做终稿。</li>
+    <li><b>调用形式</b>——Invoke 示例 <code>runcomfy run &lt;endpoint&gt; --input '{…}' --output-dir ./out</code>，页面代码保持同样结构。</li>
+    <li><b>运行判读</b>——「How it works」与「Exit codes」：CLI 负责请求、轮询与下载；页面列出退出码以便复跑时定位。</li>
+  </ol>
+</section>
+
+<section>
+  <h2>偏差与说明</h2>
+  <div class="note">
+    <b>RunComfy 命令未执行，成图由 Nano Banana 替代生成。</b>执行环境没有 RunComfy 账号与 RUNCOMFY_TOKEN，按 SKILL.md 的 Schema 写出的命令保持可执行形态但没有运行，技能指定的 FLUX 2 Klein 9B 没有跑。2026-12-10 改用 Nano Banana（Google Gemini 网页版图片生成，gemini.google.com/image，页面提示「正在使用 Nano Banana 3 生成图片」）把本页提示词发送出图，生成后用页面下载按钮取回全尺寸 JPEG，存为 assets/examples/gencraft-labs-skills-ai-image-generation.jpg（2496 × 1664）。
+    <ul>
+      <li><b>替代出图。</b>技能指定的 RunComfy CLI 与 FLUX 2 Klein 9B 均未运行，成图不是 RunComfy 的产出；出图工具是 Nano Banana（Gemini 网页版），发送的是与本页相同的提示词。</li>
+      <li><b>画幅补行。</b>Nano Banana 网页版的宽高比下拉只有 16:9 / 4:3 / 3:4 / 9:16 / 1:1，没有 3:2；原命令的画幅意图用 1536×1024 表达，改走网页版时在提示词末尾以空行补了一行「Aspect ratio: 3:2, landscape.」实现 3:2，成图 2496×1664 即 3:2。</li>
+      <li><b>平台限制（已实测）。</b>在执行环境里运行 <code>npx -y @runcomfy/cli --version</code>，npm 返回 <code>EBADPLATFORM</code>：@runcomfy/cli@0.2.0 声明的操作系统只有 darwin / linux，Windows 原生无法安装，需要在 WSL2、macOS 或 Linux 中执行。</li>
+      <li><b>模型取舍。</b>考虑过 Dreamina 4-0（illustration / concept-art lean），但 SKILL.md 把 FLUX 2 Klein 9B 定为默认全能款，本例也不依赖风格化角色，所以保留默认路由。</li>
+      <li><b>尺寸取舍。</b>用 1536×1024 而非默认 1024×1024，因为用途是故事页横图；SKILL.md 允许 512–1536。</li>
+      <li><b>排除项。</b>prompt 末尾的 no text / no logos / no visible faces / no photoreal people 对应需求里的「不要文字、不要正脸」。</li>
+    </ul>
+  </div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var pre=btn.closest('.codeblock').querySelector('pre');
+    var t=pre.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制'},1500)});}
+    else{btn.textContent='请手动选择复制';}
+  });
+});
+</script>
+</body>
+</html>

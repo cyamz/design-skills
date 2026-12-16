@@ -1,0 +1,153 @@
+{
+  "group": "typecolor",
+  "skills": [
+    {
+      "slug": "anthropics/skills@theme-factory", "installs": 112300, "tier": "core",
+      "tags": ["主题", "变体", "配色"],
+      "summary": "从一个基础主题派生出多套变体（明暗、品牌色、密度），保持令牌关系不变。",
+      "whenToUse": ["一个产品要出多个品牌色版本", "需要成套的明暗主题"]
+    },
+    {
+      "slug": "pbakaus/impeccable@colorize", "installs": 80900, "tier": "core",
+      "tags": ["配色", "调整"],
+      "summary": "在保留结构的前提下重新配色，支持指定气质（温暖 / 冷静 / 编辑感）。",
+      "whenToUse": ["版式没问题但颜色不对", "想快速看几种配色方向"]
+    },
+    {
+      "slug": "pbakaus/impeccable@typeset", "installs": 64700, "tier": "core",
+      "tags": ["排版", "字距", "行长"],
+      "summary": "排版微调：字号阶梯、行高、字距、行长与对齐。",
+      "whenToUse": ["文字看起来「挤」或「散」", "中英混排不协调"]
+    },
+    {
+      "slug": "jakubkrehel/skills@better-typography", "installs": 52400, "tier": "core",
+      "tags": ["字体", "层级", "中文"],
+      "summary": "建立可用的字体层级与中文排版参数。",
+      "whenToUse": ["从零定字号阶梯", "中文正文阅读体验差"]
+    },
+    {
+      "slug": "jakubkrehel/skills@better-colors", "installs": 48500, "tier": "core",
+      "tags": ["配色", "对比度"],
+      "summary": "配色方法：以对比度和用途定义颜色，而不是凭感觉挑色。",
+      "whenToUse": ["色板看起来「脏」或「飘」", "需要通过无障碍对比度"]
+    },
+    {
+      "slug": "wondelai/skills@web-typography", "installs": 10900, "tier": "recommended",
+      "tags": ["Web 排版"],
+      "summary": "Web 排版规则。"
+    },
+    {
+      "slug": "iart-ai/kinetic-typography-skills@kinetic-typography", "installs": 8300, "tier": "recommended",
+      "tags": ["动态字体"],
+      "summary": "动态字体设计。"
+    },
+    {
+      "slug": "jakubkrehel/oklch-skill@oklch-skill", "installs": 5600, "tier": "recommended",
+      "tags": ["OKLCH", "色彩空间"],
+      "summary": "用 OKLCH 空间生成感知均匀的色阶。"
+    },
+    {
+      "slug": "bencium/bencium-marketplace@ui-typography", "installs": 4400, "tier": "recommended",
+      "tags": ["UI 排版"],
+      "summary": "界面排版规则。"
+    },
+    {
+      "slug": "jezweb/claude-skills@color-palette", "installs": 3700, "tier": "recommended",
+      "tags": ["调色板"],
+      "summary": "生成调色板。"
+    },
+    {
+      "slug": "bergside/awesome-design-skills@clean", "installs": 3500, "tier": "recommended",
+      "tags": ["风格包", "清透"],
+      "summary": "清透风格包。"
+    },
+    {
+      "slug": "meodai/skill.color-expert@color-expert", "installs": 3500, "tier": "recommended",
+      "tags": ["色彩专家"],
+      "summary": "色彩理论与配色建议。"
+    },
+    {
+      "slug": "owl-listener/designer-skills@typography-scale", "installs": 3400, "tier": "recommended",
+      "tags": ["字号阶梯"],
+      "summary": "字号阶梯与比例。"
+    },
+    {
+      "slug": "owl-listener/designer-skills@color-system", "installs": 3300, "tier": "recommended",
+      "tags": ["色彩系统"],
+      "summary": "建立色彩系统。"
+    },
+    {
+      "slug": "bergside/awesome-design-skills@sleek", "installs": 3300, "tier": "recommended",
+      "tags": ["风格包", "流线"],
+      "summary": "流线风格包。"
+    },
+    {
+      "slug": "owl-listener/designer-skills@dark-mode-design", "installs": 3200, "tier": "recommended",
+      "tags": ["暗色模式"],
+      "summary": "暗色模式设计原则。"
+    },
+    {
+      "slug": "bergside/awesome-design-skills@friendly", "installs": 3200, "tier": "recommended",
+      "tags": ["风格包", "亲和"],
+      "summary": "亲和风格包。"
+    },
+    {
+      "slug": "bergside/awesome-design-skills@vintage", "installs": 3200, "tier": "recommended",
+      "tags": ["风格包", "复古"],
+      "summary": "复古风格包。"
+    },
+    {
+      "slug": "bergside/awesome-design-skills@fantasy", "installs": 3200, "tier": "recommended",
+      "tags": ["风格包", "奇幻"],
+      "summary": "奇幻风格包。"
+    },
+    {
+      "slug": "owl-listener/designer-skills@critique-typography", "installs": 2800, "tier": "recommended",
+      "tags": ["排版评审"],
+      "summary": "排版批评。"
+    },
+    {
+      "slug": "owl-listener/designer-skills@theming-system", "installs": 2800, "tier": "recommended",
+      "tags": ["主题系统"],
+      "summary": "主题系统搭建。"
+    },
+    {
+      "slug": "bergside/typeui@typeui-fundamentals", "installs": 2600, "tier": "recommended",
+      "tags": ["字体基础"],
+      "summary": "字体基础。"
+    },
+    {
+      "slug": "layerai/skills@layer-typography", "installs": 2300, "tier": "recommended",
+      "tags": ["排版", "视频"],
+      "summary": "视频中的排版。"
+    },
+    {
+      "slug": "dembrandt/dembrandt-skills@algorithmic-color-palette", "installs": 1300, "tier": "recommended",
+      "tags": ["算法配色"],
+      "summary": "算法生成调色板。"
+    },
+    {
+      "slug": "dembrandt/dembrandt-skills@color-mode-and-theme", "installs": 1300, "tier": "recommended",
+      "tags": ["明暗主题"],
+      "summary": "明暗模式与主题。"
+    },
+    {
+      "slug": "onewave-ai/claude-skills@color-palette-extractor", "installs": 712, "tier": "longtail", "tags": ["提取调色板"], "summary": "从图片提取调色板。"
+    },
+    {
+      "slug": "curiositech/some_claude_skills@color-theory-palette-harmony-expert", "installs": 489, "tier": "longtail", "tags": ["色彩理论"], "summary": "色彩理论与和谐配色。"
+    },
+    {
+      "slug": "arnavpuri/designskills@color-palette", "installs": 255, "tier": "longtail", "tags": ["调色板"], "summary": "调色板设计。"
+    },
+    {
+      "slug": "gnurio/refactoring-ui-plugin@build-color-palette", "installs": 252, "tier": "longtail", "tags": ["调色板"], "summary": "构建调色板。"
+    },
+    {
+      "slug": "syncfusion/wpf-ui-components-skills@syncfusion-wpf-color-palette", "installs": 179, "tier": "longtail", "tags": ["WPF", "组件"], "summary": "WPF 调色板组件。"
+    },
+    {
+      "slug": "syncfusion/wpf-ui-components-skills@syncfusion-wpf-color-picker-palette", "installs": 174, "tier": "longtail", "tags": ["WPF", "组件"], "summary": "WPF 取色器组件。"
+    }
+  ]
+}

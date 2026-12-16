@@ -1,0 +1,19 @@
+{
+  "lead": "按固定 01–08 结构把品牌策略转成设计师能直接开工的视觉识别 brief",
+  "howItWorks": [
+    "先查 .agents/brand-context.md：存在则先读，只补问未覆盖的信息。",
+    "缺上下文时向用户问 8 个问题：品牌与品类、个性（3–5 个词）、受众、定位、语气、参考品牌、必须避免的元素、使用场景。",
+    "按固定顺序产出 8 节 brief：01 策略陈述（3–4 句）、02 logo 方向（含 3 个真实 logo 参考）、03 色板、04 字体、05 图像与摄影、06 图标与插画、07 设计原则（3–4 条）、08 品牌触点（4–5 个）。",
+    "每节有规定小项：色板须含主色 hex、2–3 个辅色与角色、色彩性格、使用规则、色板类型；字体须含主/次字体、性格与 Headlines / Subheads / Body / Labels 层级。",
+    "硬性格式：写给没见过品牌的设计师，要具体到可执行，引用真实品牌、真实字体、真实颜色。"
+  ],
+  "deps": "依赖：无脚本、无外部 API、无 MCP；纯提示词技能（正文中 Fraunces / Inter 只是建议字体，不随技能分发）。",
+  "notFor": [
+    "还没有品牌策略时：本技能只做「策略→视觉」的转译，应先用同仓库的 brand-strategy 产出策略再进来",
+    "需要完整品牌规范手册时：产出是给设计师的开工 brief，不是 brand-guidelines 式的使用标准文档"
+  ],
+  "quotes": [
+    "Your job is to translate brand strategy into a clear, actionable visual identity brief that a designer can execute from.",
+    "Be specific — \"clean and modern\" means nothing. \"Helvetica-weight, tight kerning, no decorative elements\" means something"
+  ]
+}

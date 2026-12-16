@@ -1,0 +1,19 @@
+{
+  "lead": "把 HTML 合成变成可翻页、可分支、带演讲备注的现场演示",
+  "howItWorks": [
+    "幻灯片就是普通 HyperFrames 合成，外加一份声明哪些 scene 是幻灯片、彼此如何连接的 JSON island。",
+    "每页是顶层 scene（data-composition-id / start / duration / label / width / height），没有包裹全部页面的 master root。",
+    "island 每个 composition 一份，写在 HTML 顶部，不由脚本生成，present 会静态读取它。",
+    "fragments 用绝对时间轴时间（与 data-start 同一时钟）；导航只 seek 不 play，每个停顿状态都要能被直接定位。",
+    "分支页只出现在 slideSequences；热区 target 指向 sequence id，region 为百分比框，返回会回到发起热区的那一页。"
+  ],
+  "deps": "依赖：HyperFrames CLI（npx hyperframes check / present / snapshot）、GSAP；不需要外部 API。",
+  "notFor": [
+    "需要输出线性 MP4 的场景（render 只保留第一页并静默截断）",
+    "单页海报或纯静态版式，不需要翻页与分支"
+  ],
+  "quotes": [
+    "A slideshow is a normal composition (the /hyperframes contract applies) plus one JSON island that says which scenes are slides and how they connect.",
+    "Never render a deck to MP4: render keeps only the first scene and truncates silently."
+  ]
+}

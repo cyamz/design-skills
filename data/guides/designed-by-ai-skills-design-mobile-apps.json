@@ -1,0 +1,19 @@
+{
+  "lead": "把移动端设计走成 Sleek 的接口调用序列：授权、建项目、发消息、截图、取码",
+  "howItWorks": [
+    "前置 API Key：没有 SLEEK_API_KEY 时走设备授权——POST /api/v1/device/start 拿 verificationUrl 和 userCode 给用户确认，按 interval 轮询 device/poll，approved 后的 key 只在首次读取时交付；也可让用户去 sleek.design/agents/setup 建好粘贴回来。免费账户约够一次设计运行的体验额度，持续使用要 Pro 以上。",
+    "设计阶段：POST /api/v1/projects 建项目（项目数受套餐限制，设计变体默认留在同一项目）；把完整意图作为单条消息发进 chat/messages，用户给过参考或形容词时先自拟一段完整的风格方向（心情、色彩策略逻辑、字体感受、布局哲学、组件风格、图像风格、一两个辨识细节），或改用 references 目录的 referenceId 播种风格，两者不并用。",
+    "轮询与并发：消息异步返回 runId，2 秒起步轮询、10 秒后退到 5 秒、最长 10 分钟，completed/failed 才是终态（failed 也可能带 result，要展示已应用的操作）；同一项目同时只允许一个 run，响应丢失用同一 idempotency-key 重放。",
+    "展示与自查：每次 run 产生 screen_created/screen_updated 都要 POST /api/v1/screenshots 让用户看到 user shot（手机形默认取景，每屏一张＋全项目一张）；判断自己的工作要用 review shot（fullHeight: true，一屏一请求），两类请求并行发出；疑似缺内容先看 fullHeight 与组件 HTML 再下结论。",
+    "实现阶段：要代码时先取组件 HTML 再动手——结构、布局、样式即规范，内容是占位要接真实状态；按 versions[]/activeVersion 选版本，pin block 优先；图标用 Iconify 精确名称（端点不可用时取官方 @iconify-json 数据包）；先推断路由树（同标签栏＝Tab 兄弟、返回箭头＝Stack 子级、浮层＝组件或模态），有输入框的屏做键盘规避，最后按 Definition of done 逐条核对并如实区分哪些平台真跑过。"
+  ],
+  "deps": "依赖：SLEEK_API_KEY（sleek.design REST API；无 Key 时设备授权需要用户批准）；实现阶段需要 Iconify API（api.iconify.design）或官方 @iconify-json/<prefix> npm 数据包；React Native 路线另需 expo-router、react-native-safe-area-context、@expo/vector-icons 或 react-native-svg 等",
+  "notFor": [
+    "非移动端界面或不需要视觉设计产出的任务（纯逻辑、后端、脚本项目）——技能全程围绕手机屏幕的设计生成与实现",
+    "无法完成 Sleek 授权又不愿引导用户配置 Key 的持续设计迭代——免费额度约一次设计运行，持续使用需要 Pro 计划，技能明确要求把付费节点如实告知用户"
+  ],
+  "quotes": [
+    "A user shot is the default render: viewport height, phone-shaped. This is the one you show the user.",
+    "A review shot adds fullHeight: true, one component per request. This is the one you judge your own work against."
+  ]
+}

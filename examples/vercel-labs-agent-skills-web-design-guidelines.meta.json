@@ -1,0 +1,12 @@
+{
+  "medium": "html",
+  "brief": "审计一张「账户设置」表单页：先用 CSS 画一张有典型问题的样稿（头像上传、邮箱与用户名、修改密码、通知开关、删除账号），再按 web-design-guidelines 的规则清单逐条列出问题并注明依据，最后给出修正后的表单，两部分都能看。",
+  "basis": [
+    "SKILL.md「How It Works」：先读技能内置的 references/command.md，再读指定文件，对照全部规则检查，按 file:line 格式输出。页面第二段就是这份原生输出，第三段是带依据的展开版。",
+    "规则文件「Output Format: Group by file. Use file:line format. State issue + location. Skip explanation unless fix non-obvious. No preamble.」：原生输出每条只写位置和一句问题，不写解释；修正方式另放在清单的「修正」小字里。",
+    "规则文件「Forms」与「Anti-patterns (flag these)」：样稿里故意放入禁用缩放、placeholder 代替 label、阻止粘贴、默认 disabled 的提交按钮、顶部横幅式错误、div 开关、点击死区的复选框、立即删除账号等写法，清单里用「反模式」标签标出对应项。",
+    "规则文件「Typography / Locale & i18n / Content & Copy / Hover & Interactive States」：审计不只看无障碍，还覆盖了 \"...\" 与 \"…\"、写死的日期格式、第一人称文案、缺少 hover 状态等细项，所以清单有 22 条而不是只有表单大项。",
+    "SKILL.md「The rules are bundled with this skill… Do not fetch rules from the network」：规则固定到上游 commit 434b7f9，页面上注明了来源与 SHA-256；每条依据都引用规则原文。"
+  ],
+  "notes": "本案例以上游 SKILL.md v1.1.0 为准（它读取内置的 references/command.md、不从网络取规则，与本页「SKILL.md 原文」展示的版本一致），并按它指向的固定 commit 读取规则原文。规则文件里没有显式的对比度条目，样稿提示文字 #999 的对比度问题单独放在「规则清单之外」一节，没有混进 22 条清单。样稿与修正稿是为本案例手写的 HTML 片段（不是真实项目文件），行号由脚本从源码实时计算，与页面上的源码列表一致；交互（提交校验、删除确认对话框、开关）在页面内可操作。性能、水合、暗色模式、触控等章节对这份静态样稿不适用，已在页末如实列出。"
+}

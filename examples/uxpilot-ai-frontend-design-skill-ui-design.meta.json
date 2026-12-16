@@ -1,0 +1,15 @@
+{
+  "medium": "html",
+  "brief": "给自由职业者做一个记账工具的网页界面：使用者是接单制的设计师、写作者和开发者，核心任务是把每笔收入和支出快速记下来、按客户看应收款；需要从「仪表盘总览、按客户的应收款、记一笔」三个屏幕开始。",
+  "basis": [
+    "「Look for the UX Pilot tools: design, get_job, read, import, edit, guide, usually with uxpilot or UX_Pilot in the full name. If they are there, go to step 2.」：第 01 节真实执行——在执行环境工具清单逐一核对，无任何 uxpilot/UX_Pilot 字样工具，结论如实记录。",
+    "「If they are missing, give the user the setup for their agent and stop until they say it is done」：第 01 节按原文给出 Claude Code（claude mcp add --transport http uxpilot https://mcp.uxpilot.net/mcp + /mcp 登录）、Cursor（.cursor/mcp.json 加 mcpServers 配置）与其他 agent（加同一 MCP URL）三套配置方法，加上「登录自动建免费账号/可能需重启/永不在聊天里索要密码或密钥」三句转述，然后按技能规定停下（页面有醒目停机框）。",
+    "「Read before you ask … The brief is a few plain sentences … real content … instead of lorem ipsum」与「Pick selectedType: mobile for phone apps, otherwise desktop」：第 02 节按原文规则预排了 brief 草稿（产品/用户/三屏/各自任务/真实内容/风格方向），selectedType 取 desktop，并明确标注是草稿、尚未发送（第 2 步未执行）。",
+    "「Call design with action: \"agent\" and the brief as prompt. Leave tier out … The first call does not start anything: it returns a summary and a confirmationToken … Poll get_job every 5 to 10 seconds」：第 03 节路 A 按原文完整预排了工具调用序列（design → confirmationToken → 征得同意后 confirmed:true → designUrl → get_job 轮询），路 B 按原文预排 guide(topic:\"small-steps\") → import(kind:\"html\") → edit(action:\"patch\")；全部标注「未执行」。",
+    "「Fix the problems get_job or read with kind: \"checks\" report (contrast, clipped text, small touch targets) before you call the design done」与第 5 步「Read references/implementing.md before writing code … read each screen's HTML with read (kind: \"design\", includeHtml: true)」：第 04 节按原文预排看屏/修检查项/落码与免费版读取被拒时的两选项流程；第 05 节按「When a limit is hit」预排三种限额的选项顺序与三条硬规则（不编造价格、保留用户内容、占位素材要指认）。"
+  ],
+  "notes": "这个技能的第 1 步就是守门员：环境里没有 UX Pilot MCP 工具，技能明文要求「给出配置方法并停下」——本案例如实执行到这一步，第 01 节即真实发生的事：三套 agent 配置方法（Claude Code / Cursor / Codex/Windsurf/VS Code 及其他）+ 登录与安全注意句，随后停机。第 2–5 步全部未执行：没有调用 design/get_job/read/import/edit/guide 中的任何一个（页面每个步骤都盖了「未执行」标记），也没有虚构任何 credits 数量、价格或档位名（按技能原文规则，这类数字只能来自 catalog 工具或任务摘要，本页只转述规则本身）。为让读者看清「连上之后会怎么走」，页面按原文预排了：brief 草稿（真实内容用「山月工作室 ¥3,800」「逾期 31 天」等示例，标注为草稿）、路 A/路 B 的完整工具调用序列、看屏/修检查/落码/免费版读取被拒的流程、三种限额的选项顺序。第 06 节三屏为文字线框示意，页面明确标注不是 UX Pilot 产出、不是技能执行的一部分。验证：1100/840/800 三宽截图无横向溢出、无 console 报错；所有引用的英文规则句逐字来自 SKILL.md 原文。",
+  "limits": "环境没有 UX Pilot MCP 工具，按 SKILL.md 第 1 步原文「给出配置方法并停下」：只有第 1 步（连接检查＋配置方法）真实执行；第 2 步（写 brief）、第 3 步（design/get_job 或 guide/import/edit）、第 4 步（read/checks 看屏）、第 5 步（read includeHtml 落码）全部未执行，页面以「未执行」标注并预排了本来会发起的工具名与参数。未接入 UX Pilot，没有任何画布产出。",
+  "prompt": "",
+  "prompts": []
+}

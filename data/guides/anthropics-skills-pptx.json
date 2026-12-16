@@ -1,0 +1,19 @@
+{
+  "lead": "把幻灯片当工程做：按主题与版式规则生成结构化 deck，再用渲染图挑错",
+  "howItWorks": [
+    "按任务选路线：从零创建就写 pptxgenjs 脚本建「结构化 deck」（theme → defineSlideMaster 版式 → 占位符按名填充 → 分节），除非用户只要一次性草稿；改模板才走 unpack → 改 XML → 重打包。",
+    "先定 theme 再写内容：配色与字体进主题（pres.theme + applyTheme 补主题色），文字用 scheme 颜色，四类 hex-only 选项必须直接给六位色值。",
+    "写内容时躲坑：颜色六位 hex 不带 #、负阴影损坏文件、bullet 用 bullet:true 不写 •、占位符拼错会静默失败、正文 isTextBox:true、备注进 addNotes、图表配标题/数据标签/色板并静化坐标框。",
+    "写盘后三道 QA：slide_text.py 查内容与占位残留，office/validate.py 做 XSD/关系/内容类型检查，LibreOffice 转 PDF 再 pdftoppm 出图逐页目检（溢出、重叠、间距、断词、对比度）。",
+    "发现问题改生成脚本重建，只重渲改动过的页，修完即停。"
+  ],
+  "deps": "依赖：pptxgenjs（npm）、技能自带脚本 apply_theme.js / slide_text.py / office/validate.py 及 XSD schema、python-pptx、defusedxml、lxml（pip）、LibreOffice（soffice）、pdftoppm（Poppler）；无外部 API / MCP。",
+  "notFor": [
+    "用户只要一份 quick throwaway 草稿时，不必走结构化 deck 与整套 QA（SKILL.md 自己写的豁免）。",
+    "只想读内容（提取文字、出缩略图）时不需要创建流程，走 slide_text.py / thumbnail.py 的只读路线即可。"
+  ],
+  "quotes": [
+    "Don't create boring slides. Plain bullets on a white background won't impress anyone.",
+    "Your first render usually has a few real issues — overlaps, overflow, misalignment. Find and fix those, re-render only the slides you changed, and stop."
+  ]
+}

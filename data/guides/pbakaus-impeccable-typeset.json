@@ -1,0 +1,19 @@
+{
+  "lead": "按五个维度给现有排版体检，立一套带语义名的字阶，再逐项用计算值核验",
+  "howItWorks": [
+    "强制前置：先调用 /frontend-design 技能并遵循其 Context Gathering Protocol；还没有设计上下文时必须先运行 /teach-impeccable，再开始排版工作。",
+    "按五个维度评估现有排版：字体选择（是否用了看不见的默认值、是否符合品牌个性、是否超过 2–3 族）、层级（相邻字号是否太近、字重对比是否够）、字号与字阶（有没有成比例的 modular scale、正文是否 ≥16px）、可读性（行长 45–75 字符、行高与对比度）、一致性（同类元素同样式、字重与字距是否有意设置）。",
+    "制定系统方案并改进：确立约 5 级、固定倍率（1.25/1.333/1.5）的字阶；正文固定 rem、标题可用 clamp() 流式；max-width 用 ch 限行长；行高标题 1.1–1.2、正文 1.5–1.7，暗底文字再加一点；细节上用 tabular-nums、按字号设字距、语义令牌名、font-kerning: normal。",
+    "遵守 NEVER 红线：不超过 2–3 个字体族、不随意选尺寸、正文不低于 16px、装饰字体不当正文、不禁用浏览器缩放、字号不用 px、默认不选 Inter/Roboto/Open Sans、不配两个相似的无衬线。",
+    "完成后按六个维度验证（层级能否一眼分辨、长文是否舒适、同类是否一致、有无个性、字体加载是否高效、对比度与 200% 缩放是否达标）。"
+  ],
+  "deps": "依赖：frontend-design 技能（前置，含 Context Gathering Protocol）与 /teach-impeccable（无设计上下文时必须先跑）；无外部 API、无 MCP；web 字体可选（建议 woff2 + font-display: swap + 度量匹配回退）。",
+  "notFor": [
+    "与文字排版无关的界面问题（配色、布局、动效）——这个技能的全部内容都围绕字体、层级、字号、字重与可读性",
+    "不允许建立设计上下文的一次性零散改动——MANDATORY PREPARATION 要求先跑 /teach-impeccable，跳过前置即违反技能流程"
+  ],
+  "quotes": [
+    "Assess and improve typography that feels generic, inconsistent, or poorly structured — turning default-looking text into intentional, well-crafted type.",
+    "Good typography is invisible; bad typography is distracting."
+  ]
+}

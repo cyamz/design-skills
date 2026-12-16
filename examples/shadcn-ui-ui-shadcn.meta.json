@@ -1,0 +1,14 @@
+{
+  "medium": "html",
+  "brief": "为虚构的社区烘焙品牌「木禾烘焙」搭一个后台订单管理页：左侧店铺导航，顶部今日成交额/待发货/退款/拣货时长四个指标，状态 Tabs 与搜索过滤，下面是带顾客、商品、金额、配送方式、状态徽章的订单表格，并有一条超时配送提醒。要求用 shadcn/ui 的组件与语义令牌方式实现。",
+  "basis": [
+    "SKILL.md「Component Selection」表：Sidebar 做导航、Card 做数据展示、Tabs 做切换、Table + Badge 做数据展示、Input/Select 做表单、Alert 做反馈、Separator 做布局——页面全部按此选型，没有自造组件替代。",
+    "SKILL.md「Principles」第 2 条「Compose, don't reinvent. … Dashboard = Sidebar + Card + Chart + Table」——页面主体正是 Sidebar + Card + Table 的组合，Chart 位以 KPI Card 代替。",
+    "SKILL.md「Principles」第 4 条「Use semantic colors. bg-primary, text-muted-foreground — never raw values like bg-blue-500」——所有组件只引用 --background/--foreground/--muted/--primary/--border 等语义变量，状态色另设 success/warning/info/danger 语义层，页面内无裸色值。",
+    "SKILL.md「Critical Rules · Styling」：Use built-in variants before custom styles（Button/Badge 用 data-variant、data-size 表达变体）；No space-y-*，Use flex with gap-*（全部间距由 gap 控制）；Use Badge instead of custom styled spans；Use Separator；Empty states use Empty；TabsTrigger must be inside TabsList（本页均照做）。",
+    "SKILL.md「Workflow」第 1–2 步：先读项目上下文再检查已安装组件——本案例无真实 components.json，按默认 base theme 令牌假定并在 notes 中声明。"
+  ],
+  "notes": "任务要求不引用 CDN，因此没有 Tailwind、Radix/Base 原语与 shadcn CLI 产物；组件样式是手写的等价 CSS，取值按 shadcn 默认主题（--radius 0.625rem、36px 按钮高度、中性灰 hsl 体系）。交互（Tabs 切换、Select 下拉、按钮）为静态展示，未实现 Radix 的键盘导航与焦点陷阱；图标为内联 SVG，替代 SKILL.md 中「Pass icons as objects」的 lucide 组件写法。SKILL.md 要求的 npx shadcn info / docs / add 等 CLI 步骤在执行环境不可运行，未执行。12 月 9 日复核时实际试了一次 `npx shadcn@latest info --json`：CLI 本身装不上，npm 解析它的依赖树时报 ETARGET（找不到 @babel/helper-create-class-features-plugin@^7.29.18 的对应版本），所以这一步确实跑不了，后面的 docs / add 也无从执行。",
+  "limits": "没有运行 shadcn CLI，也没有 Tailwind 与 Radix/Base 原语：组件是手写的等价 CSS，交互只做静态展示。",
+  "prompt": ""
+}

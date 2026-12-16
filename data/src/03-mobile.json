@@ -1,0 +1,136 @@
+{
+  "group": "mobile",
+  "skills": [
+    {
+      "slug": "designed-by-ai/skills@design-mobile-apps", "installs": 1900000, "tier": "core",
+      "tags": ["移动 App", "通用", "设计流程"],
+      "summary": "移动 App 设计总流程：信息架构、导航模式、关键页面到交付。",
+      "whenToUse": ["从零设计一个 App", "把 Web 产品迁到移动端"]
+    },
+    {
+      "slug": "uizze.sh@ios-design", "installs": 422100, "tier": "core",
+      "tags": ["iOS", "HIG", "惯例"],
+      "summary": "iOS 设计：遵循 Apple 人机界面指南的导航、列表、模态与手势惯例。",
+      "whenToUse": ["做 iOS 原生或类原生界面", "不确定该用 Sheet 还是全屏推入"]
+    },
+    {
+      "slug": "emilkowalski/skills@apple-design", "installs": 362600, "tier": "core",
+      "tags": ["Apple 平台", "设计细节"],
+      "summary": "Apple 平台设计细节：字体、间距、材质与动效的平台化处理。",
+      "whenToUse": ["界面在 Apple 平台上显得「不像原生」", "需要 macOS / iOS 双端一致"]
+    },
+    {
+      "slug": "expo/skills@expo-native-ui", "installs": 44600, "tier": "recommended",
+      "tags": ["Expo", "React Native", "原生 UI"],
+      "summary": "在 Expo 中使用原生 UI 组件。",
+      "whenToUse": ["React Native 项目想要原生外观"]
+    },
+    {
+      "slug": "wshobson/agents@mobile-android-design", "installs": 28000, "tier": "recommended",
+      "tags": ["Android", "Material"],
+      "summary": "Android 设计惯例与 Material 组件用法。",
+      "whenToUse": ["做 Android 端界面"]
+    },
+    {
+      "slug": "expo/skills@expo-design-system", "installs": 26500, "tier": "recommended",
+      "tags": ["Expo", "设计系统"],
+      "summary": "为 Expo 项目搭建设计系统。",
+      "whenToUse": ["React Native 项目需要统一令牌与组件"]
+    },
+    {
+      "slug": "dickwu/apple-design-skill@apple-design", "installs": 20900, "tier": "recommended",
+      "tags": ["Apple 设计"],
+      "summary": "Apple 设计技能的另一个实现。",
+      "whenToUse": ["需要 Apple 平台设计参考"]
+    },
+    {
+      "slug": "ceorkm/mobile-app-ui-design@mobile-app-ui-design", "installs": 14900, "tier": "recommended",
+      "tags": ["移动 UI"],
+      "summary": "移动端 UI 设计方法。",
+      "whenToUse": ["移动端界面的通用设计规则"]
+    },
+    {
+      "slug": "flutter/agent-plugins@flutter-animating-apps", "installs": 9600, "tier": "recommended",
+      "tags": ["Flutter", "动效"],
+      "summary": "Flutter 应用动效。",
+      "whenToUse": ["Flutter 页面过渡与微交互"]
+    },
+    {
+      "slug": "flutter/agent-plugins@flutter-theming-apps", "installs": 9500, "tier": "recommended",
+      "tags": ["Flutter", "主题"],
+      "summary": "Flutter 应用主题与样式。",
+      "whenToUse": ["Flutter 项目统一配色与字体"]
+    },
+    {
+      "slug": "appllama/appllama-skills@appllama-app-design-skill", "installs": 7500, "tier": "recommended",
+      "tags": ["App 设计"],
+      "summary": "App 设计通用技能。",
+      "whenToUse": ["需要 App 设计的基础框架"]
+    },
+    {
+      "slug": "sickn33/agentic-awesome-skills@mobile-design", "installs": 3900, "tier": "recommended",
+      "tags": ["移动设计"],
+      "summary": "移动端设计规则集。"
+    },
+    {
+      "slug": "awesome-skills/mobile-app-design@Mobile App Design Standards", "installs": 1000, "tier": "recommended",
+      "url": "https://skills.sh/awesome-skills/mobile-app-design/mobile-app-design-standards",
+      "tags": ["移动设计", "标准"],
+      "summary": "移动 App 设计标准。"
+    },
+    {
+      "slug": "podo/design-agent-skills@mobile-app-design", "installs": 292, "tier": "longtail", "tags": ["移动设计"], "summary": "移动 App 设计。"
+    },
+    {
+      "slug": "heyman333/atelier-ui@apple-ui-designer", "installs": 962, "tier": "longtail", "tags": ["Apple UI"], "summary": "Apple 风格 UI 设计。"
+    },
+    {
+      "slug": "heyman333/atelier-ui@ios-glass-ui-designer", "installs": 526, "tier": "longtail", "tags": ["iOS", "玻璃质感"], "summary": "iOS 玻璃质感 UI。"
+    },
+    {
+      "slug": "rubenglez/mobile-design@mobile-design", "installs": 636, "tier": "longtail", "tags": ["移动设计"], "summary": "移动设计。"
+    },
+    {
+      "slug": "manutej/luxor-claude-marketplace@mobile-design", "installs": 565, "tier": "longtail", "tags": ["移动设计"], "summary": "移动设计。"
+    },
+    {
+      "slug": "majiayu000/spellbook@app-ui-design", "installs": 660, "tier": "longtail", "tags": ["App UI"], "summary": "App UI 设计。"
+    },
+    {
+      "slug": "moizibnyousaf/ai-agent-skills@expo-app-design", "installs": 359, "tier": "longtail", "tags": ["Expo"], "summary": "Expo App 设计。"
+    },
+    {
+      "slug": "superwall/skills@mobile-design", "installs": 346, "tier": "longtail", "tags": ["移动设计"], "summary": "移动设计。"
+    },
+    {
+      "slug": "pproenca/dot-skills@ios-ui-refactor", "installs": 310, "tier": "longtail", "tags": ["iOS", "重构"], "summary": "iOS UI 重构。"
+    },
+    {
+      "slug": "draftbit/mobile-taste-skill@mobile-taste", "installs": 225, "tier": "longtail", "tags": ["移动品味"], "summary": "移动端品味规则。"
+    },
+    {
+      "slug": "draftbit/mobile-taste-skill@mobile-design-review", "installs": 185, "tier": "longtail", "tags": ["移动评审"], "summary": "移动端设计评审。"
+    },
+    {
+      "slug": "draftbit/mobile-taste-skill@mobile-design-system", "installs": 180, "tier": "longtail", "tags": ["移动设计系统"], "summary": "移动端设计系统。"
+    },
+    {
+      "slug": "draftbit/mobile-taste-skill@mobile-redesign-app", "installs": 172, "tier": "longtail", "tags": ["移动改版"], "summary": "移动 App 改版。"
+    },
+    {
+      "slug": "ivan-magda/mobile-design-skills@mobile-design-android", "installs": 177, "tier": "longtail", "tags": ["Android"], "summary": "Android 设计。"
+    },
+    {
+      "slug": "qodex-ai/ai-agent-skills@mobile-app-interface", "installs": 168, "tier": "longtail", "tags": ["App 界面"], "summary": "移动 App 界面。"
+    },
+    {
+      "slug": "pproenca/dot-skills@expo-design-system-scaffolder", "installs": 141, "tier": "longtail", "tags": ["Expo", "设计系统"], "summary": "Expo 设计系统脚手架。"
+    },
+    {
+      "slug": "ivan-magda/mobile-design-skills@mobile-design-ios", "installs": 138, "tier": "longtail", "tags": ["iOS"], "summary": "iOS 设计。"
+    },
+    {
+      "slug": "techwithemmayt/techwithemma-skills@mobile-ui-design", "installs": 49, "tier": "longtail", "tags": ["移动 UI"], "summary": "移动 UI 设计。"
+    }
+  ]
+}

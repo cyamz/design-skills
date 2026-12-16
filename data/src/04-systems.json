@@ -1,0 +1,147 @@
+{
+  "group": "systems",
+  "skills": [
+    {
+      "slug": "nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max", "installs": 497100, "tier": "core",
+      "tags": ["UI/UX", "全能包", "设计系统"],
+      "summary": "UI/UX 全能包，同一仓库下还有 design / design-system / brand / slides / banner-design / ui-styling 等子技能。",
+      "whenToUse": ["只装一个覆盖 UI/UX 多数场景", "需要按子领域拆开用"],
+      "related": ["nextlevelbuilder/ui-ux-pro-max-skill@design", "nextlevelbuilder/ui-ux-pro-max-skill@design-system", "nextlevelbuilder/ui-ux-pro-max-skill@brand", "nextlevelbuilder/ui-ux-pro-max-skill@slides", "nextlevelbuilder/ui-ux-pro-max-skill@banner-design", "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling"],
+      "forks": ["kimny1143/claude-code-template@ui-ux-pro-max", "sickn33/agentic-awesome-skills@ui-ux-pro-max", "davila7/claude-code-templates@ui-ux-pro-max", "smithery.ai@ui-ux-pro-max", "likaia/nginxpulse@ui-ux-pro-max", "pixel-process-ug/superkit-agents@ui-ux-pro-max", "athevon/genjutsu@ui-ux-pro-max", "binjuhor/shadcn-lar@ui-ux-pro-max", "pedronauck/skills@ui-ux-pro-max", "joneqian/claude-skills-suite@ui-ux-pro-max", "mavcui/agent-skills-hunter@ui-ux-pro-max", "cin12211/orca-q@ui-ux-pro-max", "bmad-labs/skills@ui-ux-pro-max", "gracebotly/flowetic-app@ui-ux-pro-max", "skills.volces.com@ui-ux-pro-max", "modelscope.cn@0-ui-ux-pro-max"]
+    },
+    {
+      "slug": "shadcn-ui/ui@shadcn", "installs": 446500, "tier": "core",
+      "tags": ["组件库", "React", "Tailwind"],
+      "summary": "shadcn/ui 官方技能：在项目里添加、定制组件并保持与设计令牌一致。",
+      "whenToUse": ["React + Tailwind 项目需要组件", "想让 AI 生成的界面复用现有组件"]
+    },
+    {
+      "slug": "arvindrk/extract-design-system@extract-design-system", "installs": 132800, "tier": "core",
+      "tags": ["提取", "现有站点", "令牌"],
+      "summary": "从现有网站或截图反向提取设计系统：颜色、字体、间距、组件模式。",
+      "whenToUse": ["接手一个没有规范的老项目", "想参考竞品的系统"]
+    },
+    {
+      "slug": "wshobson/agents@tailwind-design-system", "installs": 77900, "tier": "recommended",
+      "tags": ["Tailwind", "设计系统"],
+      "summary": "用 Tailwind 搭建设计系统的配置与约定。",
+      "whenToUse": ["Tailwind 项目需要统一令牌"]
+    },
+    {
+      "slug": "nextlevelbuilder/ui-ux-pro-max-skill@design-system", "installs": 67400, "tier": "recommended",
+      "tags": ["设计系统", "子技能"],
+      "summary": "ui-ux-pro-max 的设计系统子技能。"
+    },
+    {
+      "slug": "google-labs-code/stitch-skills@design-md", "installs": 71300, "tier": "recommended",
+      "tags": ["Stitch", "设计稿转 Markdown"],
+      "summary": "把设计意图写成结构化 Markdown，供编码 agent 使用。",
+      "whenToUse": ["AI 直出流程中需要一份机器可读的设计说明"]
+    },
+    {
+      "slug": "nextlevelbuilder/ui-ux-pro-max-skill@design", "installs": 64900, "tier": "recommended",
+      "tags": ["设计", "子技能"],
+      "summary": "ui-ux-pro-max 的通用设计子技能。"
+    },
+    {
+      "slug": "nextlevelbuilder/ui-ux-pro-max-skill@ui-styling", "installs": 32400, "tier": "recommended",
+      "tags": ["样式", "子技能"],
+      "summary": "ui-ux-pro-max 的 UI 样式子技能。"
+    },
+    {
+      "slug": "bmad-code-org/bmad-method@bmad-agent-ux-designer", "installs": 26900, "tier": "recommended",
+      "tags": ["UX", "代理"],
+      "summary": "BMAD 方法里的 UX 设计师代理。"
+    },
+    {
+      "slug": "wshobson/agents@design-system-patterns", "installs": 17600, "tier": "recommended",
+      "tags": ["设计系统", "模式"],
+      "summary": "设计系统常见模式与取舍。"
+    },
+    {
+      "slug": "affaan-m/ecc@design-system", "installs": 12900, "tier": "recommended",
+      "tags": ["设计系统"],
+      "summary": "设计系统搭建方法。"
+    },
+    {
+      "slug": "github/awesome-copilot@penpot-uiux-design", "installs": 13100, "tier": "recommended",
+      "tags": ["Penpot", "UI/UX"],
+      "summary": "在 Penpot 中做 UI/UX 设计。"
+    },
+    {
+      "slug": "wondelai/skills@ux-heuristics", "installs": 12500, "tier": "recommended",
+      "tags": ["UX", "启发式评估"],
+      "summary": "用启发式原则评估界面可用性。"
+    },
+    {
+      "slug": "wondelai/skills@refactoring-ui", "installs": 11900, "tier": "recommended",
+      "tags": ["UI 重构"],
+      "summary": "Refactoring UI 一书的方法：层级、间距、颜色、对比。"
+    },
+    {
+      "slug": "bencium/bencium-marketplace@bencium-innovative-ux-designer", "installs": 8800, "tier": "recommended",
+      "tags": ["UX", "创新"],
+      "summary": "偏创新的 UX 设计师模式。"
+    },
+    {
+      "slug": "oil-oil/oil-ui@oil-ui", "installs": 7500, "tier": "recommended",
+      "tags": ["UI"],
+      "summary": "UI 设计规则集。"
+    },
+    {
+      "slug": "raphaelsalaja/userinterface-wiki@userinterface-wiki", "installs": 5000, "tier": "recommended",
+      "tags": ["界面模式", "百科"],
+      "summary": "界面模式百科，按场景查模式。"
+    },
+    {
+      "slug": "bencium/bencium-marketplace@bencium-controlled-ux-designer", "installs": 5300, "tier": "recommended",
+      "tags": ["UX", "约束"],
+      "summary": "在约束条件下的 UX 设计。"
+    },
+    {
+      "slug": "content-designer/ux-writing-skill@ux-writing", "installs": 3800, "tier": "recommended",
+      "tags": ["UX 文案"],
+      "summary": "界面文案写作。"
+    },
+    {
+      "slug": "open-mercato/skills@om-ux-setup", "installs": 3800, "tier": "recommended",
+      "tags": ["UX", "初始化"],
+      "summary": "UX 项目初始化。"
+    },
+    {
+      "slug": "open-mercato/skills@om-ux-shape", "installs": 3600, "tier": "recommended",
+      "tags": ["UX", "塑形"],
+      "summary": "UX 方向塑形。"
+    },
+    {
+      "slug": "openclaw/carapace@openclaw-design-system", "installs": 3400, "tier": "recommended",
+      "tags": ["设计系统"],
+      "summary": "设计系统规则。"
+    },
+    {
+      "slug": "samuraigpt/generative-media-skills@muapi-ui-design", "installs": 3200, "tier": "recommended",
+      "tags": ["UI 设计"],
+      "summary": "通用 UI 设计。"
+    },
+    {
+      "slug": "frappe/skills@ui-design", "installs": 1200, "tier": "recommended",
+      "tags": ["UI 设计"],
+      "summary": "Frappe 项目的 UI 设计规范。"
+    },
+    {
+      "slug": "microsoft/power-platform-skills@design-system", "installs": 186, "tier": "longtail", "tags": ["Power Platform", "设计系统"], "summary": "Power Platform 设计系统。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@design-tokens", "installs": 726, "tier": "longtail", "tags": ["设计令牌"], "summary": "设计令牌管理。"
+    },
+    {
+      "slug": "dastoyan/skills@design-dashboards", "installs": 240, "tier": "longtail", "tags": ["仪表盘"], "summary": "仪表盘设计。"
+    },
+    {
+      "slug": "fabricioctelles/skills@ultimate-design-system-master", "installs": 238, "tier": "longtail", "tags": ["设计系统"], "summary": "设计系统综合指南。"
+    },
+    {
+      "slug": "ormus-solutions/libreuiux-claude-code@brand-systems", "installs": 100, "tier": "longtail", "tags": ["品牌系统"], "summary": "品牌系统规则。"
+    }
+  ]
+}

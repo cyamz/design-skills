@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "以一套蓝灰基础主题派生暗色、品牌色（琥珀）、紧凑密度三套变体，保持令牌关系。载体是虚构供应链分析 SaaS「澄川数据」的 18 页 2026 年第三季度客户运营回顾幻灯片（面向经营管理会），三套变体与基础主题共用同一组原始色阶与语义令牌结构。",
+  "basis": [
+    "「Display the `theme-showcase.pdf` file to allow users to see all available themes visually」：第 01 节按 SKILL.md 列出的十个预设名称与一句描述还原了主题选择界面（Ocean Depths 到 Midnight Galaxy 十个标签 + 新建的 Harbor Slate），并注明样册 PDF 不在执行环境。",
+    "「Wait for selection」与「Get explicit confirmation about the chosen theme」：第 01 节注明「选择 Harbor Slate 等同于用户的明确确认（技能要求 Wait for selection 后才可应用）」，应用发生在确认之后。",
+    "「To handle cases where none of the existing themes work for an artifact, create a custom theme.」与「Give the theme a similar name describing what the font/color combinations represent.」：第 01 节确认十个预设中没有蓝灰后走 Create your Own Theme 分支；第 02 节按预设主题文件的四部分格式（一句定位、带十六进制的调色板、标题 / 正文字体、Best Used For）写出 themes/harbor-slate.md，命名「Harbor Slate（港湾蓝灰）」沿用预设「意象 + 色彩」的命名方式，并附 Variants 一节说明各变体只改哪些令牌。",
+    "「Apply the specified colors and fonts consistently throughout the deck」与「Maintain the theme's visual identity across all slides」：第 03–04 节把令牌拆成原始层与语义层两层、组件只引用语义令牌，同一张「季度概览」幻灯片在基础 / 暗色 / 琥珀 / 紧凑四套语义层下各渲染一次，内容与组件代码零改动。",
+    "「Ensure proper contrast and readability」与「After generating the theme, show it for review and verification.」：第 05 节用 WCAG 2.x 公式逐配对实测四套主题的文字 / 背景对比度（琥珀版一处白字不达标被记录在案并改用深色字）；第 06 节按「生成后先给用户看再应用」给出已核对清单与三项待用户确认事项。"
+  ],
+  "notes": "案例页由上一轮执行产出，执行过程未留下记录；以下为对照 GitHub 完整版 SKILL.md 复核出的事实与偏差。执行依据是 anthropics/skills 仓库里的 skills/theme-factory/SKILL.md（3,124 字节，与本页「SKILL.md 原文」展示的版本一致），并另取 themes/ 目录的 ocean-depths、modern-minimalist、midnight-galaxy 三份预设文件核对文件格式与预设字体。偏差一是样册环节不可真实发生：theme-showcase.pdf 不在执行环境，第 01 节按 SKILL.md 的文字还原了选择界面，「用户确认选择」在案例设定内被视作已完成。偏差二是字体：预设主题文件规定 DejaVu Sans（已从 themes/*.md 核实），案例因无该字体改用系统字体栈 Segoe UI / 微软雅黑，页面页脚已注明。偏差三是验证深度：对比度数值为按 WCAG 公式的计算值，未做浏览器渲染截图、投影仪观感与色觉缺陷模拟，页面已注明「未验证」（复核抽查 text-primary #091018 / bg-page #f4f7fb = 17.78:1、#ffffff / 琥珀 #ad721c = 4.04:1 等数值与公式一致）。偏差四是流程外延：SKILL.md 只覆盖「展示样册 → 选一个主题 → 应用到工件」与「无合适预设时生成一个新主题」，没有派生变体的流程；「一套基础主题派生三套变体」由页面自行扩展为两层令牌 + 语义层重指向的机制，这超出技能明文要求，但符合技能「Ensure proper contrast and readability」「Maintain the theme's visual identity」的结果要求。品牌「澄川数据」、NRR 118% 等 KPI、客户与工单数据均为虚构案例设定；无 MCP 或外部工具调用。",
+  "limits": "样册展示与用户实时确认在离线环境中无法真实发生，对比度为公式计算而非浏览器实测。"
+}

@@ -1,0 +1,19 @@
+{
+  "lead": "先出 6 个以上 SVG 变体，再用 12 种背景生成展示图",
+  "howItWorks": [
+    "Phase 1 只问四件事：品牌名（必填）、行业/品类、核心概念、设计偏好（极简或复杂、几何或有机、冷或暖）。",
+    "Phase 2 按 references/design_patterns.md 生成至少 6 个彼此不同的变体，统一 viewBox=\"0 0 100 100\"，用 currentColor 控制颜色。",
+    "Phase 3 允许用户把范围缩到 2–3 个后做参数微调（尺寸、间距、旋转、配色），而不是全部重生成。",
+    "Phase 4 把 SVG 导成 1024×1024 透明底 PNG，按产品类型推荐 4 种背景，再用 Nano Banana 生成 16:9、2K 的展示图。",
+    "展示图提示词固定包含：提取纯色扁平图形、背景构造、瑞士式微排版（6–9pt）以及左上/右上/底部三处文字。"
+  ],
+  "deps": "依赖：Python 3.8+、google-genai、python-dotenv、cairosvg、Pillow，以及 Gemini API Key（仅展示图需要）；SVG 变体本身不需要外部依赖。",
+  "notFor": [
+    "需要中文书法字、复杂插画或 3D 质感 logo 的品牌",
+    "没有 Gemini API Key、却必须立刻拿到展示成图的场景"
+  ],
+  "quotes": [
+    "Generate at least 6 design variants based on references/design_patterns.md",
+    "Make targeted adjustments based on feedback. Don't regenerate everything unless requested."
+  ]
+}

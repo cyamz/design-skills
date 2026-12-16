@@ -1,0 +1,19 @@
+{
+  "lead": "按七阶段流程产出多概念、多布局的可编辑 SVG",
+  "howItWorks": [
+    "Phase 1 先收集品牌信息、Logo 类型（字标/字母标/图形标/抽象标/吉祥物/组合标/徽标）、风格、技术约束与变体数量。",
+    "Phase 2 发展 3–5 个概念，每个概念说明视觉隐喻、负空间与记忆点，并解释设计理由。",
+    "Phase 3 为每个概念做横版、竖版、方形、仅图标、仅字标五种布局，并标注适用场景。",
+    "Phase 4 用 viewBox、currentColor、语义化分组与 title/desc 生成可缩放、可访问的 SVG，重复元素用 symbol。",
+    "Phase 7 附使用规范：留白等于图形高度、数字端最小 100px、印刷最小 1 英寸，以及单色/反白与禁用规则。"
+  ],
+  "deps": "依赖：无（纯文本 + SVG 代码）；导出 PNG 时可选 Inkscape、ImageMagick 或在线转换，非必需。",
+  "notFor": [
+    "需要位图、3D 或手绘插画质感的 logo 项目",
+    "没有品牌信息、只想随机生成一批图的情况"
+  ],
+  "quotes": [
+    "This skill creates professional, scalable vector graphic (SVG) logos from design specifications, offering multiple variations and layout options.",
+    "Remember: Great logos are simple, memorable, timeless, versatile, and appropriate."
+  ]
+}

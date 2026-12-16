@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "从一个用 CSS 手绘的「山禾茶事」春茶订阅品牌首页（本地样例站点）反向提取设计系统：用 CLI 真实跑一遍提取，产出 tokens.json / tokens.css，整理成令牌表（颜色、字体、间距、圆角、阴影、组件模式），并用这套令牌重画一组组件样张验证可用性。",
+  "basis": [
+    "SKILL.md「Workflow」第 2 步要求运行 `npx playwright install chromium` 与 `npx extract-design-system`——本案例真实执行了该 CLI，页面中贴出终端原文输出（Saved 1 palette color… Fonts detected: Noto Serif SC）。",
+    "SKILL.md 第 3 步要求「Review .extract-design-system/normalized.json and summarize: likely primary/secondary/accent colors, detected fonts, spacing, radius, and shadow scales」——页面的 STEP 3 表格逐项对照 normalized.json 的五类内容并给出完整度判断。",
+    "SKILL.md「Safety Boundaries」规定「Do not infer components or semantic tokens that were not clearly extracted」——normalized 缺失的圆角/阴影/文字色没有凭样稿猜，而是回到同一工具产出的 raw.json，只采纳带出现次数与来源元素的值，并在令牌表中标记为「raw 补齐」。",
+    "SKILL.md 第 6 步要求「Explain the generated outputs: raw.json / normalized.json / tokens.json / tokens.css」——页面 STEP 1–2 与 STEP 6 分别展示 CLI 写出的 tokens.css 原文和补齐后的令牌表。",
+    "SKILL.md「Set expectations」要求声明「results are useful for initialization, not pixel-perfect reproduction」「not a full component library」——页面全程使用「起始令牌」而非「设计系统」，组件模式一节只记录工具识别到的 button / badge / link 三项。"
+  ],
+  "notes": "技能原生面向公开网站；本案例的目标页是本地 CSS 样例站点，CLI 拒绝 file:// 协议，因此用临时 HTTP 服务（127.0.0.1:8765）提供页面后再提取，命令本身未改。提取结果本身不完整（normalized 只收录 1 个色、字体归并为一种、圆角与阴影为空），这是工具对单页小样本的真实表现，页面如实呈现而不是补造；补齐项全部来自同一次运行的 raw.json 并标注来源与出现次数。SKILL.md 第 7 步「Ask before modifying any existing app code」在本案例中无触发点（未修改任何现有代码），页面未虚构该交互。还原样张中的字体只能用系统字体栈近似 Noto Serif SC。",
+  "prompt": ""
+}

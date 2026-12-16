@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "同一个「读书笔记」页面，分别配成温暖、冷静、编辑感三种气质，前后对比。对象是虚构的读书笔记工具「拾页」的书籍详情 + 笔记页（《思考，快与慢》第 9 章），现版界面为纯灰阶、无既有品牌色，配色后需逐套核对对比度与用色剂量。",
+  "basis": [
+    "「Additionally gather: existing brand colors.」（MANDATORY PREPARATION）：第 00 节先补齐上下文——判定页面为 Read 模式、确认没有既有品牌色；这一步的 /impeccable 与 teach 没有真实运行，是手工补齐的（见执行说明）。",
+    "「Hierarchy: Drawing attention to important elements」与「Primary actions: Color the most important buttons/CTAs」（Assess Color Opportunity / Accent Color Application）：第 01 节审计现版灰阶稿时，把「摘录与正文没有视觉分层」「主操作与次操作权重相同」列为颜色机会，并逐条标出页面里的依据。",
+    "「Dominant color: Which color owns 60% of colored elements?」与「Accent colors: Which colors provide contrast and highlights? (30% and 10%)」（Plan Color Strategy）：第 02 节三套方案各自先定情绪温度与色相，再写明 60 / 30 / 10 的视觉重量；每套只取中性色之外的 2 种颜色（强调色 + 成功状态）。",
+    "「Use OKLCH for color: It's perceptually uniform, meaning equal steps in lightness look equal.」：第 02 节所有颜色以 OKLCH 定义并给出十六进制回退，中性色统一向该方案的强调色相染色，而不是套「暖米色」或「科技蓝」的默认答案。",
+    "「Contrast ratios: Ensure WCAG compliance (4.5:1 for text, 3:1 for UI components)」（Accessibility）：第 04 节逐配对核对文字对比度并列出数值（三套方案都达到 4.5:1），修掉了现版次级文字 3.54:1 的问题；「在读 / 读完 / 想读」三种状态同时用颜色与文字表达。"
+  ],
+  "notes": "案例页由上一轮执行产出，执行过程未留下记录；以下为对照 skills.sh 展示的 SKILL.md 复核出的事实与偏差。版本：skills.sh 收录的是独立版 colorize SKILL.md，案例页的章节与规则引用（Assess、Accent Color Application、Primary actions…、Contrast ratios… 等）都出自这一版，已逐字核对；只有「Tinted Neutrals: Pure gray is dead…」一句不在 SKILL.md 正文里，应出自它的参考文件。需要知道的是，GitHub 仓库当前的 colorize.md 已改写为按 brief 与所选视觉世界决定用色、不再强制 60-30-10，并写明中性灰在合适时可以用；页面展示与案例执行用的都是 skills.sh 这一版。前置步骤：SKILL.md 要求先调用 /impeccable，没有设计上下文必须先跑 /impeccable teach；案例页注明 impeccable 启动器二进制无法在执行环境运行，改为手工读取 SKILL.md 补齐上下文（页面模式、受众、品牌色为无），无法核实是否与真实运行等价。其余偏差：未做浏览器渲染截图与色觉缺陷模拟；对比度是按 WCAG 公式计算的数值（复核抽查 #888888 / #ffffff = 3.54:1 与公式一致）；60 / 30 / 10 是按元素数量的估算，不是渲染面积实测（页面已注明）。「拾页」产品、笔记内容与阅读数据均为虚构；无 MCP 或外部工具调用；结尾交接给 /impeccable polish 只是文字说明，未实际运行。",
+  "limits": "frontend-design 前置技能与 impeccable 启动器未真实运行，上下文为手工补齐；对比度为公式计算，未做浏览器截图与色觉模拟。"
+}

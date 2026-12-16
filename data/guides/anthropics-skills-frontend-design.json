@@ -1,0 +1,19 @@
+{
+  "lead": "先定主题与受众、写令牌方案并对照简报自审，再写代码",
+  "howItWorks": [
+    "以设计工作室主创的身份做刻意、有观点的配色、字体与版式选择；先确认主题、受众和页面的首要任务，视觉从主题的材质与行话中来。",
+    "首屏用主题世界里最有代表性的东西开场（标题、图像、动画、可交互的瞬间等），不要默认落到「大数字 + 小标签 + 渐变」。",
+    "两遍工作法：先写紧凑的令牌方案（4–6 个命名色值、字体角色、带 ASCII 草图的版式、原则），对照简报审查是否只是任何同类页面都会出的默认方案，修订后再写代码。",
+    "点名要避开的生成式默认：暖米色 + 衬线 + 陶土色、近黑底 + 荧光色、SaaS 圆角卡片套件、全大写眉题、中点元信息、按钮箭头、逐节淡入上滑等。",
+    "克制与自我批判：亮点只放一处，满足响应式、可见焦点、减少动效等质量底线；文案按「写作」一节要求具体、主动语态、按钮写明动作。"
+  ],
+  "deps": "依赖：无（纯指导型技能；截图自审需要浏览器环境，可选）",
+  "notFor": [
+    "必须严格沿用既有设计系统的内部工具界面（应优先用品牌 / 设计系统类技能）",
+    "只需要静态图片或视频、不需要可运行界面的场合"
+  ],
+  "quotes": [
+    "Open with the most characteristic thing in the subject's world, in the form that is most appropriate: a headline, an image, an animation, a live demo, an interactive moment, or other treatments.",
+    "Spend your boldness in one place. Let one element be the memorable thing, keep everything around it quiet and disciplined, and cut any decoration that does not serve the brief."
+  ]
+}

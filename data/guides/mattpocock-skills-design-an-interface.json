@@ -1,0 +1,19 @@
+{
+  "lead": "先问清调用者与约束，再让多个子代理给出截然不同的接口方案，比较后合成",
+  "howItWorks": [
+    "先收集需求：模块解决什么问题、谁是调用者、关键操作、约束、什么该藏在内部什么该暴露。",
+    "用 Task 工具同时派出 3 个以上子代理，每个带一条不同约束（最少方法数 / 最大灵活性 / 最常见场景 / 借鉴某范式），要求方案必须截然不同。",
+    "每个方案固定输出四件事：接口签名、用法示例、内部隐藏了什么、取舍。",
+    "按顺序逐个呈现方案，再用散文按接口简洁性、通用 vs 专用、实现效率、深度、易用 vs 易误用比较，点出分歧最大处。",
+    "最后合成：问哪个方案最贴合主用例、其他方案有哪些元素值得吸收；全程不实现、不按实现成本评价。"
+  ],
+  "deps": "依赖：Task 工具（并行子代理）；无脚本、无外部 API、无特定字体或 MCP。",
+  "notFor": [
+    "接口规范已经确定、只需要落地的模块",
+    "视觉层面的 UI 设计（配色、排版）——它针对的是模块接口的形状，不是画面"
+  ],
+  "quotes": [
+    "Based on \"Design It Twice\" from \"A Philosophy of Software Design\": your first idea is unlikely to be the best. Generate multiple radically different designs, then compare.",
+    "Don't let sub-agents produce similar designs - enforce radical difference"
+  ]
+}

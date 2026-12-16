@@ -1,0 +1,19 @@
+{
+  "lead": "动 Figma 画布前的安全手册：脚本可重试、返回带 ID、验证分结构视觉两层",
+  "howItWorks": [
+    "它是每次 use_figma 前的强制前置（MANDATORY prerequisite）：先把这份说明读完再写脚本；工具以延迟工具出现时，用一次 ToolSearch select: 批量加载全部 Figma MCP 工具 schema。",
+    "开工先 create_session（fileKey + description），返回的 sessionId 原样传给之后每个调用；use_figma 的 skillNames 永远包含 figma-use，经 MCP resource 加载时加 resource: 前缀。",
+    "脚本是普通 JavaScript + top-level await/return：输出只能走 return（console.log 不可见）、颜色用 0–1、fills/strokes 克隆后整体重赋值、每次写操作必须返回全部受影响节点 ID；跨页工作并行 fan-out，每个脚本最多切一次页。",
+    "读取与改动都要窄化：大读只回 id/name/type/counts、选定 ID 再取详情；碰文本先走 loadFontAsync 配方；单次请求不超 100KiB，超了拆分。",
+    "验证分两层：get_metadata 查结构（层级、计数、位置），get_screenshot 查视觉（裁切、重叠）；最后一次通过的截图就是最终检查，没有相关变化不重复截。"
+  ],
+  "deps": "依赖：Figma MCP 服务器（create_session、use_figma、get_screenshot、get_metadata 等工具，需能访问 Figma 文件）；references/ 参考文档（gotchas、common-patterns 等）按需加载。无字体或图像模型依赖。",
+  "notFor": [
+    "编辑器不是 Design 模式的文件：FigJam 与 Slides 的可用节点类型不同，Slides 另有专门的 figma-use-slides 技能。",
+    "生成全新图像、图标、插画不是它的职责：先调用 generate_image / generate_vector_illustration，use_figma 只负责精修与周边布局。"
+  ],
+  "quotes": [
+    "Use the use_figma tool to execute JavaScript in Figma files via the Plugin API. All detailed reference docs live in references/.",
+    "Always include figma-use in the comma-separated skillNames parameter when calling use_figma."
+  ]
+}

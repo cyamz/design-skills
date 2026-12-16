@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社区图书馆首页改版 · redesign-existing-projects 实跑记录</title>
+<style>
+  :root{
+    --paper:#FBFAF7; --ink:#1A1917; --ink2:#4C4842; --ink3:#7C766C;
+    --line:rgba(26,25,23,.14); --line2:rgba(26,25,23,.32);
+    --accent:#1F5C46; --accent-soft:#E8F0EC; --warn:#8C3A18;
+    --sans:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;
+    --serif:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;
+    --mono:ui-monospace,"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .bar{background:#EFEBE1;border-bottom:1px solid var(--line);color:var(--ink2);font-size:12.5px;line-height:1.6;padding:8px 20px}
+  .bar b{color:var(--ink);font-weight:600}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .mast{padding:52px 0 34px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;max-width:19em}
+  .dek{font-size:17px;color:var(--ink2);max-width:44em;margin:0 0 26px}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:0}
+  .meta div{background:var(--paper);padding:12px 14px}
+  .meta dt{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:0 0 4px}
+  .meta dd{margin:0;font-size:14px;color:var(--ink)}
+  section.rec{padding:46px 0 54px;border-top:1px solid var(--line)}
+  .shead{display:flex;align-items:baseline;gap:14px;margin:0 0 8px}
+  .num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+  h2{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.25;margin:0;letter-spacing:-.005em}
+  .hdek{color:var(--ink2);font-size:15px;margin:0 0 26px;max-width:52em}
+  h3{font-size:15px;font-weight:600;margin:30px 0 10px;letter-spacing:.01em}
+  p{margin:0 0 12px}
+  code,.mono{font-family:var(--mono);font-size:.9em}
+  code{background:#F1EDE4;padding:1px 5px;border-radius:3px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 8px}
+  th{text-align:left;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:bottom}
+  td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+  td:first-child{color:var(--ink);font-weight:500}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 6px;border:1px solid var(--line2);border-radius:3px;color:var(--ink2);background:#fff;white-space:nowrap}
+  .tag.p0{border-color:#8C3A18;color:#8C3A18;background:#FBEFE9}
+  .tag.p1{border-color:#8A6A12;color:#7A5A0B;background:#FBF4DF}
+  .tag.ok{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .quote{font-family:var(--serif);font-style:italic;color:var(--ink3);font-size:13.5px}
+  .frame{border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#fff;margin:0 0 12px;box-shadow:0 1px 0 rgba(26,25,23,.04)}
+  .frame-bar{display:flex;align-items:center;gap:8px;padding:7px 12px;background:#EDE9DF;border-bottom:1px solid var(--line)}
+  .dots{display:flex;gap:5px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#C9C2B4;display:block}
+  .url{font-family:var(--mono);font-size:11.5px;color:var(--ink3);background:#fff;border:1px solid var(--line);border-radius:3px;padding:1px 8px}
+  .frame-body{overflow-x:auto;background:#fff}
+  .cap{font-size:12.5px;color:var(--ink3);margin:0 0 26px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .note{border-left:2px solid var(--accent);background:#F3F1E9;padding:12px 16px;font-size:14px;color:var(--ink2);margin:14px 0 0}
+  .note b{color:var(--ink)}
+  ul.tight{margin:0 0 10px;padding-left:20px}
+  ul.tight li{margin:0 0 5px;font-size:14px;color:var(--ink2)}
+  /* ---------- 旧版站点 ---------- */
+  .old{width:960px;background:#fff;color:#000;font-family:"SimSun","宋体",serif;font-size:12px;line-height:1.65}
+  .old *{box-sizing:content-box}
+  .old .banner{background:linear-gradient(180deg,#2E6DA4 0%,#6FA3D0 55%,#BBD8F0 100%);border-bottom:2px solid #1B4F7A;padding:16px 0 12px;text-align:center}
+  .old .banner h1{font-family:"SimHei","黑体",sans-serif;font-size:27px;color:#fff;letter-spacing:3px;margin:0;text-shadow:1px 1px 2px #1B4F7A;font-weight:bold;line-height:1.2}
+  .old .banner p{margin:4px 0 0;color:#EAF2FA;font-size:11px;letter-spacing:1px}
+  .old table.nav{width:100%;border-collapse:collapse;background:#E9E9E9;table-layout:fixed}
+  .old table.nav td{border:1px solid #A6A6A6;padding:5px 4px;text-align:center;font-family:"SimHei","黑体",sans-serif;font-size:12px;color:#000}
+  .old table.nav td.on{background:#2E6DA4;color:#fff;font-weight:bold}
+  .old table.nav a{color:#000;text-decoration:none}
+  .old table.nav td.on a{color:#fff}
+  .old .notice{background:#FFFFCC;border:1px dashed #C0C0C0;border-top:none;color:#CC0000;font-weight:bold;text-align:center;padding:4px 6px;font-size:12px}
+  .old .body{padding:10px;display:flex;gap:10px;align-items:flex-start}
+  .old .side{width:210px;flex:none}
+  .old .box{border:1px solid #999;background:#fff;margin-bottom:10px}
+  .old .box .t{background:#E9E9E9;border-bottom:1px solid #999;font-family:"SimHei","黑体",sans-serif;font-weight:bold;padding:3px 6px;font-size:12px}
+  .old .box .c{padding:6px}
+  .old table.hours{width:100%;border-collapse:collapse;font-size:12px}
+  .old table.hours td{border-bottom:1px dotted #CFCFCF;padding:2px 0}
+  .old .main{flex:1;min-width:0}
+  .old .sect{background:#E9E9E9;border-left:4px solid #2E6DA4;font-family:"SimHei","黑体",sans-serif;font-weight:bold;font-size:13px;padding:3px 6px;margin:0 0 8px}
+  .old .books{display:flex;gap:8px;margin-bottom:12px}
+  .old .book{border:1px solid #BFBFBF;background:#fff;padding:5px;width:32%;text-align:center}
+  .old .book .ph{background:#D9D9D9;border:1px solid #C4C4C4;height:104px;line-height:104px;color:#666;font-size:12px;margin-bottom:5px}
+  .old .book .bt{font-weight:bold;font-size:12px;line-height:1.4;margin-bottom:3px}
+  .old .book .ba{color:#666;font-size:11px}
+  .old ul.list{margin:0;padding-left:18px}
+  .old ul.list li{margin-bottom:4px;font-size:12px}
+  .old ul.list a{color:#0000EE}
+  .old .btn{display:inline-block;background:linear-gradient(#F2F2F2,#CFCFCF);border:1px outset #A6A6A6;padding:2px 10px;font-family:"SimHei","黑体",sans-serif;font-size:12px;color:#000;text-decoration:none;margin-right:6px}
+  .old .foot{border-top:1px dashed #999;padding:8px;text-align:center;color:#666;font-size:11px;line-height:1.9}
+  .old a{color:#0000EE;text-decoration:underline}
+  .old a:visited{color:#551A8B}
+  /* ---------- 新版站点 ---------- */
+  .new{background:#F7F4EC;color:#1B1A16;font-family:var(--sans);font-size:16px;line-height:1.7}
+  .new .top{background:#123B2E;color:#CFE0D8;font-size:13px;padding:7px 0}
+  .new .top .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .new .top a{color:#CFE0D8;text-decoration:none;border-bottom:1px solid rgba(207,224,216,.45)}
+  .new .head{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;padding:16px 0;border-bottom:1px solid rgba(27,26,22,.12)}
+  .new .wordmark{font-family:var(--serif);font-size:21px;letter-spacing:.02em;line-height:1.2}
+  .new .wordmark span{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-top:2px}
+  .new nav{display:flex;gap:20px;margin-left:auto}
+  .new nav a{font-size:14px;color:#3A3730;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+  .new nav a.on{border-color:#1F5C46;color:#1F5C46;font-weight:600}
+  /* 搜索是一个真的输入框（原站扫描表里写明有一个搜索表单）；提交与校验没有做，所以没有行内错误提示 */
+  .new .search{display:flex;align-items:center;border:1px solid rgba(27,26,22,.28);border-radius:99px;padding:0 12px;font-size:13px;background:#fff;margin-left:auto}
+  .new .search:focus-within{outline:2px solid #1F5C46;outline-offset:3px}
+  .new .search input{border:0;background:none;font:inherit;font-size:13px;color:#1B1A16;padding:5px 0;width:11em;min-width:0;outline:none}
+  .new .hero{display:grid;grid-template-columns:1.45fr 1fr;gap:36px;padding:44px 0 40px;align-items:end}
+  .new h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.12;letter-spacing:-.015em;margin:0 0 16px}
+  .new .lede{font-size:16.5px;color:#4C4842;margin:0 0 22px;max-width:26em}
+  .new .acts{display:flex;gap:10px;flex-wrap:wrap}
+  .new .btn{display:inline-block;border-radius:3px;padding:9px 18px;font-size:14.5px;text-decoration:none;transition:transform .16s ease,background-color .16s ease;border:1px solid transparent}
+  .new .btn.pri{background:#1F5C46;color:#fff}
+  .new .btn.pri:hover{background:#174A38;transform:translateY(-1px)}
+  .new .btn.pri:active{transform:translateY(1px)}
+  /* 次按钮用 alt：初稿用 sec，与下面区块的 .new .sec{padding:38px 0} 撞名，按钮被撑成 100 多像素高（浏览器复核时发现并改正） */
+  .new .btn.alt{border-color:rgba(27,26,22,.32);color:#1B1A16}
+  .new .btn.alt:hover{background:rgba(27,26,22,.05);transform:translateY(-1px)}
+  /* 开馆时间卡：原站侧栏那张表原样搬进首屏（四行时间一个字不改） */
+  .new .hours-card{background:#fff;border:1px solid rgba(27,26,22,.12);border-radius:4px;padding:16px 18px;align-self:start}
+  .new .hours-card h2{font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin:0 0 8px;font-weight:600}
+  .new table.hours{width:100%;font-size:14.5px;margin:0}
+  .new table.hours th,.new table.hours td{border:0;border-bottom:1px solid rgba(27,26,22,.1);padding:7px 0;text-align:left;letter-spacing:0;text-transform:none;font-weight:400;color:#1B1A16;vertical-align:baseline}
+  .new table.hours th{color:var(--ink3);font-size:13px;width:7.5em}
+  .new table.hours td{font-variant-numeric:tabular-nums}
+  .new table.hours tr:last-child th,.new table.hours tr:last-child td{border-bottom:0}
+  .new .closed{margin-top:12px;padding-top:10px;border-top:1px solid rgba(27,26,22,.1);font-size:12.5px;color:var(--ink3)}
+  .new .strip{border-top:1px solid rgba(27,26,22,.12);border-bottom:1px solid rgba(27,26,22,.12);padding:14px 0;font-size:13px;color:#4C4842;display:flex;gap:22px;flex-wrap:wrap}
+  .new .strip b{font-variant-numeric:tabular-nums;color:#1B1A16}
+  .new .sec{padding:38px 0}
+  .new .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .new .sec-h h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:0;letter-spacing:-.01em}
+  .new .sec-h a{font-size:13px;color:#1F5C46;text-decoration:none;border-bottom:1px solid rgba(31,92,70,.4)}
+  /* 新书仍是原站那 3 本，排成 1 大 2 小（初稿为了凑「1 大 3 小」多写了一本原站没有的书） */
+  .new .books{display:grid;grid-template-columns:1.55fr 1fr 1fr;gap:1px;background:rgba(27,26,22,.14);border:1px solid rgba(27,26,22,.14)}
+  .new .book{background:#F7F4EC;padding:16px;display:flex;flex-direction:column;gap:6px;transition:transform .16s ease,background-color .16s ease}
+  .new .book:hover{transform:translateY(-2px);background:#fff}
+  .new .book.lead{padding:22px;grid-row:span 1}
+  .new .book .cov{background:#E6E0D2;border-radius:2px;height:84px;margin-bottom:6px;display:flex;align-items:flex-end;justify-content:flex-end;padding:8px;font-family:var(--mono);font-size:11px;color:#6B6558;letter-spacing:.04em}
+  .new .book.lead .cov{height:118px;font-size:12px}
+  .new .book h3{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.35;margin:0}
+  .new .book.lead h3{font-size:22px}
+  .new .book .au{font-size:12.5px;color:var(--ink3);margin:0}
+  .new .events{border-top:1px solid rgba(27,26,22,.12)}
+  /* 活动行的日期块带开始时间（原站每条活动都有时间）；没有加原站没有的地点、名额与报名状态 */
+  .new .ev{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(27,26,22,.1)}
+  .new .ev .d{font-variant-numeric:tabular-nums;font-size:13px;color:var(--ink3);line-height:1.4}
+  .new .ev .d b{display:block;font-size:22px;color:#1B1A16;font-weight:400;letter-spacing:-.02em}
+  .new .ev .d em{display:block;font-style:normal;color:#1B1A16}
+  .new .ev h3{font-size:16px;font-weight:500;margin:0}
+  .new .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:s}
+  .new .step{border-top:2px solid #1F5C46;padding-top:12px}
+  .new .step b{display:block;font-size:15px;margin-bottom:4px}
+  .new .step p{margin:0;font-size:13.5px;color:#4C4842}
+  /* 空状态是「状态设计示意」，不属于首页正文，所以单独标出来 */
+  .new .demo-label{font-size:12px;letter-spacing:.08em;color:var(--ink3);margin:26px 0 0;font-weight:600}
+  .new .empty{background:#fff;border:1px dashed rgba(27,26,22,.3);border-radius:4px;padding:16px 18px;margin-top:8px}
+  .new .empty b{font-size:14.5px}
+  .new .empty p{margin:4px 0 0;font-size:13.5px;color:var(--ink3)}
+  .new .foot{background:#123B2E;color:#CFE0D8;padding:30px 0 26px;margin-top:10px}
+  .new .foot .cols{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:28px}
+  .new .foot h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9FBBAF;margin:0 0 8px;font-weight:600}
+  .new .foot a{color:#CFE0D8;text-decoration:none;font-size:13.5px;display:block;margin-bottom:4px}
+  .new .foot a:hover{color:#fff;text-decoration:underline}
+  .new .foot .legal{display:flex;gap:16px;margin-top:20px;padding-top:12px;border-top:1px solid rgba(207,224,216,.2);font-size:12.5px;color:#9FBBAF}
+  .new :focus-visible{outline:2px solid #1F5C46;outline-offset:3px}
+  .new .skip{position:absolute;left:-9999px;top:0;background:#1F5C46;color:#fff;padding:8px 12px;z-index:9}
+  .new .skip:focus{left:8px}
+  @media (max-width:860px){
+    .wrap{padding:0 16px}
+    h1{font-size:32px}
+    .meta{grid-template-columns:1fr 1fr}
+    .two{grid-template-columns:1fr}
+    .new .hero{grid-template-columns:1fr;gap:24px}
+    .new .books{grid-template-columns:1fr 1fr}
+    .new .steps{grid-template-columns:1fr}
+    /* 导航在窄屏不隐藏：换到标题下方第二行自动换行（初稿是 display:none 且没有别的入口，浏览器复核时发现并改正） */
+    .new .head{flex-wrap:wrap;gap:12px 16px}
+    .new nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin-left:0;order:3;width:100%;padding-top:8px;border-top:1px solid rgba(27,26,22,.12)}
+    .new .search{margin-left:auto}
+    .new .foot .cols{grid-template-columns:1fr}
+  }
+</style>
+
+<style data-atlas-narrow>
+/* 图谱窄屏适配（视口不超过 480px 时生效）：网格允许收缩、长串折行、代码块与表格在自身内横向滚动。更宽的屏幕上呈现不变。 */
+@media (max-width:480px){
+*,*::before,*::after{min-width:0}
+body{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+td pre,th pre{white-space:pre-wrap;overflow-x:visible}
+/* 表格保留舒适列宽（自然宽度，最宽 560px），放不下时在上一级容器里横向滚动，而不是把列压到只剩一个字 */
+:has(> table){overflow-x:auto}
+table{display:table;width:max-content;max-width:max(560px,100%);min-width:100%}
+img,video,canvas{max-width:100%;height:auto}
+svg[viewBox]{max-width:100%;height:auto}
+.two{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="bar">产出依据：<b>redesign-existing-projects</b> · 需求：<b>梧桐里社区图书馆的首页要改版：保留现有信息架构与全部内容（导航、公告、新书、开馆…</b></div>
+
+<header class="mast wrap">
+  <p class="eyebrow">技能实跑记录 · 现有项目改版</p>
+  <h1>梧桐里社区图书馆：先诊断，再动手改首页</h1>
+  <p class="dek">把 SKILL.md 当操作手册走一遍：扫描技术栈与设计模式 → 按清单逐项诊断 → 按视觉影响排优先级 → 在原有栈上做定点修改。旧版的信息架构、栏目与文案全部保留，改的是表达方式。</p>
+  <dl class="meta">
+    <div><dt>技能</dt><dd>redesign-existing-projects</dd></div>
+    <div><dt>站点</dt><dd>梧桐里社区图书馆（虚构）</dd></div>
+    <div><dt>技术栈</dt><dd>纯 HTML + 一个 CSS 文件，无框架</dd></div>
+    <div><dt>本轮范围</dt><dd>首页一屏 + 首屏以下三个区块</dd></div>
+  </dl>
+</header>
+
+<section class="rec">
+  <div class="wrap">
+    <div class="shead"><span class="num">01</span><h2>扫描：项目里已经有什么</h2></div>
+    <p class="hdek">技能要求先读代码再动手，明确框架、样式写法和现有设计模式。下面是扫描结果，决定了后面所有修改都只能落在同一个 CSS 文件里。</p>
+    <div class="two">
+      <div>
+        <table>
+          <caption class="cap" style="text-align:left">扫描到的现状</caption>
+          <tbody>
+            <tr><td>框架</td><td>无。服务端直出 HTML，模板 4 个：首页 / 列表 / 详情 / 表单</td></tr>
+            <tr><td>样式写法</td><td>单个 <code>site.css</code>，全局类名，无预处理器、无变量、无工具类</td></tr>
+            <tr><td>布局方式</td><td>固定 960px 容器 + <code>float</code> 与表格混用</td></tr>
+            <tr><td>字体</td><td>只声明了 <code>SimSun</code> 与 <code>SimHei</code>，字号 11–13px</td></tr>
+            <tr><td>图片</td><td>封面位用灰色占位块，<code>alt</code> 全部写作「图片」</td></tr>
+            <tr><td>交互</td><td>无 JS 依赖；链接跳转 + 一个纯 HTML 搜索表单</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="quote">“Scan — Read the codebase. Identify the framework, styling method (Tailwind, vanilla CSS, styled-components, etc.), and current design patterns.”</p>
+        <div class="note"><b>扫描结论：</b>项目没有构建链，技能的规则是「项目无框架就用原生 CSS」，所以本轮不引入 Tailwind、不引入字体文件，所有改动写进 <code>site.css</code> 的同一个 <code>:root</code> 与既有选择器。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rec" id="before">
+  <div class="wrap">
+    <div class="shead"><span class="num">02</span><h2>改版前：信息架构没问题，表达停在 2012 年</h2></div>
+    <p class="hdek">栏目顺序、公告位、新书位、开馆时间、办证入口都在，居民找得到东西。问题全在视觉与状态上。</p>
+    <div class="frame">
+      <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">wutongli-library.example/</span></div>
+      <div class="frame-body">
+        <div class="old">
+          <div class="banner">
+            <h1>梧桐里社区图书馆</h1>
+            <p>Wutongli Community Library · 梧桐里街道办事处 主办</p>
+          </div>
+          <table class="nav">
+            <tr>
+              <td class="on">网站首页</td><td>馆藏查询</td><td>活动日历</td><td>办证指南</td><td>志愿服务</td><td>关于我们</td>
+            </tr>
+          </table>
+          <div class="notice">&gt;&gt; 12月8日：少儿阅览室空调检修，暂时关闭，恢复时间另行通知。&lt;&lt;</div>
+          <div class="body">
+            <div class="side">
+              <div class="box">
+                <div class="t">开馆时间</div>
+                <div class="c">
+                  <table class="hours">
+                    <tr><td>周一</td><td>闭馆</td></tr>
+                    <tr><td>周二至周五</td><td>9:00-20:30</td></tr>
+                    <tr><td>周六、周日</td><td>9:00-17:30</td></tr>
+                    <tr><td>法定节假日</td><td>另行通知</td></tr>
+                  </table>
+                </div>
+              </div>
+              <div class="box">
+                <div class="t">快捷入口</div>
+                <div class="c">
+                  <div style="line-height:2">&gt; <a href="#">个人借阅查询</a><br>&gt; <a href="#">续借预约</a><br>&gt; <a href="#">电子资源登录</a><br>&gt; <a href="#">场地预约</a><br>&gt; <a href="#">捐赠图书</a></div>
+                </div>
+              </div>
+            </div>
+            <div class="main">
+              <div class="sect">新书推荐</div>
+              <div class="books">
+                <div class="book"><div class="ph">图书封面</div><div class="bt">河流尽头是海</div><div class="ba">著者：林见鹿 / 索书号 I247.5/8821</div></div>
+                <div class="book"><div class="ph">图书封面</div><div class="bt">屋顶下的植物学</div><div class="ba">著者：周砚 / 索书号 S68/3302</div></div>
+                <div class="book"><div class="ph">图书封面</div><div class="bt">给孩子的城市地图</div><div class="ba">著者：许一苇 / 索书号 K992/1177</div></div>
+              </div>
+              <div class="sect">近期活动</div>
+              <ul class="list">
+                <li><a href="#">12月13日（周六）10:00 绘本共读会：《给孩子的城市地图》</a></li>
+                <li><a href="#">12月20日（周六）14:00 旧书交换日：带三本换三本</a></li>
+                <li><a href="#">12月27日（周六）19:00 夜间开放：自习室延长至 22:00</a></li>
+              </ul>
+              <div class="sect">办证指南</div>
+              <p style="margin:0 0 6px">持本人身份证或户口本，到馆一楼服务台办理，押金 100 元，即时领取。读者证可在全市公共图书馆通借通还。</p>
+              <div><a class="btn" href="#">在线办证</a><a class="btn" href="#">办证须知</a></div>
+            </div>
+          </div>
+          <div class="foot">
+            地址：梧桐里12号院东门 · 邮编 100000 · 电话 010-00000000<br>
+            版权所有 © 梧桐里社区图书馆 · 建议使用 IE8.0 以上浏览器 · 最佳分辨率 1024×768
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="cap">改版前：固定 960px，窄于 960px 时整页横向滚动；三等分卡片、居中标题、黄底红字通知条是主要特征。</p>
+  </div>
+</section>
+
+<section class="rec">
+  <div class="wrap">
+    <div class="shead"><span class="num">03</span><h2>诊断清单：按技能的审计项逐条对</h2></div>
+    <p class="hdek">技能给的是一张固定清单（字体、颜色与表面、布局、交互与状态、内容、组件、图标、代码质量、遗漏项）。下面每条都写明「清单原词 → 本站的具体位置」。</p>
+    <table>
+      <thead><tr><th style="width:78px">编号</th><th style="width:132px">审计分类</th><th>清单条目（原文要点）</th><th style="width:34%">本站证据</th><th style="width:64px">级别</th></tr></thead>
+      <tbody>
+        <tr><td>D1</td><td>Typography</td><td>Browser default fonts or Inter everywhere → 换成有性格的字体</td><td>只有 <code>SimSun</code> 正文、<code>SimHei</code> 标题两套系统字体，没有衬线标题与无衬线正文的搭配</td><td><span class="tag p1">P1</span></td></tr>
+        <tr><td>D2</td><td>Typography</td><td>Body text too wide → 正文限到约 65 字符</td><td>正文栏 720px，12px 字号下一行排得下约 60 个汉字，约合 120 个西文字符</td><td><span class="tag p1">P1</span></td></tr>
+        <tr><td>D3</td><td>Typography</td><td>Only Regular (400) and Bold (700) → 加入 500/600</td><td>全站只有常规与加粗，标题靠字号硬撑</td><td><span class="tag">P2</span></td></tr>
+        <tr><td>D4</td><td>Typography</td><td>Numbers in proportional font → 用等宽数字</td><td>开馆时间、索书号、电话都是比例数字，竖排对不齐</td><td><span class="tag">P3</span></td></tr>
+        <tr><td>D5</td><td>Color</td><td>Oversaturated accent colors → 饱和度压到 80% 以下</td><td>通知条 <code>#FFFFCC</code> 底 + <code>#CC0000</code> 纯红字</td><td><span class="tag p1">P1</span></td></tr>
+        <tr><td>D6</td><td>Color</td><td>Mixing warm and cool grays → 只用一套灰</td><td>中性灰 <code>#E9E9E9</code>、冷蓝 <code>#2E6DA4</code>、暖灰按钮 <code>#CFCFCF</code> 混用</td><td><span class="tag">P2</span></td></tr>
+        <tr><td>D7</td><td>Surfaces</td><td>Flat design with zero texture / Generic box-shadow</td><td>纯白底 + 1px 灰框，无层次；按钮用灰阶渐变模拟立体</td><td><span class="tag">P2</span></td></tr>
+        <tr><td>D8</td><td>Layout</td><td>Three equal card columns as feature row → 换非对称或交错</td><td>「新书推荐」三张等宽等高卡片，封面位大小完全一致</td><td><span class="tag p1">P1</span></td></tr>
+        <tr><td>D9</td><td>Layout</td><td>Everything centered and symmetrical</td><td>页头、通知条、页脚全部居中；左右栏宽度 210/720 一刀切</td><td><span class="tag">P2</span></td></tr>
+        <tr><td>D10</td><td>Layout</td><td>No max-width container → 加容器约束与自适应</td><td>固定 <code>width:960px</code>，没有 <code>max-width</code>，窄屏直接横向滚动</td><td><span class="tag p0">P0</span></td></tr>
+        <tr><td>D11</td><td>Layout</td><td>Symmetrical vertical padding / Missing whitespace</td><td>各区块上下内边距一律 10px，内容挤在一起没有呼吸</td><td><span class="tag">P2</span></td></tr>
+        <tr><td>D12</td><td>Interactivity</td><td>No hover states / No active feedback / Instant transitions</td><td>按钮、链接、卡片均无 hover 与按下反馈，无过渡</td><td><span class="tag p1">P1</span></td></tr>
+        <tr><td>D13</td><td>Interactivity</td><td>Missing focus ring → 键盘可见焦点</td><td>样式表里没有任何 <code>:focus</code> 规则（浏览器默认焦点环实测还在）；主导航是纯文本的表格单元格，键盘 Tab 不进去</td><td><span class="tag p0">P0</span></td></tr>
+        <tr><td>D14</td><td>Interactivity</td><td>No empty states / No error states</td><td>首页上看不到任何空状态、错误状态的处理；馆藏查询无结果时的页面不在本页范围</td><td><span class="tag p1">P1</span></td></tr>
+        <tr><td>D15</td><td>Content</td><td>AI copywriting cliches → 写平实、具体的语言</td><td>未命中：文案都是平实的事务性说明，没有口号；只有日期一律不写年份</td><td><span class="tag">未命中</span></td></tr>
+        <tr><td>D16</td><td>Components</td><td>Accordion FAQ / 3-card carousel testimonials</td><td>未命中：没有折叠式常见问题，也没有轮播；页脚只是两行 11px 小字</td><td><span class="tag">未命中</span></td></tr>
+        <tr><td>D17</td><td>Iconography</td><td>Lucide or Feather icons exclusively / Missing alt text</td><td>没有图标系统，链接前缀统一用「&gt;」；封面位是灰底占位块（扫描记录：原站封面的 <code>alt</code> 写作「图片」）</td><td><span class="tag">P2</span></td></tr>
+        <tr><td>D18</td><td>Code</td><td>Div soup / Missing skip-to-content link</td><td>导航用 <code>&lt;table&gt;</code> 排版；页面没有跳到正文的链接，没有 404 页</td><td><span class="tag">P2</span></td></tr>
+      </tbody>
+    </table>
+    <p class="cap">级别按「用户会不会因此找不到东西」判断：P0 阻断（窄屏不可用、键盘不可用），P1 明显影响观感与效率，P2 该修，P3 有余力再修；「未命中」是清单条目在本站找不到对应证据。</p>
+  </div>
+</section>
+
+<section class="rec">
+  <div class="wrap">
+    <div class="shead"><span class="num">04</span><h2>优先级：技能给的七步顺序，本轮做到第几步</h2></div>
+    <p class="hdek">技能规定按视觉影响排序，先做「换字体」这种低风险高回报的动作。下表照抄它的顺序，只多一列「本轮决定」。</p>
+    <table>
+      <thead><tr><th style="width:52px">序</th><th style="width:26%">技能原文的顺序</th><th style="width:34%">本站对应动作</th><th style="width:14%">本轮</th><th>预期影响</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Font swap — 最大的即时改善，风险最低</td><td>标题用 <code>Georgia</code> 衬线，正文用系统无衬线；建立 12/14/16/22/28/46 六级字号</td><td><span class="tag ok">已做</span></td><td>一屏之内气质完全改变</td></tr>
+        <tr><td>2</td><td>Color palette cleanup — 去掉冲突与过饱和色</td><td>只留一套墨绿 <code>#1F5C46</code> 作强调色，灰阶统一为暖灰；删掉红黄通知条</td><td><span class="tag ok">已做</span></td><td>去掉「政务感」的主要来源</td></tr>
+        <tr><td>3</td><td>Hover and active states — 让界面活起来</td><td>按钮 hover 上移 1px、按下压 1px；卡片 hover 上移 2px；补 <code>:focus-visible</code></td><td><span class="tag ok">已做</span></td><td>可点区域变得可辨认</td></tr>
+        <tr><td>4</td><td>Layout and spacing — 网格、容器、统一内边距</td><td>960px 固定宽改为 <code>max-width:1100px</code> + 栅格；三等分卡片改 1 大 2 小；区块上下内边距统一 38px</td><td><span class="tag ok">已做</span></td><td>解决 P0 的窄屏横向滚动</td></tr>
+        <tr><td>5</td><td>Replace generic components — 换掉套路化组件</td><td>新书卡片去边框、用底色分层；活动改成带开始时间的日期块列表；页脚从两行小字改三栏 + 法律链接</td><td><span class="tag ok">已做</span></td><td>去掉「三栏卡片」的模板感</td></tr>
+        <tr><td>6</td><td>Add loading, empty and error states</td><td>补了一个馆藏查询的空状态示意（页面上标明是状态示意）；搜索框做成了真的输入框，但提交与校验没有做，所以没有行内错误提示</td><td><span class="tag p1">部分完成</span></td><td>「查不到」不再是死路</td></tr>
+        <tr><td>7</td><td>Polish typography scale and spacing</td><td>数字改 <code>tabular-nums</code>、行高 1.7 已做；逐级字号与间距的整体打磨留到下一轮</td><td><span class="tag">部分 · 余下留到下一轮</span></td><td>收尾质感</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>取舍：</b>技能写「小步定点修改，不做大重写」，所以本轮不动栏目、不换文案主体、不引入图标库（那会新增依赖），只做前六步里能在同一个 <code>site.css</code> 内完成的部分。第 7 步的余下部分留到下一轮。</div>
+  </div>
+</section>
+
+<section class="rec" id="after">
+  <div class="wrap">
+    <div class="shead"><span class="num">05</span><h2>改版后：同样的内容，换一种说法</h2></div>
+    <p class="hdek">栏目、开馆时间、公告、新书、活动、办证说明、地址电话全部照旧，事实性内容与改版前逐字核对过。变化在字体、颜色、栅格、状态与留白。</p>
+    <div class="frame">
+      <div class="frame-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">wutongli-library.example/</span></div>
+      <div class="frame-body">
+        <div class="new">
+          <a class="skip" href="#new-main">跳到正文</a>
+          <div class="top"><div class="wrap" style="padding:0 24px"><div class="in"><span>周二至周五 9:00–20:30 · 周六、周日 9:00–17:30 · 周一闭馆</span><span>法定节假日开馆时间另行通知</span></div></div></div>
+          <div class="wrap" style="padding:0 24px">
+            <div class="head">
+              <div class="wordmark">梧桐里社区图书馆<span>Wutongli Community Library · 梧桐里街道办事处 主办</span></div>
+              <nav aria-label="主导航"><a class="on" href="#new-main">首页</a><a href="#">馆藏查询</a><a href="#">活动日历</a><a href="#">办证指南</a><a href="#">志愿服务</a><a href="#">关于我们</a></nav>
+              <form class="search" role="search" action="#"><input type="search" aria-label="搜书名、作者或索书号" placeholder="搜书名、作者或索书号"></form>
+            </div>
+            <main id="new-main">
+              <div class="hero">
+                <div>
+                  <h1>借一本书，<br>顺便坐一个下午。</h1>
+                  <p class="lede">社区自己的图书馆，就在梧桐里 12 号院东门；周一闭馆。</p>
+                  <div class="acts"><a class="btn pri" href="#">查馆藏</a><a class="btn alt" href="#">在线办证</a></div>
+                </div>
+                <div class="hours-card">
+                  <h2>开馆时间</h2>
+                  <table class="hours"><tbody>
+                    <tr><th scope="row">周一</th><td>闭馆</td></tr>
+                    <tr><th scope="row">周二至周五</th><td>9:00–20:30</td></tr>
+                    <tr><th scope="row">周六、周日</th><td>9:00–17:30</td></tr>
+                    <tr><th scope="row">法定节假日</th><td>另行通知</td></tr>
+                  </tbody></table>
+                  <div class="closed">12 月 8 日：少儿阅览室空调检修，暂时关闭，恢复时间另行通知。</div>
+                </div>
+              </div>
+              <div class="strip"><span>办证地点 <b>一楼服务台</b></span><span>押金 <b>100 元</b></span><span>领证 <b>即时领取</b></span><span>通借通还 <b>全市公共图书馆</b></span></div>
+
+              <div class="sec">
+                <div class="sec-h"><h2>新书推荐</h2><a href="#">馆藏查询 →</a></div>
+                <div class="books">
+                  <article class="book lead"><div class="cov">I247.5/8821</div><h3>河流尽头是海</h3><p class="au">著者：林见鹿</p></article>
+                  <article class="book"><div class="cov">S68/3302</div><h3>屋顶下的植物学</h3><p class="au">著者：周砚</p></article>
+                  <article class="book"><div class="cov">K992/1177</div><h3>给孩子的城市地图</h3><p class="au">著者：许一苇</p></article>
+                </div>
+              </div>
+
+              <div class="sec">
+                <div class="sec-h"><h2>近期活动</h2><a href="#">活动日历 →</a></div>
+                <div class="events">
+                  <div class="ev"><div class="d"><b>13</b>12 月 · 周六<em>10:00</em></div><h3>绘本共读会：《给孩子的城市地图》</h3></div>
+                  <div class="ev"><div class="d"><b>20</b>12 月 · 周六<em>14:00</em></div><h3>旧书交换日：带三本换三本</h3></div>
+                  <div class="ev"><div class="d"><b>27</b>12 月 · 周六<em>19:00</em></div><h3>夜间开放：自习室延长至 22:00</h3></div>
+                </div>
+              </div>
+
+              <div class="sec">
+                <div class="sec-h"><h2>办证指南</h2><a href="#">办证须知 →</a></div>
+                <div class="steps">
+                  <div class="step"><b>1 · 带上证件</b><p>本人身份证或户口本。</p></div>
+                  <div class="step"><b>2 · 到一楼服务台办理</b><p>交押金 100 元，即时领取。</p></div>
+                  <div class="step"><b>3 · 全市通借通还</b><p>读者证可在全市公共图书馆通借通还。</p></div>
+                </div>
+                <p class="demo-label">状态设计示意 · 馆藏查询没有结果时</p>
+                <div class="empty">
+                  <b>馆藏里暂时没有「量子力学」</b>
+                  <p>试试「量子物理」「科普」，或者换一个相近的书名。也可以到服务台登记「想借这本书」，到馆后我们会通知你。</p>
+                </div>
+              </div>
+            </main>
+          </div>
+          <div class="foot">
+            <div class="wrap" style="padding:0 24px">
+              <div class="cols">
+                <div><h3>梧桐里社区图书馆</h3><p style="font-size:13.5px;margin:0">地址：梧桐里 12 号院东门<br>邮编 100000 · 电话 010-00000000<br>梧桐里街道办事处 主办</p></div>
+                <div><h3>快捷入口</h3><a href="#">个人借阅查询</a><a href="#">续借预约</a><a href="#">电子资源登录</a><a href="#">场地预约</a><a href="#">捐赠图书</a></div>
+                <div><h3>栏目</h3><a href="#">馆藏查询</a><a href="#">活动日历</a><a href="#">办证指南</a><a href="#">志愿服务</a><a href="#">关于我们</a></div>
+              </div>
+              <div class="legal"><span>隐私政策</span><span>服务条款</span><span>无障碍说明</span><span style="margin-left:auto">版权所有 © 梧桐里社区图书馆</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="cap">改版后：同一批栏目与文案，字体、栅格、颜色与状态重做；窄屏下两列变一列，不再横向滚动，导航换到第二行而不是藏起来。</p>
+  </div>
+</section>
+
+<section class="rec">
+  <div class="wrap">
+    <div class="shead"><span class="num">06</span><h2>改动清单：改在哪、原来是什么</h2></div>
+    <p class="hdek">按技能「保持可审查的小改动」的要求，逐条列出选择器级别的原值与新值，方便回退。</p>
+    <table>
+      <thead><tr><th style="width:22%">位置</th><th style="width:30%">原值</th><th>新值</th><th style="width:14%">对应诊断</th></tr></thead>
+      <tbody>
+        <tr><td><code>body</code></td><td>宋体 12px / 行高 1.65 / 宽 960px</td><td>系统无衬线 16px / 行高 1.7 / 容器 <code>max-width:1100px</code> 居中</td><td>D1 D2 D10</td></tr>
+        <tr><td><code>h1, h2</code></td><td>黑体加粗 27px / 13px，无字距</td><td><code>Georgia</code> 常规 46px / 28px，<code>letter-spacing:-.015em</code></td><td>D1 D3</td></tr>
+        <tr><td><code>.notice</code></td><td>黄底 <code>#FFFFCC</code> + 纯红 <code>#CC0000</code> 加粗居中</td><td>并进开馆时间卡片底部：细分隔线 + 13px 灰字，左对齐，不再用黄底红字</td><td>D5 D9</td></tr>
+        <tr><td><code>.btn</code></td><td>灰阶渐变 + <code>outset</code> 边框 + 圆角 0</td><td>单色填充 + 圆角 3px + hover 上移 1px + active 下压</td><td>D7 D12</td></tr>
+        <tr><td><code>table.nav</code></td><td>表格排版，等宽六格，选中态深蓝底</td><td><code>&lt;nav&gt;</code> + 弹性布局，六项都在，选中态只加下划线</td><td>D13 D18</td></tr>
+        <tr><td>侧栏「开馆时间」</td><td>左侧 210px 栏里的四行表格</td><td>搬进首屏右侧卡片，四行时间一字不改，下面接公告</td><td>D9 D11</td></tr>
+        <tr><td>侧栏「快捷入口」</td><td>五个文字链接，前缀「&gt;」</td><td>搬进页脚「快捷入口」栏，五个都在，去掉「&gt;」前缀</td><td>D17</td></tr>
+        <tr><td><code>.books</code></td><td>三等分卡片，各 235px，1px 灰框</td><td>1 大 2 小的非对称网格（还是原来那 3 本书），去卡片边框，用底色与 1px 分隔线分层</td><td>D8</td></tr>
+        <tr><td><code>.book .ph</code></td><td>灰底占位块，写着「图书封面」</td><td>带索书号的色块（纯文字，不是图片）</td><td>D17</td></tr>
+        <tr><td>活动列表</td><td>三行带下划线的链接，日期时间挤在标题前面</td><td>日期块（日 / 月 · 星期 / 开始时间）+ 标题，三场活动的时间与标题不变</td><td>D9</td></tr>
+        <tr><td>各区块</td><td>上下内边距 10px</td><td>统一 38px，首屏 44px；区块之间用 1px 线分隔</td><td>D11</td></tr>
+        <tr><td>数字</td><td>比例数字，时间与索书号竖排对不齐</td><td><code>font-variant-numeric: tabular-nums</code></td><td>D4</td></tr>
+        <tr><td>新增</td><td>无</td><td>首屏标语、跳到正文链接、<code>:focus-visible</code>、馆藏空状态示意、页脚法律链接；搜索框做成真的输入框（没有提交与校验）</td><td>D13 D14 D18</td></tr>
+        <tr><td>删除</td><td>「建议使用 IE8.0 以上浏览器 · 最佳分辨率 1024×768」</td><td>删掉这一行过时提示，其余页脚文字都保留</td><td>—</td></tr>
+        <tr><td><code>.foot</code></td><td>居中两行 11px 小字</td><td>三栏（地址电话 / 快捷入口 / 栏目）+ 法律链接一行，深墨绿底</td><td>D9</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="rec">
+  <div class="wrap">
+    <div class="shead"><span class="num">07</span><h2>验证到哪一层</h2></div>
+    <div class="two">
+      <div>
+        <h3>已做：检视层</h3>
+        <ul class="tight">
+          <li>逐条核对 18 条诊断与本页两版站点的对应关系，其中 2 条未命中，如实标出。</li>
+          <li>确认改版后仍保留 6 个导航项、4 行开馆时间、1 条公告、3 本书、3 个活动、5 个快捷入口与完整的地址电话。</li>
+          <li>检查新增的 <code>:focus-visible</code>、跳到正文链接、空状态示意在改版后的位置。</li>
+        </ul>
+        <h3>补做：真实浏览器渲染与内容对照（12 月 9 日复核）</h3>
+        <p class="hdek">初稿只做到检视层。复核用 Playwright 驱动无头 Chrome（158 版），把第 05 节的站点抽出来单独渲染，又对照第 02 节逐项比内容，照结果改了四处。</p>
+        <ul class="tight">
+          <li><b>断点与横向滚动：</b>1280 / 1100 / 900 / 861 / 860 / 800 / 600 / 481 / 480 / 390 / 324px 共 11 个宽度都没有横向滚动；861px 及以上首屏两列、新书一行三格，860px 及以下变一列、两列。</li>
+          <li><b>改正一，导航在窄屏被藏掉：</b>初稿在 860px 以下写的是 <code>nav{display:none}</code>，又没有菜单按钮，手机上六个栏目都没了入口，违背「不破坏现有功能」。现在导航换到标题下方第二行，自动换行，任何宽度下六项都在。</li>
+          <li><b>改正二，头部导航少了一项：</b>初稿的导航只有 5 项，原站的「志愿服务」被挪进页脚还改了名。已补回头部导航，页脚链接保留。</li>
+          <li><b>改正三，次按钮被撑高：</b>次按钮的类名 <code>sec</code> 与区块类名 <code>.sec</code>（上下 38px 内边距）撞车，按钮被撑到 103px 高。改名为 <code>alt</code> 后两个按钮都是 45px 高。</li>
+          <li><b>改正四，内容走了样：</b>逐项对照才发现，初稿的改版后页面改了事实：周末开闭馆时间被改成和工作日一样，三场活动的开始时间被删掉或改写（旧书交换日的 14:00 变成「全天」），公告的恢复日期被写成「预计 12 月 10 日」；电话、邮编、主办单位和两个快捷入口不见了；还多出第 4 本书、到馆人次、藏书册数这类原站没有的数据。已按需求「全部内容一个不少」逐项还原：39 条事实性内容与 3 条活动在改版前后都能逐字对上，原站没有的数据一个不剩。首屏标语是新写的，在改动清单里单列。</li>
+          <li><b>键盘走查：</b>在 1280 / 800 / 390px 下从头 Tab 到尾各 23 个焦点站，每个都有可见的焦点指示（搜索框的焦点环画在外层胶囊上）；第一个是「跳到正文」，回车后地址变 <code>#new-main</code>、正文顶到视口顶部。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>仍未做</h3>
+        <ul class="tight">
+          <li>屏幕阅读器实测没有做。只在可访问性树里看了一眼：空状态示意是一行文字加一个段落，没有额外标注，实际朗读效果没有听过。</li>
+          <li>技能要求「每次改动后都测试」。初稿没有做；复核只在全部改完之后测了最终状态，没有逐改动验证。</li>
+          <li>搜索框只有输入框，没有提交与校验，所以技能清单里的「行内错误提示」没有做。</li>
+          <li>「旧项目」是在本页内重建的虚构站点，没有真实用户、真实浏览器历史可以回归；除首页外的栏目都只是占位链接。</li>
+          <li>没有在真机（iOS Safari、Android Chrome）上看过，只用了桌面的无头 Chrome。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

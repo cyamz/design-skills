@@ -1,0 +1,19 @@
+{
+  "lead": "把「加个动效」变成一道频率门加五级决策，参数全部取自技能表格",
+  "howItWorks": [
+    "第 1 步先过频率门：100+ 次/天（快捷键、命令面板）永不动；几十次/天（hover、列表）近不可见或不动；偶尔（弹层、抽屉、toast）标准动效；罕见/首次才允许动效预算。键盘触发的操作直接出局，没有商量。",
+    "第 2 步用给定词汇命名目的：Feedback / Spatial consistency / State indication / Preventing a jarring change / Explanation / Delight（只限罕见档）；叫不出名字就不建。",
+    "第 3 步选最便宜够用的工具：CSS transition → @starting-style → CSS animation → WAAPI → Motion 库，逐级往下停；要的是组件（toast、抽屉）而不是动效时，先去组件库选型再谈动效。",
+    "第 4–5 步定属性与参数：只动 transform / opacity（clip-path 是公认例外，height 只容忍手风琴）；禁止 scale(0)；曲线与时长从技能表格取——内建 ease-out 太弱、ease-in 禁用，UI 一律 300ms 内（弹层/抽屉/toast 是书面例外），手势类换 spring（bounce 0.1–0.3）。",
+    "第 6–7 步管中断退出与门控：高频触发的元素用 transition 不用 keyframes（可从当前值重定向）；退出走进入的路径；prefers-reduced-motion 给更温和的版本而非全关，hover 门控用 (hover:hover) and (pointer:fine)；收尾过 Never Ship 自查表。"
+  ],
+  "deps": "依赖：无——原生 CSS transition / @starting-style / animation + IntersectionObserver 即可覆盖；需要弹簧物理或手势中断时才引入 Motion（motion.dev）",
+  "notFor": [
+    "审查已有动效或整库动效体检——SKILL.md 开头写明那是 review-animations 与 improve-animations 的职责",
+    "React Native / Expo 的动效——归 animate-expo"
+  ],
+  "quotes": [
+    "Never present motion options as a menu. Make the call, state the reasoning in one line, write the code.",
+    "Reduced motion and hover gating ship with the animation, not as a follow-up."
+  ]
+}

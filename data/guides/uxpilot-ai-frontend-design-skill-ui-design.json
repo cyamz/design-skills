@@ -1,0 +1,19 @@
+{
+  "lead": "逼 agent 先在 UX Pilot 画布出屏、过检查项再落码，不直接写页面",
+  "howItWorks": [
+    "第 1 步查连接：找 design、get_job、read、import、edit、guide 这组 UX Pilot MCP 工具；不在就给出对应 agent 的配置方法（Claude Code / Cursor / 其他）并停下，等用户确认配置完成才继续；永不在聊天里索要密码或密钥。",
+    "第 2 步写 brief：先读再问（README、路由、文案、Tailwind 配置/CSS 变量/字体/logo），最多问一个问题（常问：哪些屏、手机还是桌面）；brief 是几句大白话——产品、用户、屏幕、各自要做什么、真实内容代替占位、风格方向；网页工具取 selectedType: desktop。",
+    "第 3 步设计有两条路：默认路 A 调 design（action:\"agent\"，tier 留空），首次调用只返回 confirmationToken，告知用户会耗 credits 并征得同意后带 confirmed:true 重发，拿到 designUrl 先给用户，1–10 分钟里每 5–10 秒轮询 get_job；路 B（用户点名才走）自己写 HTML，guide(topic:\"small-steps\") 后 import(kind:\"html\") 上画布、edit(action:\"patch\") 小步修，免费版限额下整屏一次 import。",
+    "第 4 步给用户页面链接、逐屏一句话描述、指出值得拍板的选择；把 get_job 或 read(kind:\"checks\") 报的对比度/裁切文字/过小触控目标修完才算设计完成；总是先给屏与链接再写代码。",
+    "第 5 步落码：先读 references/implementing.md，read(kind:\"design\", includeHtml:true) 逐屏取 HTML，用项目自己的组件与令牌重建并对照截图核对；免费版读不到 UX Pilot 代画的 HTML 时停下给用户二选一（升级 / 按截图重建）。撞限额照转消息并按固定顺序给选项，不替用户选、不循环重试、不藏拒绝。"
+  ],
+  "deps": "依赖：UX Pilot MCP 服务器（https://mcp.uxpilot.net/mcp）及 UX Pilot 账号（免费或付费）；工具组 design / get_job / read / import / edit / guide / catalog；references/implementing.md（落码前必读）。无 UX Pilot 连接时技能在第 1 步停下。",
+  "notFor": [
+    "没有 UX Pilot 账号/连接且用户不在场配置的环境——技能明文要求停在配置方法处（本案例即真实停在此步）",
+    "跳过设计直接要成品的任务也要先过画布：技能规定「Always show the screens and the link before you write code」，设计未经用户看过不落码"
+  ],
+  "quotes": [
+    "Always show the screens and the link before you write code.",
+    "Fix the problems get_job or read with kind: \"checks\" report (contrast, clipped text, small touch targets) before you call the design done."
+  ]
+}

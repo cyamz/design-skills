@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "为可持续洗衣液品牌「漂白之外」写一份品牌识别 brief。品牌为虚构：浓缩洗衣液加补充装，不含漂白剂、磷酸盐与荧光增白剂；受众是 25–40 岁、会看成分表的城市家庭与租房青年，但不想为「环保」溢价 30%，定位「可负担的可持续」，并明确要求避开叶子、水滴、地球、回收箭头等环保俗套。",
+  "basis": [
+    "原文 \"Generate the brief in this order\" 规定按 01–08 固定顺序产出 → 页面 01–08 节依次为识别策略陈述、Logo 方向、色板、字体、图像与摄影、图标与插画、设计原则、品牌表达，各节英文小标（Identity Strategy / Logo Direction / Color Palette / Typography / Imagery / Iconography / Design Principles / Brand Expressions）与原文一一对应，页脚注明「依据 arnabbagxd/brand-building-skills@brand-identity 的 01–08 结构编写」。",
+    "原文 \"If brand context is missing, ask:\" 列出 8 个收集问题（\"Brand name and category\"、personality、audience、positioning、tone、references、avoid、use case）→ 页面 00 节「输入摘要」用两块面板按这八问给出答案：品牌与品类、个性（坦率克制有科学感）、受众、定位、语气、参考（Aesop/Blueland/Oatly）、要避免（叶子、水滴等）、使用场景（电商、包装、货架、社媒、提案）。",
+    "原文 \"describe 3 real logos (by name)\" 要求 3 个真实 logo 参考并说明各借什么 → 页面 02 节「三个真实 logo 参考」列 Aesop（借克制的排版秩序）、Blueland（借可持续不必土色的色彩勇气）、Oatly（借直言不讳的语气），每条都写了「不要借」的负面清单。",
+    "原文 \"Headlines / Subheads / Body / Labels\"（Typography 节的 Usage hierarchy 小项）规定字体层级 → 页面 04 节「层级」按 HEADLINES / SUBHEADS / BODY / LABELS 四级给出 Fraunces 600 28–56px 行高 1.1、Fraunces 500 18–22px、Inter 400 14–16px 行高 1.65、Inter 600 9–11px 全大写字距 +8% 的具体参数。",
+    "原文 \"Be specific — \"clean and modern\" means nothing. \"Helvetica-weight, tight kerning, no decorative elements\" means something\" 要求具体可执行 → 全文用参数替代形容词：残留环「2px 单线，缺口角度固定 25°」、苏打蓝面积「≤15%」、页面留白「不少于 40%」、网站正文「不小于 15px」、包装成分表「Inter 7pt 按含量降序」。"
+  ],
+  "notes": "案例页由上一轮执行产出，执行过程没有留下记录，以下是对照完整 SKILL.md（取自 arnabbagxd/brand-building-skills@main 的 skills/brand-identity/SKILL.md，经 gcore.jsdelivr.net 镜像下载）复核出的事实与偏差。该版本与本页「SKILL.md 原文」展示的内容逐词比对一致。偏差：1) 技能要求缺上下文时向用户提问，案例没有真实提问环节，00 节八项答案（受众、定位、语气等）均为执行者代答的假设；2) 是否真的检查过 .agents/brand-context.md 无法核实，只有页面自述「本次没有该文件」；3) 页面超出技能要求加了视觉演示（SVG 字标、5 个 SVG 图标、5 个触点的 CSS 缩略 mock），SKILL.md 只要求文字 brief；字标与版式用 Helvetica Neue/苹方/宋体等系统字体近似，页面自己标注「正式稿需替换为 04 节指定的字体」，Fraunces 与 Inter 并未实际嵌入；4) Related Skills（brand-strategy、brand-context、brand-voice、brand-guidelines）均未使用——技能只列为相关而非前置，不算违反，但策略输入因此只能虚构。品牌与数据均为虚构：「漂白之外 / BEYOND BLEACH」、32 次洗涤、少 70% 塑料、Aesop/Blueland/Oatly 的借用点皆为编写。",
+  "limits": "技能规定的用户提问环节没有真实执行（无用户可问），8 项品牌信息由执行者按页面需要代答；.agents/brand-context.md 的检查仅页面自述、无过程记录。"
+}

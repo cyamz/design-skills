@@ -1,0 +1,19 @@
+{
+  "lead": "按手册做两个互不见面的评估，再跑真检测器，合成带 0–4 打分的批评报告",
+  "howItWorks": [
+    "Step 1 准备：先调用 /impeccable 拿设计原则、反模式与上下文收集协议；还没有设计上下文就必须先跑 teach，并弄清这个界面要完成什么。",
+    "Step 2：发起两个互不知道对方输出的评估——Assessment A 是 LLM 设计评审（AI slop 判定、视觉层级到微文案的整体评审、认知负荷 8 项清单、情绪旅程、Nielsen 10 项 0–4 打分），Assessment B 跑 npx impeccable 确定性检测器抓 25 类模式。",
+    "Step 2 的隔离手段：优先把两个评估委托给独立 sub-agent；没有 sub-agent 就顺序执行、先把发现写进内部笔记；浏览器可用时各自开新标签页，用 [LLM] / [Human] 标题前缀区分。",
+    "Step 3 合成：不拼接、要交织——写清两边哪里一致、检测器抓到了 LLM 漏掉的什么、哪些是误报；结构为健康分表（10 项 0–4 + 评级带）、反模式判定、总体印象、做得好的 2–3 条、优先问题 3–5 条（P0–P3 + What/Why/Fix/建议命令）、人物红线、小观察、开放问题。",
+    "Step 4–5 收尾：按实际发现问 2–4 个带选项的问题（优先方向、设计意图、范围），再按用户选择给出排序的推荐命令清单，收尾固定 /polish，并建议改完重跑 /critique 看分数变化。"
+  ],
+  "deps": "依赖：检测器是 npm 包 impeccable（案例实跑 4.13.2，`npx impeccable detect --json <文件或目录>`，exit 2=有发现，首次运行可能下载自包含二进制）；Step 1 前置 /impeccable（设计原则与 DON'T 反模式清单）与设计上下文（没有就先跑 teach）；评分参考文件 heuristics-scoring / personas / cognitive-load（仓库现行版已合并为 skill/reference/critique-rubric.md，评级带与 P0–P3 定义在 critique.md）；sub-agent 用于两评估互相独立、没有可降级为顺序执行；浏览器自动化只服务叠层可视化与活页检查，CLI 扫描本地文件时非必需。",
+  "notFor": [
+    "只诊断不修复：产出是评分、优先级与建议命令，真正的界面修改要交给 /quieter、/layout、/clarify 等 impeccable 命令或人来执行",
+    "没有成形界面可评的需求（纯后端、流程、抽象策略）不适用；也不能当回归测试用——启发式打分依赖评审者判断，换上下文分数会浮动"
+  ],
+  "quotes": [
+    "Launch two independent assessments. Neither must see the other's output to avoid bias.",
+    "Be honest with scores. A 4 means genuinely excellent. Most real interfaces score 20-32."
+  ]
+}

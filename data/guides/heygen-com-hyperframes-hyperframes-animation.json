@@ -1,0 +1,19 @@
+{
+  "lead": "把动效拆成可组合的原子规则，并约束成可逐帧定位的时间轴",
+  "howItWorks": [
+    "默认做法是从 rules-index.md 挑 2–4 条原子规则，用一条暂停的 GSAP 时间轴粘合，比从蓝图起手更快、代码更少。",
+    "场景匹配现成多阶段模板（品牌揭示、社会证明等）时才加载 blueprint，直接取可运行的分阶段编排。",
+    "合成必须是单条暂停时间轴、可 seek、确定性：data-duration 决定长度，禁用 Math.random / Date.now / repeat:-1。",
+    "空间运动只用 GSAP transform 别名（x、y、scale、rotation），坐标在合成初始化时算好，不在 tween 时测量 DOM。",
+    "GSAP 是约 95% 场景的默认运行时，Lottie、Three.js、Anime.js、CSS、WAAPI、TypeGPU 按素材类型选用，可共存。"
+  ],
+  "deps": "依赖：HyperFrames CLI（npx hyperframes lint/check/snapshot/render）、GSAP；可选 Lottie、Three.js、Anime.js 等运行时适配器。",
+  "notFor": [
+    "静态版式或纯排版交付，不需要时间轴编排",
+    "审计现有代码库里的动效问题（应使用 improve-animations）"
+  ],
+  "quotes": [
+    "Pick 2-4 rules from rules-index.md, glue them together with a single paused GSAP timeline, done.",
+    "Spatial motion uses GSAP transform aliases only (x, y, scale, rotation)."
+  ]
+}

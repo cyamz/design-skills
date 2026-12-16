@@ -1,0 +1,14 @@
+{
+  "medium": "image",
+  "brief": "为云南保山的小批量烘焙品牌「晨野咖啡」生成一张产地故事插图，用在品牌故事页与包装内页。要讲的场景是「清晨的雾气里，一位咖农背着竹篓走过结满红果的咖啡树」。风格要温暖、有纪实插画感，不要文字，不要正脸。",
+  "basis": [
+    "SKILL.md「Pick the right model for the user's intent」：意图是单张、无图内文字的插画 → 走 t2i Route 1「FLUX 2 Klein 9B — default」，它是 photoreal + illustration 的全能款；因为不需要图内文字，不选 Route 2 GPT Image 2。",
+    "Route 1 的 Schema：prompt 最长约 512 token、subject-first declarative；steps 默认 25（9B）；width/height 默认 1024，常见 512–1536，画幅上限 16:9 → 取 1536×1024（3:2）适配故事页横图。",
+    "Prompting tips「Subject first, scene second, modifiers last」与「~25 for polish」→ prompt 按「主体 → 场景 → 光线/风格修饰」排列，steps 取 25 做终稿而不是 4–8 步的草稿。",
+    "Invoke 的写法：`runcomfy run <endpoint> --input '{...}' --output-dir ./out` → 页面里的调用代码保持完全相同的结构，只替换 endpoint、JSON 字段与输出目录。",
+    "「How it works」与「Exit codes」：CLI 会 POST 到 RunComfy Model API、轮询状态并把结果下载到 --output-dir；页面列出 0/64/65/69/75/77 的判读方式，方便复跑时定位问题。"
+  ],
+  "notes": "RunComfy 路由与命令只写到「可执行」为止：执行环境没有 RunComfy 账号与 RUNCOMFY_TOKEN，按 SKILL.md Schema 写出的 runcomfy run 命令没有执行，技能指定的 FLUX 2 Klein 9B 没有运行。实测 `npx -y @runcomfy/cli --version` 在执行环境（Windows）返回 npm EBADPLATFORM：@runcomfy/cli@0.2.0 只声明支持 darwin/linux，Windows 原生装不上，需在 WSL2 / macOS / Linux 运行。替代出图：2026-12-10 用 Nano Banana（Google Gemini 网页版图片生成，gemini.google.com/image，「Neon 高」模式，页面提示「正在使用 Nano Banana 3 生成图片」）出图——在真实浏览器里把本 meta 的 prompt 全文填进输入框发送，一条提示词出一张，生成后用页面下载按钮取回全尺寸 JPEG，存为 assets/examples/gencraft-labs-skills-ai-image-generation.jpg（2496×1664）。本 meta 的 prompt 即实际发送的完整文本：原提示词末尾以空行分隔补了一行「Aspect ratio: 3:2, landscape.」，是发送时补的——网页版宽高比下拉只有 16:9 / 4:3 / 3:4 / 9:16 / 1:1，没有 3:2，原命令用 1536×1024 表达的画幅意图改由这一行承担。模型选择上考虑过 Dreamina 4-0（illustration / concept-art lean），但 SKILL.md 把 FLUX 2 Klein 9B 定为默认全能款，且本例不依赖风格化角色，所以保留默认路由。尺寸用 1536×1024 而不是默认 1024×1024，是因为用途是故事页横图；SKILL.md 允许 512–1536。prompt 里明确写了 no text / no logos / no visible faces，对应需求里的「不要文字、不要正脸」。",
+  "limits": "没有 RunComfy 账号与 RUNCOMFY_TOKEN，@runcomfy/cli 在执行环境（Windows）报 EBADPLATFORM 装不上，按 SKILL.md 写出的 runcomfy run 命令没有执行，FLUX 2 Klein 9B 没有运行；成图由 Nano Banana（Gemini 网页版）按同一条提示词（末尾补画幅行）替代生成，不是 RunComfy 的产出。",
+  "prompt": "A coffee farmer in a worn indigo jacket and a woven straw hat, seen from behind, walking along a narrow red-earth path between rows of coffee trees heavy with ripe red cherries, a wicker basket slung over one shoulder. Baoshan, Yunnan highlands at dawn, soft mist drifting through the valley, low golden sunlight filtering through wet leaves, distant blue-green ridges fading into haze. Warm editorial illustration with gouache-like texture, muted earthy palette of moss green, cherry red, ochre and cream, gentle brush edges, restrained contrast, quiet documentary mood, figures rendered as simple illustrated shapes without facial detail. No text, no logos, no visible faces, no photoreal people.\n\nAspect ratio: 3:2, landscape."
+}

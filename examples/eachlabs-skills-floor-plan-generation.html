@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 · floor-plan-generation · 三口之家 110㎡ 户型平面图</title>
+<style>
+  :root{
+    --paper:#f5f4f1; --card:#ffffff; --ink:#20242a; --ink2:#4d545c; --ink3:#868d95;
+    --line:#e1e3e6; --line2:#c8ccd1; --blue:#1d5fd6; --warn:#a63a2a;
+    --mono:ui-monospace,"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 var(--sans)}
+  .notice{background:#eceef1;color:#5d646c;font-size:12px;line-height:1.6;padding:7px 24px;border-bottom:1px solid var(--line)}
+  .bigwarn{background:#fbeeec;border-bottom:1px solid #eccfc8;color:var(--warn);padding:14px 24px;font-size:15px;font-weight:600;text-align:center}
+  .bigwarn small{display:block;font-weight:400;font-size:12.5px;color:#8c544a;margin-top:2px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px 72px}
+  header{padding:34px 0 20px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.08em;color:var(--ink3);margin:0 0 10px;text-transform:uppercase}
+  h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+  .lede{font-size:15.5px;color:var(--ink2);margin:0;max-width:840px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{font-size:12px;padding:2px 9px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2)}
+  section{margin-top:36px}
+  h2{font-size:20px;line-height:1.35;margin:0 0 6px;font-weight:650}
+  h2 .en{font-size:12px;color:var(--ink3);font-weight:400;margin-left:8px}
+  h3{font-size:15px;margin:18px 0 8px;font-weight:650}
+  p{margin:0 0 10px;color:var(--ink2)}
+  code{font:12.5px var(--mono);background:#e9ebee;padding:1px 5px;border-radius:3px;color:#2b3440}
+  pre{background:#23272e;color:#e7eaee;padding:16px 18px;border-radius:8px;font:12.5px/1.7 var(--mono);white-space:pre-wrap;word-break:break-word;margin:10px 0}
+  pre .c{color:#8d959f}
+  pre .k{color:#8fb8ef}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 14px;background:var(--card)}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font-weight:600;color:var(--ink3);font-size:12px;letter-spacing:.03em;background:#eceef1}
+  .status{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;white-space:nowrap}
+  .done{background:#e8f4ea;color:#256d38;border:1px solid #9ccaa4}
+  .notrun{background:#fbeeec;color:var(--warn);border:1px solid #e3b3aa}
+  .nline{background:#eef0f3;color:#52585f;border:1px solid #b9c0c8}
+  .quote{border-left:3px solid var(--blue);background:#eaf0f9;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13.5px;color:#2e4364;margin:12px 0}
+  .quote i{font-style:normal;font-family:var(--mono);font-size:12.5px}
+  .quote .zh{display:block;margin-top:4px;color:#5d6f8c}
+  .frame{position:relative;aspect-ratio:16/9;border:2px dashed var(--line2);border-radius:10px;background:repeating-linear-gradient(45deg,#f0f1f3,#f0f1f3 12px,#eef0f2 12px,#eef0f2 24px);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--ink3);margin:14px 0 8px;text-align:center;padding:20px}
+  .frame b{font-size:16px;color:var(--ink2)}
+  .frame .meta{font:11.5px var(--mono);color:var(--ink3)}
+  .shot{display:block;max-width:100%;height:auto;border:1px solid var(--line2);border-radius:10px;margin:14px 0 6px}
+  .shotnote{font:11.5px var(--mono);color:var(--ink3);margin:0 0 14px}
+  .steps{list-style:none;padding:0;margin:0}
+  .steps li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .steps .st{font-size:12px}
+  .steps b{font-weight:650;color:var(--ink)}
+  .steps .d{color:var(--ink2);font-size:13.5px}
+  .basis{counter-reset:b;list-style:none;padding:0;margin:0}
+  .basis li{position:relative;padding:10px 0 10px 40px;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+  .basis li::before{counter-increment:b;content:counter(b);position:absolute;left:0;top:12px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:600 12px/24px var(--sans);text-align:center}
+  .basis i{font-style:normal;font-family:var(--mono);font-size:12.5px;color:#2e4364}
+  .notegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:760px){.notegrid{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:4px}}
+</style>
+
+<style data-atlas-narrow>
+/* 图谱窄屏适配（视口不超过 480px 时生效）：网格允许收缩、长串折行、代码块与表格在自身内横向滚动。更宽的屏幕上呈现不变。 */
+@media (max-width:480px){
+*,*::before,*::after{min-width:0}
+body{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+td pre,th pre{white-space:pre-wrap;overflow-x:visible}
+/* 表格保留舒适列宽（自然宽度，最宽 560px），放不下时在上一级容器里横向滚动，而不是把列压到只剩一个字 */
+:has(> table){overflow-x:auto}
+table{display:table;width:max-content;max-width:max(560px,100%);min-width:100%}
+img,video,canvas{max-width:100%;height:auto}
+svg[viewBox]{max-width:100%;height:auto}
+}
+</style>
+</head>
+<body>
+<div class="notice">产出依据：floor-plan-generation · 需求：一对有一个孩子的三口之家，要一张三室两厅一厨一卫、建筑面积约 110 平方米</div>
+<div class="bigwarn">未连接 each::sense —— 页面里的成图由 Nano Banana（Gemini 网页版）按同一条提示词替代生成，不是 each::sense 的产出<small>该技能指定的出图后端是 Eachlabs 的 each::sense 云端 API（需要 EACHLABS_API_KEY）。执行环境没有 API Key，curl 请求未发出、SSE 流程从未发生；2026-12-10 用 Nano Banana（Google Gemini 网页版）替代出图，经过与画面见下方「生成结果」。</small></div>
+<div class="wrap">
+
+<header>
+  <p class="kicker">真实案例 · floor-plan-generation（eachlabs/skills）</p>
+  <h1>三口之家的 110㎡ 户型平面图：提示词与请求已备好，成图由 Nano Banana 替代生成</h1>
+  <p class="lede">一对有一个孩子的夫妻要一张三室两厅一厨一卫、建筑面积约 110 平方米的住宅户型平面图：客厅朝南带阳台，主卧带卫生间，厨房靠近入户门，二维俯视，带家具与尺寸标注。按技能的「Prompt Tips」七要素与示例句式构造出完整提示词，并准备好 each::sense 的 SSE 请求——「调用 API 出图」这一步因执行环境没有 API Key 仍未按技能执行；页面里的成图是 2026-12-10 用 Nano Banana（Gemini 网页版）按同一条提示词替代生成的，不是 each::sense 的产出。</p>
+  <div class="tags">
+    <span class="tag">2D Floor Plan + Furnished Plan + Technical Plan 三类复合</span>
+    <span class="tag">mode: max</span>
+    <span class="tag">model: eachsense/beta</span>
+    <span class="tag">SSE 流式</span>
+    <span class="tag">each::sense 出图未执行 · Nano Banana 替代成图</span>
+  </div>
+</header>
+
+<section id="flow">
+  <h2>按 SKILL.md 走到的位置<span class="en">where the skill stopped</span></h2>
+  <ol class="steps">
+    <li><span class="st"><span class="status done">已完成</span></span><div><b>读技能，判定本单类型。</b>按「Floor Plan Types &amp; Use Cases」表，这一单同时落在三行：2D Floor Plan（俯视示意）、Furnished Plan（带家具）、Technical Plan（带尺寸标注）；住宅类，走「Use Case Examples」第 1 / 10 条（从描述生成 + 带尺寸）的合并形态。</div></li>
+    <li><span class="st"><span class="status done">已完成</span></span><div><b>按 Prompt Tips 七要素核对需求。</b>技能要求提示词写全：空间类型、总面积、房间清单、风格、视图类型、特殊要求、细节程度；右侧表格逐项给出了本单的答案。</div></li>
+    <li><span class="st"><span class="status nline">代答</span></span><div><b>模式选择。</b>技能规定生成前先问用户：\"Do you want fast &amp; cheap, or high quality?\"（fast = eco，final presentations = max）。执行环境无法交互，按模式表把本单定为 <code>max</code>——终稿交付、质量优先、速度较慢；正常对话流程里这一步应当先问用户再继续。</div></li>
+    <li><span class="st"><span class="status notrun">未执行</span></span><div><b>发起 each::sense 请求。</b>请求体已按 Quick Start 模板备好（见下节 curl）。执行环境没有 <code>EACHLABS_API_KEY</code>，POST 未发出；按技能 Error Handling 的提示，真实调用要把客户端超时设到至少 10 分钟。出图这一步改由 Nano Banana 网页版替代完成，见「生成结果」。</div></li>
+    <li><span class="st"><span class="status nline">替代完成</span></span><div><b>出图（替代步骤，不是 each::sense）。</b>each::sense 的 SSE 事件流从未发生——没有 <code>thinking_delta</code> / <code>status</code> / <code>tool_call</code> / <code>progress</code> / <code>generation_response</code> / <code>complete</code>，也没有 storage.eachlabs.ai 返回的图片 URL。出图实际由 Nano Banana（Gemini 网页版）完成：同一条提示词原样发送、画幅 16:9，共发送三次，第三次拿到成图，经过与画面见「生成结果」。按 references/SSE-EVENTS.md，若真走 each::sense，预期事件序列是 <code>thinking_delta</code> → <code>status</code> / <code>tool_call</code> → <code>progress</code> → <code>generation_response</code>（图片 URL，附 model 与 execution_time_ms）→ <code>complete</code>，流以 <code>data: [DONE]</code> 结束；模型认为信息不足时会回 <code>clarification_needed</code>。</div></li>
+    <li><span class="st"><span class="status notrun">未执行</span></span><div><b>多轮迭代。</b>SKILL.md 的 Multi-Turn 机制用 <code>session_id</code> 续聊改图——例如「把儿童房与主卧对调」或「客厅阳台再进深 400mm」。本单预登记 <code>floorplan-sanjiakou-001</code>，Multi-Turn 没有做；后续若改用 each::sense，可带它继续使用。</div></li>
+  </ol>
+</section>
+
+<section id="checklist">
+  <h2>七要素核对表<span class="en">prompt tips → this brief</span></h2>
+  <table>
+    <tr><th>技能要求的要素</th><th>本单的取值</th></tr>
+    <tr><td>1. Space Type 空间类型</td><td>Residential 住宅 · 单层平层公寓（family home）</td></tr>
+    <tr><td>2. Total Area 总面积</td><td>约 110 m²（brief 给定事实，直接写入）</td></tr>
+    <tr><td>3. Room List 房间清单</td><td>客厅（朝南带阳台）、餐厅、厨房（贴入户门）、主卧（带独立卫生间）、儿童房、书房/客卧、公共卫生间、入户玄关 —— 即「三室两厅一厨一卫」加主卧附带的卫生间</td></tr>
+    <tr><td>4. Style 风格</td><td>现代极简（modern minimalist，干净建筑线条）</td></tr>
+    <tr><td>5. View Type 视图</td><td>2D top-down 二维俯视示意，建筑符号</td></tr>
+    <tr><td>6. Special Requirements 特殊要求</td><td>朝向：客厅朝南 + 阳台、北面入户；动线：厨房紧邻入户门；指北针；主卧内置卫生间</td></tr>
+    <tr><td>7. Level of Detail 细节程度</td><td>Furnished（每间布置家具）+ Technical（尺寸标注线与房间名 / 面积标签）</td></tr>
+  </table>
+</section>
+
+<section id="request">
+  <h2>准备好的请求（未发出）<span class="en">the request that was not sent</span></h2>
+  <p>下面的命令与 SKILL.md「Quick Start」模板逐字段一致，只是把 content 换成本单提示词、加上多轮迭代的 <code>session_id</code>。执行环境没有 <code>EACHLABS_API_KEY</code>，它没有被运行，没有任何 each::sense 返回；「生成结果」里的成图来自 Nano Banana 替代步骤，不是这段请求的返回。</p>
+  <pre><span class="c"># 未执行 —— 执行环境没有 EACHLABS_API_KEY；真实调用超时请按 Error Handling 设 ≥10 分钟</span>
+curl -X POST <span class="k">https://eachsense-agent.core.eachlabs.run/v1/chat/completions</span> \
+  -H <span class="k">"Content-Type: application/json"</span> \
+  -H <span class="k">"X-API-Key: $EACHLABS_API_KEY"</span> \
+  -H <span class="k">"Accept: text/event-stream"</span> \
+  -d '{
+    "messages": [{"role": "user", "content": "&lt;上一节提示词全文&gt;"}],
+    "model": <span class="k">"eachsense/beta"</span>,
+    "stream": <span class="k">true</span>,
+    "mode": <span class="k">"max"</span>,
+    "session_id": <span class="k">"floorplan-sanjiakou-001"</span>
+  }'</pre>
+  <div class="quote"><i>"Ask your users before generating: 'Do you want fast &amp; cheap, or high quality?'"</i><span class="zh">技能要求生成前先问模式。执行环境无法交互，按模式表（max = final presentations / detailed plans）代选 max，并在此如实标注。</span></div>
+</section>
+
+<section id="prompt">
+  <h2>构造的提示词原文<span class="en">the prompt, as it would be sent</span></h2>
+  <p>按 SKILL.md 的 Example Prompt Structure 句式（"Create a [view type] floor plan for a [space type], [total area]. Include [room list]. Style: [style]. [Additional requirements…]"）展开，七要素全部落进文本；提示词按技能惯例用英文构造，下方附中文对照。</p>
+  <pre>Create a 2D top-down furnished floor plan with dimension annotations
+for a single-story family home, approximately 110 square meters,
+for a family of three: a couple with one child.
+
+Include these rooms: a south-facing living room connected to a balcony,
+a separate dining room, a kitchen placed right next to the entrance/foyer,
+a master bedroom with an en-suite bathroom, a child's bedroom, a study
+that can double as a guest room, one shared bathroom, and a hallway.
+
+Style: modern minimalist, clean architectural lines, readable blueprint look.
+View: 2D top-down schematic with architectural symbols.
+Level of detail: furnish every room (beds, sofa set, dining table,
+wardrobes, kitchen counters, sanitary fixtures) and draw dimension lines
+with room names and approximate room sizes.
+
+Additional requirements: add a north arrow; mark the entrance on the
+north side adjacent to the kitchen; keep the balcony on the south side
+of the living room; the en-suite bathroom must open into the master
+bedroom, not the hallway; label every room with its name and area.</pre>
+  <h3>中文对照</h3>
+  <p>为单层住宅家庭绘制一张带尺寸标注的二维俯视家具布置平面图，建筑面积约 110 平方米，住户为一家三口（夫妻 + 一个孩子）。房间包括：朝南并连接阳台的客厅、独立餐厅、紧邻入户门的厨房、带独立卫生间的主卧、儿童房、可作客卧的书房、一个公共卫生间和玄关走道。风格：现代极简、建筑线条干净、图纸感清晰。视图：二维俯视示意、建筑符号。细节程度：每个房间布置家具（床、沙发组、餐桌、衣柜、厨柜、洁具），并绘制尺寸标注线，标注房间名与大致面积。附加要求：加指北针；入户门标在北侧、与厨房相邻；阳台保持在客厅南侧；主卫门开向主卧内部而非走道；每个房间标注名称与面积。</p>
+</section>
+
+<section id="expected">
+  <h2>生成结果<span class="en">the generated image vs the expected view</span></h2>
+  <p>替代出图的经过：2026-12-10 在 Nano Banana（Google Gemini 网页版，gemini.google.com/image，「Neon 高」模式，页面提示「正在使用 Nano Banana 3 生成图片」）把上方提示词原文原样发送（没有改动），宽高比选 16:9。这条提示词一共发送了三次：第一次发送时网页画幅还停在 1:1，发现后立即手动停止，没有采用；第二次按 16:9 发送，模型没有出图，只回了一句「I'm having a hard time fulfilling your request」；第三次用同一条提示词、同样 16:9，出了下面这张图。（若走 each::sense 且成功，SSE 流里的 <code>generation_response</code> 事件会返回一张渲染完成的 PNG，URL 形如 <code>https://storage.eachlabs.ai/outputs/….png</code>，附所用图像模型与耗时——这一事件从未发生。）</p>
+  <p>按提示词，画面应当是：一张白底深线的一层俯视户型图——南侧一整条客厅 + 阳台带落地窗符号，北侧入户门紧贴厨房并与餐厨动线相连，主卧在角落内含卫浴隔间，三间卧室沿采光面排布；每间房有家具图形、房间名与面积标签，外围一圈总尺寸线，左下角指北针。</p>
+  <img class="shot" src="../assets/examples/eachlabs-skills-floor-plan-generation.jpg" alt="三口之家约 110 平方米单层住宅的二维俯视户型平面图：南向客厅连阳台，北侧入户玄关紧邻厨房，主卧带独立卫浴，每间房布置家具并标注房间名与面积，外围画尺寸线，左上角有指北针" width="2720" height="1530" loading="lazy">
+  <p class="shotnote">Nano Banana 生成 · 2026-12-10 · 2720×1530 · 提示词与本页「构造的提示词原文」逐字一致</p>
+  <p>逐条对照预期，成图的呈现情况：</p>
+  <table>
+    <tr><th>预期</th><th>成图里的实际呈现</th></tr>
+    <tr><td>南侧客厅连阳台</td><td>呈现。客厅（LIVING ROOM 20 m²）在东南角，南侧经滑动门（标注 SLIDING DOORS）接阳台（BALCONY 6 m²，约 5.50 m × 1.20 m，画有绿植与户外桌椅）。出入：阳台只占客厅南侧这一段，不是「一整条」贯穿南面的阳台带；与阳台之间是滑动门符号，没有画落地窗</td></tr>
+    <tr><td>北侧入户门紧贴厨房</td><td>呈现。入户门（ENTRANCE）开在北侧墙，进门是玄关（FOYER 5 m²，画了鞋凳与挂衣架），厨房（KITCHEN 9 m²，厨柜、水槽、灶具齐全）紧贴玄关右侧，同在北墙，与餐厨动线相连</td></tr>
+    <tr><td>主卧带独立卫浴</td><td>呈现。主卧（MASTER BEDROOM 17 m²）在西南角，主卫（EN-SUITE BATH 5 m²，浴缸、洗手盆、坐便器）门开在主卧一侧（衣柜条带处），没有开向走道，符合提示词「en-suite 必须开向主卧内部」的要求</td></tr>
+    <tr><td>每间房有家具与房间名/面积标签</td><td>呈现。11 个空间全部有名牌与面积数：客厅 20、主卧 17、儿童房 12、书房/客卧 11、餐厅 11、走道 9、厨房 9、玄关 5、主卫 5、公卫 5、阳台 6（单位 m²），家具全部画出（床、沙发组、餐桌六椅、书桌、衣柜、厨柜、洁具）</td></tr>
+    <tr><td>尺寸线</td><td>呈现。外框总尺寸 11.50 m × 8.40 m，北墙与南墙另有分段尺寸链。出入：数值是示意性的——外框折合约 96.6 m²（含墙体），而室内十个面积标签相加已是 104 m²（加上阳台 6 m² 为 110 m²），两者不严格一致，按示意图理解即可</td></tr>
+    <tr><td>指北针</td><td>呈现，但位置在左上角，不是预期写的左下角；箭头朝上，与「入户在北、客厅朝南」的布局自洽</td></tr>
+  </table>
+  <p>与预期不符的还有一处：预期说「三间卧室沿采光面排布」，成图里主卧与儿童房在南侧采光面，书房/客卧被放到了北侧。图面顶部有标题「SINGLE-STORY FAMILY HOME — APPROX. 110 m²」与图框（右下角 SCALE: 1:100 · AREA: ~110 m² · 2D ARCHITECTURAL SCHEMATIC），白底深线的极简图纸感与提示词的 modern minimalist / readable blueprint look 相符。</p>
+  <p>Multi-Turn 迭代没有做：若走 each::sense，可带 <code>session_id: floorplan-sanjiakou-001</code> 续聊改图（技能 Multi-Turn 机制的示例：\"Add a sunroom off the living area and make the master closet larger\"），也可以按 Batch Generation 用 <code>eco</code> 模式先出两三个布局方案对比——目前均未执行。</p>
+</section>
+
+<section id="basis">
+  <h2>依据<span class="en">which rule produced which decision</span></h2>
+  <ol class="basis">
+    <li>SKILL.md「Floor Plan Types &amp; Use Cases」表：2D / Furnished / Technical 三类的定义与用途 → 本单被判定为三行复合，并在页面开头与提示词里分别落实（\"2D top-down\"、\"furnish every room\"、\"dimension annotations\"）。</li>
+    <li>「Example Prompt Structure」：\"Create a [view type] floor plan for a [space type], [total area]. Include [room list]. Style: [style]. [Additional requirements like measurements, furniture, etc.]\" → 提示词按此句式逐段展开，七要素（Prompt Tips 1–7）一一对应，见「七要素核对表」。</li>
+    <li>「Best Practices · Detailed Descriptions」：\"**Functional requirements**: Number of occupants…\"、\"**Adjacencies**: Which rooms should be near each other\"、\"**Orientation**: Window placement, natural light preferences\" → 提示词写明一家三口、厨房贴入户门、客厅朝南带阳台、主卫门开向主卧内部。</li>
+    <li>「Mode Selection」：\"Ask your users before generating…\" 与模式表（max = final presentations，质量最高速度慢）→ 本单按 max 准备请求参数；因执行环境无法交互，页面明确标注这是代答，正常流程应先问用户。</li>
+    <li>「Error Handling」：\"Timeout | Complex generation | Set client timeout to minimum 10 minutes\" → 未执行的请求注释里写明真实调用需把超时设到 ≥10 分钟；SSE 预期事件序列取自 references/SSE-EVENTS.md（thinking_delta / status / tool_call / generation_response / complete / clarification_needed）。</li>
+  </ol>
+</section>
+
+</div>
+</body>
+</html>

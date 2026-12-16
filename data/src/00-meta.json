@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "设计审美技能图谱",
+    "subtitle": "把设计类 Agent Skills 按审美维度分成 11 组，每个技能一页完整介绍：它是什么、SKILL.md 原文怎么说、按它真实执行一次的产出长什么样。",
+    "snapshotDate": "2026-12-08",
+    "source": "skills.sh",
+    "sourceUrl": "https://skills.sh/",
+    "installTemplate": "npx skills add {slug} -a pi --copy -y"
+  },
+  "groups": [
+    {
+      "id": "taste",
+      "index": 1,
+      "title": "品味与原则",
+      "tagline": "先有判断力，再谈技巧",
+      "accent": "#8C6A3F",
+      "intro": "这一组不教具体技法，而是给 agent 一套「什么算好看」的判断标准。做任何视觉之前先装一个，后面的产出才有底线；评审别人的稿子时也靠它们说话。",
+      "specimen": { "type": "compare" }
+    },
+    {
+      "id": "web",
+      "index": 2,
+      "title": "网页与落地页",
+      "tagline": "让第一屏就成立",
+      "accent": "#1F4FD8",
+      "intro": "网页是最常见也最容易做出「模板感」的载体。这一组解决三件事：首屏如何建立信任、页面如何不像 AI 生成、转化链条哪里漏了。",
+      "specimen": { "type": "minipages" }
+    },
+    {
+      "id": "mobile",
+      "index": 3,
+      "title": "移动端与多端",
+      "tagline": "平台惯例即审美底线",
+      "accent": "#3A5BF0",
+      "intro": "iOS 与 Android 各有一套用户已经习惯的交互与视觉语言，违反惯例再好看也别扭。这一组按平台惯例来，顺带覆盖 Flutter 与 React Native。",
+      "specimen": { "type": "mobile" }
+    },
+    {
+      "id": "systems",
+      "index": 4,
+      "title": "界面系统与组件",
+      "tagline": "一致性是最高级的美",
+      "accent": "#4A4A4A",
+      "intro": "单个界面好看不难，难的是第 47 屏和第 3 屏的按钮一模一样。这一组管令牌、组件、模式库，以及从现有站点反向提取设计系统。",
+      "specimen": { "type": "tokens" }
+    },
+    {
+      "id": "typecolor",
+      "index": 5,
+      "title": "字体 · 色彩 · 版式",
+      "tagline": "看不见的部分决定看得见的部分",
+      "accent": "#C8352B",
+      "intro": "字号阶梯、行高、字距、色板与暗色模式，这些「看不见」的决定了一切看得见的东西。这一组的样张本身就是可抄的参数。",
+      "specimen": { "type": "typecolor" }
+    },
+    {
+      "id": "brand",
+      "index": 6,
+      "title": "品牌与 Logo",
+      "tagline": "一个符号承载全部承诺",
+      "accent": "#B8322F",
+      "intro": "从品牌策略到视觉识别，再到一个能缩到 16px 仍然清楚的 Logo。这一组覆盖品牌探索、规范、Logo 生成与动画。",
+      "specimen": { "type": "brand" }
+    },
+    {
+      "id": "print",
+      "index": 7,
+      "title": "海报与平面图文",
+      "tagline": "一张图说完一件事",
+      "accent": "#E8630A",
+      "intro": "海报、传单、邀请函、社媒封面、小红书图文：平面设计的核心是在一张图里建立唯一焦点。这一组也收录了中文生态里最好用的封面与图文技能。",
+      "specimen": { "type": "posters" }
+    },
+    {
+      "id": "image",
+      "index": 8,
+      "title": "插画 · 图像 · 空间",
+      "tagline": "风格是可复用的系统",
+      "accent": "#5B6B3A",
+      "intro": "图像生成只是起点，把风格固化成可复用的系统才是目的。后半段是空间：户型图、建筑渲染、Blender 与 Three.js。",
+      "specimen": { "type": "grid9" }
+    },
+    {
+      "id": "motion",
+      "index": 9,
+      "title": "动效与演示",
+      "tagline": "动，是因为有意义",
+      "accent": "#6D4ACF",
+      "intro": "动效只做三件事：解释状态变化、引导注意力、给出反馈。演示文稿则是另一种「动」：一页一个观点，版式替你说话。",
+      "specimen": { "type": "motion" }
+    },
+    {
+      "id": "critique",
+      "index": 10,
+      "title": "评审与重构",
+      "tagline": "好设计是删出来的",
+      "accent": "#B88A00",
+      "intro": "第一版几乎总是太多。这一组用一套批评标准找出多余的东西，专门对付「AI 味」：渐变光球、满屏卡片、无意义的阴影。",
+      "specimen": { "type": "annotate" }
+    },
+    {
+      "id": "tools",
+      "index": 11,
+      "title": "工具流：Figma · 原型 · 线框",
+      "tagline": "工具决定流程的上限",
+      "accent": "#4C6EF5",
+      "intro": "2026 年的 Figma 已经是「设计 ↔ 代码」双向的平台：画布内有 AI、时间轴、代码层，外有 MCP 直连编码 agent。这一组也收原型与线框工具。",
+      "specimen": { "type": "flow" }
+    }
+  ],
+  "playlists": [
+    {
+      "id": "starter",
+      "title": "极简入门",
+      "scene": "刚开始，只装四个，覆盖大多数场景。",
+      "steps": [
+        ["uizze.sh@ui-taste", "先定方向与克制程度"],
+        ["anthropics/skills@frontend-design", "做页面"],
+        ["vercel-labs/agent-skills@web-design-guidelines", "过一遍交互细节"],
+        ["anthropics/skills@brand-guidelines", "需要品牌规范时用"]
+      ]
+    },
+    {
+      "id": "brand-print",
+      "title": "品牌与平面",
+      "scene": "从品牌识别到 Logo、封面、海报一条线。",
+      "steps": [
+        ["anthropics/skills@brand-guidelines", "写品牌规范"],
+        ["rknall/claude-skills@SVG Logo Designer", "出 SVG Logo"],
+        ["jakubkrehel/skills@better-typography", "定字体阶梯"],
+        ["jakubkrehel/skills@better-colors", "定色板"],
+        ["jimliu/baoyu-skills@baoyu-cover-image", "做文章封面"],
+        ["nexu-io/open-design@poster-hero", "做海报主视觉"]
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "移动端 App",
+      "scene": "iOS / Android 双平台，含 Flutter。",
+      "steps": [
+        ["designed-by-ai/skills@design-mobile-apps", "整体 App 设计"],
+        ["uizze.sh@ios-design", "iOS 惯例"],
+        ["emilkowalski/skills@apple-design", "Apple 平台细节"],
+        ["wshobson/agents@mobile-android-design", "Android 惯例"],
+        ["flutter/agent-plugins@flutter-theming-apps", "Flutter 主题"]
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "设计系统",
+      "scene": "从零建系统，或从现有站点反向提取。",
+      "steps": [
+        ["arvindrk/extract-design-system@extract-design-system", "先提取现有系统"],
+        ["nextlevelbuilder/ui-ux-pro-max-skill@design-system", "定义令牌与组件"],
+        ["wshobson/agents@tailwind-design-system", "落到 Tailwind"],
+        ["shadcn-ui/ui@shadcn", "组件实现"]
+      ]
+    },
+    {
+      "id": "spatial",
+      "title": "空间与 3D",
+      "scene": "户型图、建筑渲染、Blender 建模。",
+      "steps": [
+        ["eachlabs/skills@floor-plan-generation", "生成户型图"],
+        ["eachlabs/skills@architecture-rendering", "建筑渲染"],
+        ["roble3/cc-blender-skill@reference-to-3d", "参考图转 3D"],
+        ["heygen-com/hyperframes@three", "网页里用 Three.js 展示"]
+      ]
+    },
+    {
+      "id": "motion-slides",
+      "title": "动效与演示",
+      "scene": "页面动效与幻灯片两条线。",
+      "steps": [
+        ["emilkowalski/skills@animate", "写动效"],
+        ["emilkowalski/skills@review-animations", "评审动效"],
+        ["greensock/gsap-skills@gsap-core", "复杂时间轴用 GSAP"],
+        ["jimliu/baoyu-skills@baoyu-slide-deck", "做幻灯片"],
+        ["slidevjs/slidev@slidev", "用 Slidev 写"]
+      ]
+    },
+    {
+      "id": "ai-direct",
+      "title": "AI 直出界面",
+      "scene": "跳过设计稿，提示词直接到可运行界面。",
+      "steps": [
+        ["google-labs-code/stitch-skills@design-md", "把设计意图写成 Markdown"],
+        ["mattpocock/skills@prototype", "生成可交互原型"],
+        ["anthropics/skills@frontend-design", "成品页面的审美约束"],
+        ["pbakaus/impeccable@critique", "生成后立刻自审"]
+      ]
+    },
+    {
+      "id": "figma",
+      "title": "Figma 协作",
+      "scene": "设计稿与代码双向同步。",
+      "steps": [
+        ["figma/mcp-server-guide@figma-use", "连接 Figma MCP"],
+        ["figma/mcp-server-guide@figma-design-to-code", "设计稿转代码"],
+        ["figma/mcp-server-guide@figma-code-connect", "让 agent 复用现有组件"],
+        ["openai/skills@figma-implement-design", "按设计稿实现"]
+      ]
+    }
+  ]
+}

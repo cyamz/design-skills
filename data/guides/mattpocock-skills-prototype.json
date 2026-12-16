@@ -1,0 +1,19 @@
+{
+  "lead": "让 agent 把一个设计问题变成三个可点的变体：状态全程可见，证据说话后才收摊",
+  "howItWorks": [
+    "先选分支：「Does this logic / state model feel right?」读 LOGIC.md 做终端原型，「What should this look like?」读 UI.md 做可切换的界面变体——SKILL.md 明确警告选错分支会浪费整个原型。",
+    "UI 分支默认 3 个变体、上限 5 个：变体必须结构不同（布局、信息层级、主操作），只换配色只是「壁纸」不是原型。",
+    "变体渲染在同一条路由上，用 ?variant= 搜索参数切换；悬浮切换条：左右箭头循环、显示变体键与名字、键盘 ← → 同效、生产构建里隐藏。",
+    "两条通用铁律：状态全在内存、默认不持久化；每次操作（逻辑分支）或每次切换变体（UI 分支）后渲染完整相关状态。",
+    "收尾三件事：把胜出变体按生产标准重写并折进真实代码；完整原型移到一次性分支（不进 main、不进回收站）；把问题与结论记录在 issue 或 commit 里。"
+  ],
+  "deps": "依赖：无（纯静态 HTML/JS 即可；真实工程里按项目 task runner 一条命令起，不用装任何东西）。",
+  "notFor": [
+    "要验证的是业务逻辑或状态模型时不要用 UI 变体，走 LOGIC.md 的终端原型（两个分支产物完全不同，选错浪费整个原型）。",
+    "想要可维护的生产代码时不是它的用途：原型是 throwaway，胜出变体并入前要按生产标准重写。"
+  ],
+  "quotes": [
+    "A prototype is throwaway code that answers a question. The question decides the shape.",
+    "Surface the state. After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed."
+  ]
+}

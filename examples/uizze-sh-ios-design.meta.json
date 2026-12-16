@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "为 iOS 专注计时 App「一刻」做设置页：可修改每日专注目标、时长档位（25/45/60 分钟）、提醒与勿扰模式、外观（浅色/深色/跟随系统）；用 HTML/CSS 模拟 iPhone 竖屏，遵循 iOS 原生导航、分组列表、开关与选择器习惯，并照顾键盘、动态字体与深色模式。没有既有工程。",
+  "basis": [
+    "「Establish the primary task, supported iPhone sizes, minimum iOS version, and existing framework from the project」：页面「任务与约束」节用四张卡片分别落位——主要任务（改每日目标与时长档位，放进最上面的分组）、iPhone 15（393×852 pt）与最低 iOS 16、无既有工程故选定 SwiftUI、范围只做这一屏的真实状态。",
+    "「Preserve SwiftUI, UIKit, React Native, or the framework already in use. Do not migrate the app, install a UI kit, or rebuild its navigation for a local screen change.」：界面全部按原生习惯实现（大标题导航栏、inset grouped 分组列表、iOS 绿开关、分段选择器、红色行内校验页脚），并在「这段 HTML 对应的 SwiftUI 结构」映射表中逐条标注 NavigationStack / Form / Section / TextField(.keyboardType(.numberPad)) / Picker(.segmented) / Toggle / .preferredColorScheme——不引入 UI kit，不发明注册或付费墙。",
+    "「If generation or native rendering is unavailable, disclose the limit and continue only with claims the available evidence supports.」：页首徽章与「未执行 / 未验证」卡片如实列出三件未发生的事（无图像生成工具→image-to-UI 未执行；Uizze MCP 付费→find_ui_references 未执行；无模拟器/真机）且继续完成了请求的工作；「已实测」卡片只写 Playwright 在本页真实测到的数值，不声称原生结果。",
+    "「The keyboard does not cover the active field or required action; scrolling reaches the last item.」：取景框内点「每日专注目标」弹出拟真数字键盘，表单收缩并把聚焦行滚到键盘上方（实测净空 224px），键盘开着时「通用」分组最后一行仍可滚入可视区；实测脚本保存在 .zwork/run/uizze-sh-ios-design/test.cjs。",
+    "「Large text and long labels do not overlap, disappear, or push controls off-screen.」与「Dark appearance and reduced-motion behavior remain usable when supported.」：控制条「动态字体」切到 AX 3（×1.75）实测行标签由 20.8px 增到 36.4px、自动换行、无重叠无横向溢出；深色切换后正文对比度实测 17.01:1（标签）、5.93:1（次要文字）、4.66:1（链接），数值由 WCAG 相对亮度公式脚本计算并写入检查卡；减少动效开启后键盘只做透明度淡入（实测 transform 为 none）且开关仍可用。"
+  ],
+  "notes": "三个未发生的步骤如实标注：① Uizze MCP 需付费连接，未连接，参考检索未执行，按技能原文「Continue the requested work without it」处理且不附加推销；② 无授权图像生成工具，image-to-UI 的「先出图」未执行；③ 无 iOS 模拟器/真机，原生截屏对比未执行。产出媒介为 HTML 页面：取景框内界面由案例手写（HTML/CSS），每个控件在映射表中标注对应的 SwiftUI 结构，未编译、未运行 SwiftUI。取景框、状态栏、Home 横条是展示用拟真层，页面按技能原文注明真实 App 不自绘它们（Do not fake status bars, home indicators, or device frames inside the app）。配色取 iOS 系统色板；对比度数值由脚本按 WCAG 相对亮度公式计算（浅色系统蓝 4.02:1 低于 AA 的真实结果也如实标注）。验证：Playwright 在 1100px 下实测键盘避让（净空 224px）、键盘开着可达末行、AX3 行高 20.8→36.4px 无重叠、深色/跟随系统联动、减少动效下键盘 transform=none、行内校验出现与消失，无 console 报错；shot.mjs 在 1100/840/800 三宽度无横向溢出。「一刻」App、版本 2.3.0 (812) 与设置值均为案例虚构。",
+  "limits": "image-to-UI 先出图、Uizze 参考检索、模拟器/真机截屏对比与 SwiftUI 编译运行均未执行（工具缺失、MCP 付费、产出媒介为 HTML 页面）；页面内键盘、动态字体、深色、减少动效为 HTML/CSS 模拟状态，已经 Playwright 实测但不能替代真机验证。"
+}

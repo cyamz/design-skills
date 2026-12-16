@@ -1,0 +1,120 @@
+{
+  "group": "taste",
+  "skills": [
+    {
+      "slug": "uizze.sh@ui-taste", "installs": 1200000, "tier": "core",
+      "tags": ["审美判断", "通用", "方向"],
+      "summary": "UI 品味判断：动手前先把方向、比例和克制程度定下来。",
+      "whenToUse": ["不确定视觉方向，想先问一句「这样做对不对」", "评审一版界面「好不好看」，要能说出理由"]
+    },
+    {
+      "slug": "pbakaus/impeccable@impeccable", "installs": 467400, "tier": "core",
+      "tags": ["审美总纲", "前端", "子技能"],
+      "summary": "前端审美总纲，下挂 critique / audit / animate / colorize / typeset 等子技能，各自单独可用。",
+      "whenToUse": ["要做一套完整的前端视觉方案", "需要一组口径一致的审美工具"],
+      "related": ["pbakaus/impeccable@critique", "pbakaus/impeccable@audit", "pbakaus/impeccable@animate", "pbakaus/impeccable@colorize", "pbakaus/impeccable@typeset", "pbakaus/impeccable@shape", "pbakaus/impeccable@bolder", "pbakaus/impeccable@quieter", "pbakaus/impeccable@distill", "pbakaus/impeccable@adapt"]
+    },
+    {
+      "slug": "leonxlnx/taste-skill@design-taste-frontend", "installs": 875800, "tier": "core",
+      "tags": ["前端", "品味", "实现"],
+      "summary": "面向前端实现的品味规则：字体、间距、层级与克制的动效。",
+      "whenToUse": ["写页面时希望代码产出更像设计师做的", "给 AI 生成的页面做二次润色"]
+    },
+    {
+      "slug": "leonxlnx/taste-skill@high-end-visual-design", "installs": 459000, "tier": "core",
+      "tags": ["高端视觉", "品牌", "质感"],
+      "summary": "高端视觉设计：用材质、留白与节奏营造「贵」的感觉，而不是靠装饰堆砌。",
+      "whenToUse": ["品牌站、产品发布页需要高级感", "客户说「要大气」但说不出具体要求"]
+    },
+    {
+      "slug": "uizze/uizze@uizze-ui", "installs": 408600, "tier": "core",
+      "tags": ["UI", "品味", "模式"],
+      "summary": "UI 设计品味与界面模式库，偏产品界面。",
+      "whenToUse": ["要快速定 UI 风格与组件气质", "产品界面不像消费级落地页那样需要「炫」"]
+    },
+    {
+      "slug": "leonxlnx/taste-skill@stitch-design-taste", "installs": 395000, "tier": "core",
+      "tags": ["Stitch", "品味", "修正"],
+      "summary": "配合 Google Stitch 的生成结果做品味修正，把「通用界面」改成有辨识度的界面。",
+      "whenToUse": ["用 Stitch 生成了界面但觉得太通用", "想在 AI 直出流程里加一道审美关"]
+    },
+    {
+      "slug": "google-labs-code/stitch-skills@taste-design", "installs": 25800, "tier": "recommended",
+      "tags": ["Stitch", "品味"],
+      "summary": "Google Stitch 官方技能包里的品味设计模块。",
+      "whenToUse": ["在 Stitch 工作流里控制生成结果的方向"]
+    },
+    {
+      "slug": "jakubkrehel/skills@build-design", "installs": 15700, "tier": "recommended",
+      "tags": ["设计构建", "方法"],
+      "summary": "从零构建设计方案的流程型技能。",
+      "whenToUse": ["接到一个空白项目，不知道从哪一步开始"]
+    },
+    {
+      "slug": "outclass.design@outclass-design", "installs": 12400, "tier": "recommended",
+      "tags": ["高端 UI", "品味"],
+      "summary": "高端 UI 设计方法，强调克制与细节。",
+      "whenToUse": ["想让产品界面摆脱「后台感」"]
+    },
+    {
+      "slug": "bergside/awesome-design-skills@impeccable", "installs": 3100, "tier": "longtail",
+      "tags": ["镜像"],
+      "summary": "impeccable 的社区镜像版本，优先用原仓库。"
+    },
+    {
+      "slug": "h3nryprod01/design-taste@design-taste", "installs": 933, "tier": "longtail",
+      "tags": ["品味"],
+      "summary": "设计品味规则集。"
+    },
+    {
+      "slug": "guia-matthieu/clawfu-skills@design-trends-2026", "installs": 450, "tier": "longtail",
+      "tags": ["趋势", "2026"],
+      "summary": "2026 年设计趋势参考。"
+    },
+    {
+      "slug": "zstvns/design-skills@design-principles", "installs": 265, "tier": "longtail",
+      "tags": ["原则"],
+      "summary": "设计原则清单。"
+    },
+    {
+      "slug": "zstvns/design-skills@creative-direction", "installs": 262, "tier": "longtail",
+      "tags": ["创意方向"],
+      "summary": "创意方向制定。"
+    },
+    {
+      "slug": "boraoztunc/skills@impeccable", "installs": 275, "tier": "longtail",
+      "tags": ["镜像"],
+      "summary": "impeccable 的镜像版本。"
+    },
+    {
+      "slug": "srinitude/skills@by-design", "installs": 303, "tier": "longtail",
+      "tags": ["设计驱动"],
+      "summary": "以设计为起点的构建方式。"
+    },
+    {
+      "slug": "jpcaparas/skills@interface-design-taste", "installs": 122, "tier": "longtail",
+      "tags": ["界面品味"],
+      "summary": "界面设计品味规则。"
+    },
+    {
+      "slug": "donkeyking01/tasteful-ui-skill@tasteful-ui", "installs": 105, "tier": "longtail",
+      "tags": ["UI 品味"],
+      "summary": "有品味的 UI 规则。"
+    },
+    {
+      "slug": "madebymustafa/design-taste@taste-brand-identity", "installs": 106, "tier": "longtail",
+      "tags": ["品牌品味"],
+      "summary": "品牌识别方向的品味判断。"
+    },
+    {
+      "slug": "tyfarrago-hub/taste@impeccable", "installs": 58, "tier": "longtail",
+      "tags": ["镜像"],
+      "summary": "impeccable 的镜像版本。"
+    },
+    {
+      "slug": "bil0000/design@design-engine", "installs": 25, "tier": "longtail",
+      "tags": ["设计引擎"],
+      "summary": "设计推理引擎。"
+    }
+  ]
+}

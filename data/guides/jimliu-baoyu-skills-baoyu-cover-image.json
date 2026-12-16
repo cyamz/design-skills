@@ -1,0 +1,19 @@
+{
+  "lead": "把「做张封面」拆成六个可选项，再按固定模板写成可复现的 prompt",
+  "howItWorks": [
+    "Step 0 先读 EXTEND.md 偏好（项目 → XDG → 用户目录），没有就先做首次设置，这一步是阻塞项；偏好里有语言、水印、默认画幅、偏好后端等字段。",
+    "Step 1 分析文章：保存原文与参考图，提炼主题、语气、关键词与视觉隐喻，判定标题语言，并按偏好决定输出目录（默认 cover-image/{topic-slug}/）。",
+    "Step 2 是硬性确认门：用 AskUserQuestion 一次问最多 4 个问题（类型、配色、渲染、字体+设置），每题推荐项在前并附理由；用户可用 --quick 跳过，走 auto-selection.md 的信号表自动选型。",
+    "Step 3 按 references/workflow/prompt-template.md 写 prompts/cover.md：YAML frontmatter（type/palette/rendering/references）+ Content Context、Visual Design、Text Elements、Mood、Font、Composition 各段；有参考图时必须在正文里用 MUST/REQUIRED 逐条写明要复现的元素。",
+    "Step 4 按优先级解析栅格后端（当前请求指定 → EXTEND.md 偏好 → 运行时原生 image_gen/GenerateImage → 唯一已装的非原生后端 → 都没有就问用户），先把最终 prompt 落盘再调用；失败自动重试一次，Step 5 输出固定格式的完成报告。"
+  ],
+  "deps": "依赖：栅格图像后端（运行时原生 image_gen / GenerateImage，或 baoyu-image-gen / codex-imagegen）；EXTEND.md 偏好文件；参考图可选；Codex 分支还需 codex CLI 登录",
+  "notFor": [
+    "需要用 SVG / HTML / canvas 代码画出来的矢量封面或站内图标——SKILL.md 明确禁止用代码渲染替代栅格出图",
+    " logo、图标系统或已有矢量素材的延伸改写（应改用对应的矢量 / logo 技能）"
+  ],
+  "quotes": [
+    "Raster only: never substitute SVG, HTML/CSS, canvas, or other code-based rendering for a raster image, even for diagram-like content.",
+    "Do not start Step 3 or Step 4 until the user confirms the dimensions / aspect / language / backend choices."
+  ]
+}

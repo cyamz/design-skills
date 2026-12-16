@@ -1,0 +1,19 @@
+{
+  "lead": "把反模板味的设计标准写成带精确数值的 DESIGN.md，供 Stitch 生成",
+  "howItWorks": [
+    "先定三轴气氛档位：Density（Art Gallery Airy 1 → Cockpit Dense 10）、Variance（Predictable 1 → Artsy Chaotic 10）、Motion（Static 1 → Cinematic 10），默认基线 Variance 8 / Motion 6 / Density 4，按用户的气质描述动态调整。",
+    "按九条分析与综合指令逐条校准：色彩（Zinc/Slate 单一灰系、最多 1 个强调色且饱和度 <80%、禁纯黑与 AI 紫）、字体（Inter 与通用衬线禁用，软件 UI 只用无衬线配对）、Hero（内嵌图片排版、禁止重叠与填充文案、变奏 >4 时居中构图禁止、单一主 CTA）、组件（按钮触觉下压、骨架 loader、构图式空状态）、布局（Grid-first、禁三等宽卡片、100dvh）、响应式（<768px 单列、横向滚动即失败、44px 触控）、动效（弹簧 stiffness 100 / damping 20、永续微循环、只动 transform/opacity）。",
+    "按固定结构输出 DESIGN.md：Design System 标题＋七节（Visual Theme & Atmosphere / Color Palette & Roles / Typography Rules / Component Stylings / Layout Principles / Motion & Interaction / Anti-Patterns）＋配置档位表，每条规则都是「描述性自然语言＋精确数值」。",
+    "写作守则五条：Be Descriptive（写「深炭墨 #18181B」不写「深色文字」）、Be Functional（交代用途）、Be Consistent、Be Precise（hex/rem/px 齐全）、Be Opinionated——反模式清单与规则同等重要，是让产出「贵」的那一半。",
+    "Prerequisites：Access to Google Stitch via labs.google/stitch；可选 Stitch MCP Server 接入 Cursor / Antigravity / Gemini CLI。DESIGN.md 写完即技能完成；拿去 Stitch 生成屏幕是下一步。"
+  ],
+  "deps": "依赖：labs.google/stitch 访问（可选 Stitch MCP Server 做程序化集成）；无脚本、无字体、无其他外部 API。本案例环境两者皆无，真实执行到「写出 DESIGN.md」为止，Stitch 屏幕生成未执行。",
+  "notFor": [
+    "只想拿到一版可用网页/代码——该技能只产出喂给 Stitch 的 DESIGN.md 文本，不写页面（opt-in 技能：仅在按名呼叫时运行）",
+    "需要中性、不预设立场的模板——技能自述「This is not a neutral template — it enforces a specific, premium aesthetic」"
+  ],
+  "quotes": [
+    "Default baseline: Variance 8, Motion 6, Density 4. Adapt dynamically based on user's vibe description.",
+    "Inter is BANNED for premium/creative contexts. Force unique character: Geist, Outfit, Cabinet Grotesk, or Satoshi"
+  ]
+}

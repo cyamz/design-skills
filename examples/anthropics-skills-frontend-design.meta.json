@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "只做手冲咖啡豆订阅的小品牌「晨野」落地页，强调产地故事，不要 SaaS 感。受众是在家手冲、在意豆子从哪来的一二线城市咖啡爱好者；页面要说清本季产地、怎么冲、怎么订。严格按 SKILL.md：先确定主题与受众，再做刻意的字体与配色选择，首屏用主题世界里最有代表性的东西开场。",
+  "basis": [
+    "「Ground your designs in the subject matter」：先定主题（手冲豆季订）、受众（在家手冲的都市咖啡爱好者）与页面首要任务（读懂本季产地并愿意订一季），视觉从晒床、等高线、冲煮卡这些主题世界的材质里取。",
+    "「Open with the most characteristic thing in the subject's world… a live demo, an interactive moment」：首屏用一张能真的按着计时的本期冲煮卡开场，而不是 SKILL.md 点名的「大数字 + 小标签 + 渐变」默认处理。",
+    "「First, brainstorm a short design plan… Color: 4–6 named hex values / Type / Layout / Principles」：先写出杯白、叶墨、梗绿、生豆青、樱桃红五个命名色值，宋体标题 / 无衬线正文 / 等宽数字的字体角色，以及 1100px 左对齐的版式，再写代码。",
+    "「Then review that plan against the brief before building」：第一版方案落到了 SKILL.md 列出的第 1 类默认组合（暖米色底 + 高对比衬线 + 陶土色），对照后改为偏冷的杯白 + 樱桃红，并按「Avoid these default typographic treatments」去掉全大写眉题、中点连接的元信息、按钮箭头和同款圆角卡片。",
+    "「Spend your boldness in one place」与「Build to a quality floor」：亮点只留冲煮卡一处；动效只保留首屏一次入场和用户触发的计时器；键盘焦点可见，prefers-reduced-motion 下关闭动效，正文行宽控制在 36 个汉字内。"
+  ],
+  "notes": "执行依据是 GitHub 上游 main 分支的完整 SKILL.md，与本页「SKILL.md 原文」展示的版本逐词比对一致；产出依据里的引用均出自这一版。技能要求按 The Elements of Typographic Style 设字阶并刻意选字体，但执行环境只允许系统字体，所以字体选择限定为宋体标题 / 系统无衬线正文 / 等宽数字三组系统字体栈，并在页面执行记录里写明理由。技能建议截图自审，执行环境未运行浏览器截图，只做了代码检视。品牌「晨野」、新寨村合作社户数、价格、日期与风味描述均为虚构；等高线图为示意，不是测量图。",
+  "limits": "技能建议截图后自审，本案例没有做浏览器截图核对，只做了代码检视。"
+}

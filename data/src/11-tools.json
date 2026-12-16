@@ -1,0 +1,292 @@
+{
+  "group": "tools",
+  "skills": [
+    {
+      "slug": "mattpocock/skills@prototype", "installs": 1200000, "tier": "core",
+      "tags": ["原型", "可交互", "快速验证"],
+      "summary": "快速生成可交互原型，用来验证想法而不是交付成品。",
+      "whenToUse": ["需求还没定时先做个能点的版本", "给用户做可用性测试"]
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-use", "installs": 11000, "tier": "core",
+      "tags": ["Figma", "MCP", "官方", "双向"],
+      "summary": "Figma 官方 MCP 使用指南：让编码 agent 读取与写入 Figma 文件，是设计 ↔ 代码双向流程的入口。",
+      "whenToUse": ["想让 agent 直接读设计稿", "需要把代码结果写回画布"],
+      "labels": ["双向 MCP", "画布内 AI"],
+      "related": ["figma/mcp-server-guide@figma-generate-design", "figma/mcp-server-guide@implement-design", "figma/mcp-server-guide@figma-design-to-code", "figma/mcp-server-guide@figma-code-connect", "figma/mcp-server-guide@figma-generate-library", "figma/mcp-server-guide@figma-create-new-file"]
+    },
+    {
+      "slug": "openai/skills@figma-implement-design", "installs": 7600, "tier": "recommended",
+      "tags": ["Figma", "实现"],
+      "summary": "按 Figma 设计稿实现界面。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-generate-design", "installs": 7200, "tier": "recommended",
+      "tags": ["Figma", "生成设计", "画布内 AI"],
+      "summary": "在 Figma 中用 AI 生成设计。",
+      "labels": ["画布内 AI"]
+    },
+    {
+      "slug": "openai/skills@figma", "installs": 6500, "tier": "recommended",
+      "tags": ["Figma"],
+      "summary": "OpenAI 的 Figma 技能。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@implement-design", "installs": 5900, "tier": "recommended",
+      "tags": ["Figma", "实现"],
+      "summary": "实现 Figma 设计。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-generate-library", "installs": 5300, "tier": "recommended",
+      "tags": ["Figma", "组件库"],
+      "summary": "生成 Figma 组件库。"
+    },
+    {
+      "slug": "elayadesign/ai-design-skills@figma-designer", "installs": 4300, "tier": "recommended",
+      "tags": ["Figma", "设计师"],
+      "summary": "扮演 Figma 设计师。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-create-new-file", "installs": 4100, "tier": "recommended",
+      "tags": ["Figma"],
+      "summary": "创建新的 Figma 文件。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-code-connect", "installs": 4100, "tier": "recommended",
+      "tags": ["Figma", "Code Connect", "双向"],
+      "summary": "把 Figma 组件与代码组件关联，让 agent 复用现有组件。",
+      "labels": ["双向 MCP"]
+    },
+    {
+      "slug": "openai/skills@figma-use", "installs": 3400, "tier": "recommended",
+      "tags": ["Figma"],
+      "summary": "使用 Figma。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-design-to-code", "installs": 3700, "tier": "recommended",
+      "tags": ["Figma", "设计转代码", "双向"],
+      "summary": "设计稿转代码。",
+      "labels": ["双向 MCP"]
+    },
+    {
+      "slug": "nexu-io/open-design@figma-implement-design", "installs": 3200, "tier": "recommended",
+      "tags": ["Figma", "实现"],
+      "summary": "实现 Figma 设计（open-design 版本）。"
+    },
+    {
+      "slug": "nexu-io/open-design@figma-use", "installs": 3100, "tier": "recommended",
+      "tags": ["Figma"],
+      "summary": "使用 Figma（open-design 版本）。"
+    },
+    {
+      "slug": "nexu-io/open-design@figma-create-new-file", "installs": 3100, "tier": "recommended",
+      "tags": ["Figma"],
+      "summary": "创建 Figma 文件（open-design 版本）。"
+    },
+    {
+      "slug": "openai/skills@figma-create-new-file", "installs": 3100, "tier": "recommended",
+      "tags": ["Figma"],
+      "summary": "创建 Figma 文件（OpenAI 版本）。"
+    },
+    {
+      "slug": "plannotator/effective-html@html", "installs": 4500, "tier": "recommended",
+      "tags": ["HTML", "原型"],
+      "summary": "生成有效的 HTML 原型。"
+    },
+    {
+      "slug": "egonex-ai/understand-anything@understand-figma", "installs": 2900, "tier": "recommended",
+      "tags": ["Figma", "理解"],
+      "summary": "理解 Figma 文件结构。"
+    },
+    {
+      "slug": "plannotator/effective-html@html-wireframe", "installs": 2500, "tier": "recommended",
+      "tags": ["线框图", "HTML"],
+      "summary": "HTML 线框图。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-generate-diagram", "installs": 2600, "tier": "recommended",
+      "tags": ["Figma", "图表"],
+      "summary": "生成图表。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-use-slides", "installs": 2300, "tier": "recommended",
+      "tags": ["Figma", "Slides"],
+      "summary": "Figma Slides。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-use-motion", "installs": 1900, "tier": "recommended",
+      "tags": ["Figma", "Motion", "画布内 AI"],
+      "summary": "Figma Motion 时间轴。",
+      "labels": ["画布内 AI"]
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-swiftui", "installs": 1800, "tier": "recommended",
+      "tags": ["Figma", "SwiftUI"],
+      "summary": "Figma 转 SwiftUI。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-implement-motion", "installs": 1800, "tier": "recommended",
+      "tags": ["Figma", "Motion"],
+      "summary": "实现 Figma Motion。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-create-design-system-rules", "installs": 1600, "tier": "recommended",
+      "tags": ["Figma", "设计系统规则"],
+      "summary": "从 Figma 生成设计系统规则。"
+    },
+    {
+      "slug": "awdr74100/figwright@figma-codegen", "installs": 2000, "tier": "recommended",
+      "tags": ["Figma", "代码生成"],
+      "summary": "Figma 代码生成。"
+    },
+    {
+      "slug": "awdr74100/figwright@figma-build", "installs": 2000, "tier": "recommended",
+      "tags": ["Figma", "构建"],
+      "summary": "从 Figma 构建。"
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-shaders", "installs": 1000, "tier": "recommended",
+      "tags": ["Figma", "Shader", "画布内 AI"],
+      "summary": "Figma Shader 效果。",
+      "labels": ["画布内 AI"]
+    },
+    {
+      "slug": "figma/mcp-server-guide@figma-generative-plugins", "installs": 1000, "tier": "recommended",
+      "tags": ["Figma", "生成式插件", "画布内 AI"],
+      "summary": "生成式 Figma 插件。",
+      "labels": ["画布内 AI"]
+    },
+    {
+      "slug": "figma/mcp-server-guide@create-design-system-rules", "installs": 1300, "tier": "recommended",
+      "tags": ["Figma", "设计系统规则"],
+      "summary": "创建设计系统规则。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@image-to-code", "installs": 937, "tier": "recommended",
+      "tags": ["截图转代码"],
+      "summary": "从截图生成代码。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@prototype", "installs": 653, "tier": "longtail", "tags": ["原型"], "summary": "原型。"
+    },
+    {
+      "slug": "bradfrost/skills@ds-ascii", "installs": 323, "tier": "longtail", "tags": ["ASCII", "设计系统"], "summary": "用 ASCII 画设计系统草图。"
+    },
+    {
+      "slug": "agilek/wireframer-skill@wireframer", "installs": 297, "tier": "longtail", "tags": ["线框图"], "summary": "线框图。"
+    },
+    {
+      "slug": "markdown-viewer/skills@wireframe", "installs": 283, "tier": "longtail", "tags": ["Markdown", "线框图"], "summary": "Markdown 线框图。"
+    },
+    {
+      "slug": "stellarlinkco/myclaude@prototype-prompt-generator", "installs": 365, "tier": "longtail", "tags": ["原型提示词"], "summary": "生成原型提示词。"
+    },
+    {
+      "slug": "adobe/skills@figma-to-content", "installs": 252, "tier": "longtail", "tags": ["Figma", "内容"], "summary": "Figma 转内容。"
+    },
+    {
+      "slug": "southleft/figma-console-mcp-skills@figma-lint-design", "installs": 180, "tier": "longtail",
+      "tags": ["Figma", "检查"],
+      "summary": "检查 Figma 设计；同仓库另有导出 / 导入令牌、无障碍审计、设计一致性等约 20 个微技能。"
+    },
+    {
+      "slug": "webflow/webflow-skills@webflow-mcp:figma-to-webflow", "installs": 473, "tier": "longtail",
+      "url": "https://skills.sh/webflow/webflow-skills/webflow-mcpfigma-to-webflow",
+      "tags": ["Figma", "Webflow"], "summary": "Figma 转 Webflow。"
+    },
+    {
+      "slug": "firebenders/sync-figma-token-skill@sync-figma-token", "installs": 818, "tier": "longtail", "tags": ["Figma", "令牌同步"], "summary": "同步 Figma 令牌。"
+    },
+    {
+      "slug": "zhaono1/agent-playbook@figma-designer", "installs": 822, "tier": "longtail", "tags": ["Figma", "设计师"], "summary": "Figma 设计师。"
+    },
+    {
+      "slug": "mindrally/skills@figma-integration", "installs": 778, "tier": "longtail", "tags": ["Figma", "集成"], "summary": "Figma 集成。"
+    },
+    {
+      "slug": "mvanhorn/printing-press-library@pp-figma", "installs": 751, "tier": "longtail", "tags": ["Figma", "印刷"], "summary": "印刷库的 Figma 技能。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@figma-integration", "installs": 644, "tier": "longtail", "tags": ["Figma", "集成"], "summary": "Figma 集成。"
+    },
+    {
+      "slug": "theqtcompanyrnd/agent-skills@qt-figma-token-extraction", "installs": 628, "tier": "longtail", "tags": ["Figma", "Qt", "令牌"], "summary": "从 Figma 提取 Qt 令牌。"
+    },
+    {
+      "slug": "theqtcompanyrnd/agent-skills@qt-figma-component-generation", "installs": 626, "tier": "longtail", "tags": ["Figma", "Qt", "组件"], "summary": "从 Figma 生成 Qt 组件。"
+    },
+    {
+      "slug": "manutej/luxor-claude-marketplace@figma-design", "installs": 547, "tier": "longtail", "tags": ["Figma", "设计"], "summary": "Figma 设计。"
+    },
+    {
+      "slug": "ecomfe/tempad-dev@figma-design-to-code", "installs": 413, "tier": "longtail", "tags": ["Figma", "设计转代码"], "summary": "Figma 设计转代码。"
+    },
+    {
+      "slug": "ihlamury/design-skills@figma-ui-skills", "installs": 386, "tier": "longtail", "tags": ["Figma", "UI"], "summary": "Figma UI 技能。"
+    },
+    {
+      "slug": "daetojemax/figma-to-swiftui-skill@figma-to-swiftui", "installs": 333, "tier": "longtail", "tags": ["Figma", "SwiftUI"], "summary": "Figma 转 SwiftUI。"
+    },
+    {
+      "slug": "podo/design-agent-skills@figma-official-skills", "installs": 316, "tier": "longtail", "tags": ["Figma", "官方"], "summary": "Figma 官方技能集合。"
+    },
+    {
+      "slug": "davila7/claude-code-templates@figma", "installs": 332, "tier": "longtail", "tags": ["Figma"], "summary": "Figma 技能模板。"
+    },
+    {
+      "slug": "southleft/figma-console-mcp-skills@figma-export-tokens", "installs": 179, "tier": "longtail", "tags": ["Figma", "导出令牌"], "summary": "导出 Figma 令牌。"
+    },
+    {
+      "slug": "acedatacloud/skills@figma", "installs": 178, "tier": "longtail", "tags": ["Figma"], "summary": "Figma 技能。"
+    },
+    {
+      "slug": "southleft/figma-console-mcp-skills@figma-audit-accessibility", "installs": 165, "tier": "longtail", "tags": ["Figma", "无障碍"], "summary": "审计 Figma 无障碍。"
+    },
+    {
+      "slug": "daffy0208/ai-dev-standards@Figma Developer", "installs": 153, "tier": "longtail",
+      "url": "https://skills.sh/daffy0208/ai-dev-standards/figma-developer",
+      "tags": ["Figma", "开发"], "summary": "Figma 开发者。"
+    },
+    {
+      "slug": "southleft/figma-console-mcp-skills@figma-check-design-parity", "installs": 162, "tier": "longtail", "tags": ["Figma", "一致性"], "summary": "检查设计与实现一致性。"
+    },
+    {
+      "slug": "smithery.ai@figma", "installs": 161, "tier": "longtail", "tags": ["Figma"], "summary": "Figma 技能。"
+    },
+    {
+      "slug": "cursor/plugins@build-figma", "installs": 162, "tier": "longtail", "tags": ["Figma", "Cursor"], "summary": "Cursor 的 Figma 构建插件。"
+    },
+    {
+      "slug": "t4sh/skills4sh@figma-to-code", "installs": 156, "tier": "longtail", "tags": ["Figma", "设计转代码"], "summary": "Figma 转代码。"
+    },
+    {
+      "slug": "t4sh/skills4sh@code-to-figma", "installs": 139, "tier": "longtail", "tags": ["Figma", "代码转设计"], "summary": "代码转 Figma。"
+    },
+    {
+      "slug": "yonatangross/orchestkit@figma-design-handoff", "installs": 138, "tier": "longtail", "tags": ["Figma", "交付"], "summary": "Figma 设计交付。"
+    },
+    {
+      "slug": "dhruvjainin/absolute@figma-to-code", "installs": 202, "tier": "longtail", "tags": ["Figma", "设计转代码"], "summary": "Figma 转代码。"
+    },
+    {
+      "slug": "wire-dsl/wire-dsl@wireframe-generator", "installs": 49, "tier": "longtail", "tags": ["线框图"], "summary": "线框图生成器。"
+    },
+    {
+      "slug": "magdoub/claude-wireframe-skill@wireframe", "installs": 58, "tier": "longtail", "tags": ["线框图"], "summary": "线框图。"
+    },
+    {
+      "slug": "sergekostenchuk/ui-ux-agent-skill-system@concept-prototyper", "installs": 71, "tier": "longtail", "tags": ["概念原型"], "summary": "概念原型。"
+    },
+    {
+      "slug": "ryanthedev/design-for-ai@prototype", "installs": 70, "tier": "longtail", "tags": ["原型"], "summary": "原型。"
+    },
+    {
+      "slug": "zzci/skills@pma-design", "installs": 77, "tier": "longtail", "tags": ["设计"], "summary": "PMA 设计。"
+    },
+    {
+      "slug": "n8n-io/n8n@n8n:prototype-design", "installs": 18, "tier": "longtail",
+      "url": "https://skills.sh/n8n-io/n8n/n8nprototype-design",
+      "tags": ["n8n", "原型"], "summary": "n8n 原型设计。"
+    }
+  ]
+}

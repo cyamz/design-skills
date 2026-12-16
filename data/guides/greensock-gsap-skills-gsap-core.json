@@ -1,0 +1,19 @@
+{
+  "lead": "动效按 matchMedia 分组，reduced-motion 命中即整体关闭",
+  "howItWorks": [
+    "按目标态选补间方法：gsap.to() 从当前态到目标，gsap.from() 从 vars 回到当前态（适合入场），fromTo() 显式给起止，gsap.set() 立即生效；vars 一律写 camelCase。",
+    "位移/缩放/旋转用变换别名 x、y、scale、rotation（合成顺序一致、性能更好），不动 width/top/left 等布局属性；淡入淡出用 autoAlpha，为 0 时连带 visibility:hidden，不留挡点击的隐形元素。",
+    "缓动用内置字符串（power1–4 / back / bounce / circ / elastic / expo / sine 加 .in/.out/.inOut 变体），错峰用 stagger 数字或对象语法（{ each, from: \"center\"/\"random\"/… }）。",
+    "多段动画用 timeline 位置参数编排而不是 delay 链；要控制播放就保存方法返回的 Tween/Timeline 实例（pause/play/reverse/kill/progress）。",
+    "用 gsap.matchMedia() 管断点与 prefers-reduced-motion：条件命中才执行、失配自动 revert；reduceMotion 为真时用 duration:0 或直接跳过；不要在其内嵌套 gsap.context()。"
+  ],
+  "deps": "依赖：gsap（npm 包；本案例用 3.15.1 的 dist/gsap.min.js 与 dist/ScrollTrigger.min.js 内联）；数字滚动的触发用了 ScrollTrigger 插件（属 gsap-scrolltrigger 技能范围，为满足需求额外引入）；无外部 API/MCP/字体。",
+  "notFor": [
+    "多步骤时间轴编排——SKILL.md 自己把它划给 gsap-timeline 技能",
+    "滚动联动动画——SKILL.md 把它划给 gsap-scrolltrigger 技能，本技能只含核心补间（本案例的滚动触发即为额外引入）"
+  ],
+  "quotes": [
+    "gsap.matchMedia() (GSAP 3.11+) runs setup code only when a media query matches; when it stops matching, all animations and ScrollTriggers created in that run are reverted automatically.",
+    "Respecting prefers-reduced-motion is important for users with vestibular disorders. Use duration: 0 or skip the animation when reduceMotion is true."
+  ]
+}

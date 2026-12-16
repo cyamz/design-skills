@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "高端耳机品牌「Aural」的产品页，克制、有质感。产品为旗舰头戴式降噪耳机 Aural One（阳极氧化铝一体成型、小羊皮耳垫、40mm 铍膜单元、降噪 42dB、续航 38 小时、售价 ¥6,800），面向普通消费者，页面要讲清材质、声音与线下试听入口；产出可离线打开的单文件 HTML。",
+  "basis": [
+    "变化引擎的气质原型：Soft Structuralism 的 \"Silver-grey or completely white backgrounds. Massive bold Grotesk typography. Airy, floating components with unbelievably soft, highly diffused ambient shadows.\" → 页面文件头注释声明「Vibe：Soft Structuralism」并落实：银灰底 #EFEFED 与白色卡片，h1 最大到 92px 的超大 Grotesk 标题，耳机与悬浮信息片配极软的环境阴影（0 40px 50px rgba(20,20,20,.18)）。",
+    "版式原型 The Editorial Split 的 \"Massive typography on the left half\" → 首屏 hero-grid 左右两栏：左半幅是超大标题「把世界，调低 42 分贝。」、导语与 CTA，右半幅是可交互的产品卡（三枚颜色 swatch 可实时改写 SVG 耳机的配色变量）。",
+    "反模式禁令 \"Banned Fonts: Inter, Roboto, Arial, Open Sans, Helvetica.\" → 全页字体栈为 Avenir Next / Segoe UI / 苹方 / 雅黑，不含任何被禁字体；文件头注释专门说明因离线无法加载商用字体而改用系统 Grotesk 栈。",
+    "第 4 节 Double-Bezel 的 \"Never place a premium card, image, or container flatly on the background.\" → 首屏产品卡、材质特写、频响图、门店卡四处全部用 .bezel 外壳（padding 8px、圆角 32px、底色 rgba(20,20,20,.045)）套 .bezel-in 内芯（圆角 26px、inset 高光），形成同心双圆角。",
+    "第 5 节动效编排与 \"it NEVER sits naked next to the text\" → 所有过渡统一挂技能给的 cubic-bezier(.32,.72,0,1)；两处主 CTA 的箭头都嵌在自己的 40px 圆形 .btn-ico 里并做 hover 斜向位移放大；滚动入场为 translateY(64px)+blur+opacity 900ms、由 IntersectionObserver 触发；导航是脱离顶边的悬浮玻璃药丸，汉堡两条线旋转成 X，全屏菜单链接按 100ms+60ms×序号错峰滑入。"
+  ],
+  "notes": "案例页由上一轮按 SKILL.md 执行产出，执行过程记录未保留，以下是对照完整原文复核出的事实与偏差。页面文件头主动声明了所选原型组合（Soft Structuralism + Editorial Split），与第 3 节「写码前先选一个组合」的要求一致。偏差：① 技能假定 Geist、Clash Display、PP Editorial New、Plus Jakarta Sans 等商用字体可用，页面因离线单文件改用系统 Grotesk 字体栈——避开了禁用字体，但「假定高级字体可用」这一前提并未真实成立；② 末节检查表要求 768px 以下塌为单列，页面实际断点取 860px（另设 520px 档），数值与原文不符；③ 产品图与材质特写均为手绘 SVG（渐变与图案模拟阳极铝、皮革与频响曲线），不是实拍或产品渲染图，技能强调的 haptic depth 质感靠色块与软阴影近似；④ 第 8 节 PRE-OUTPUT CHECKLIST 是交付前自检矩阵，无记录表明上一轮逐项执行过；⑤ 品牌、价格、参数与门店均为虚构，页脚已标注「本页为设计案例，数据为示意」。版本情况：执行依据是上一轮留存的完整 SKILL.md（含 frontmatter 共 10561 字节），与本页「SKILL.md 原文」展示的版本逐词比对一致；该文件现已不在 taste-skill 仓库主线与现有标签中。",
+  "limits": "交付前的自检清单没有逐项执行的记录；产品图是手绘 SVG，不是实拍或渲染图。"
+}

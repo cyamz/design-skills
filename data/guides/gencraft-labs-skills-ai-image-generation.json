@@ -1,0 +1,19 @@
+{
+  "lead": "按意图在 11+ 个模型里选路由，给出对应的一条 runcomfy 命令",
+  "howItWorks": [
+    "安装与登录由操作者完成一次：npm i -g @runcomfy/cli 或 npx -y @runcomfy/cli，runcomfy login 或设置 RUNCOMFY_TOKEN；技能本身只允许运行 `runcomfy *` 命令。",
+    "按用户意图选路由：t2i 分 FLUX 2 Klein（默认全能）、GPT Image 2（图内文字/多语言）、Nano Banana 2（快速迭代、4 张一批）、Seedream 5 / 4-5（写实人像与产品）、开源权重与特色模型（Wan、Z-Image、Qwen、Dreamina）；i2i 默认 Nano Banana 2 Edit。",
+    "每个路由都给出 Schema（字段、类型、默认值、取值范围）和提示词写法：FLUX 2 是 subject-first、~512 token、steps 25 做终稿；GPT Image 2 只有 3 个 size 且图内文字必须用引号精确引用；Nano Banana 2 用 aspect_ratio + resolution 枚举。",
+    "调用形式统一为 `runcomfy run <endpoint> --input '{...}' --output-dir ./out`，CLI 负责 POST 到 Model API、轮询状态并把结果下载到输出目录。",
+    "「Common patterns」把常见任务映射到路由（品牌海报要精确标题 → GPT Image 2；写实人像 → Seedream 5 Lite；10+ 概念分镜 → Klein 4B steps 6 固定 seed），并给出退出码 0/64/65/69/75/77 的含义。"
+  ],
+  "deps": "依赖：Node.js 与 @runcomfy/cli（全局安装或 npx 零安装）；RunComfy 账号登录或 RUNCOMFY_TOKEN；外部 API model-api.runcomfy.net（按模型计费）",
+  "notFor": [
+    "需要遮罩修图、外扩或批量精修的任务——SKILL.md 明确转给同仓库的 image-edit 技能",
+    "没有 RunComfy 账号或不能联网调 API 的离线环境"
+  ],
+  "quotes": [
+    "This skill picks the right model for the user's intent and ships the documented prompt patterns + the exact `runcomfy run` invoke for each.",
+    "Subject first, scene second, modifiers last. \"A small purple cat … on a moss stone … golden hour, shallow DoF.\""
+  ]
+}

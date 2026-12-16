@@ -1,0 +1,19 @@
+{
+  "lead": "先审计用色机会、定 60/30/10 的用色策略，再分层上色并核对无障碍",
+  "howItWorks": [
+    "MANDATORY PREPARATION：先调用 /impeccable 并走 Context Gathering Protocol，没有设计上下文必须先跑 /impeccable teach，另外收集既有品牌色。",
+    "Assess Color Opportunity：判断现状（纯灰阶？只有一个保守的强调色？），找出颜色能带来语义、层级、分类、情绪、导览或趣味的地方；拿不准就直接问用户。",
+    "Plan Color Strategy：中性色之外最多选 2–4 个颜色，定一个占 60% 的主导色与各占 30%、10% 的辅助色和强调色，并写明每种颜色出现在哪里、为什么。",
+    "Introduce Color Strategically：按语义状态、强调色、背景与表面、数据可视化、边框与焦点环、文字颜色、装饰元素七个维度系统上色，推荐用 OKLCH 生成色阶。",
+    "Balance & Refinement 与 Verify：保持 60/30/10 的层级，满足 WCAG 4.5:1（文字）与 3:1（组件），不只用颜色传达信息并检查红绿组合；最后自问层级、含义、吸引力、无障碍、是否过载五项。"
+  ],
+  "deps": "依赖：先运行 /impeccable（没有设计上下文时还要先跑 /impeccable teach）建立设计上下文；需要产品的既有品牌色；无脚本、外部 API 或 MCP。",
+  "notFor": [
+    "想换一套全新视觉识别的场合：技能自己写着「More color ≠ better」「Make everything colorful (defeats the purpose)」，它只做有目的的补色",
+    "还没有成形界面可评估的早期概念阶段：第一步就是读现状、找出用色机会"
+  ],
+  "quotes": [
+    "CRITICAL: More color ≠ better. Strategic color beats rainbow vomit every time. Every color should have a purpose.",
+    "Use OKLCH for color: It's perceptually uniform, meaning equal steps in lightness look equal."
+  ]
+}

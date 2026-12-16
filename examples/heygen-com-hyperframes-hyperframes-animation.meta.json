@@ -1,0 +1,14 @@
+{
+  "medium": "html",
+  "brief": "为「晨野咖啡」制作 6 秒品牌动效：以咖啡豆标记与中文字标「晨野」为核心，配英文 MORNING FIELD、标语「从山野到杯中，每一杯都醒着」和产地信息，暖奶油配焦糖色，用于门店屏幕与社交开屏。",
+  "basis": [
+    "「Pick 2-4 rules from rules-index.md, glue them together with a single paused GSAP timeline, done.」：全片只用一条 gsap.timeline({ paused: true })，由四条主干动效拼成（背景缓推、弧线描边、豆标回弹、英文字标逐字升起），分隔线、标语、产地信息与蒸汽作为配套入场。",
+    "「Prerequisite: hyperframes-core → One paused timeline + Non-negotiable rules (single paused timeline, data-duration governs length, no Math.random / Date.now / performance.now」…：时间轴建完才注册到 window.__timelines['root']，键名等于根节点的 data-composition-id；渲染长度由根节点的 data-duration 决定；全片没有随机数，也不取当前时间。",
+    "「Pre-calculated layout constants — never derive positions from getBoundingClientRect() at tween time.」：元素位置全部写死在 CSS 里，时间轴里不读取布局。",
+    "「Spatial motion uses GSAP transform aliases only (x, y, scale, rotation).」：空间运动只用了 scale、rotation、y、yPercent，另有 opacity 与描边长度这类不改变布局的属性，没有动 width / height / top / left。",
+    "「hyperframes-cli — npx hyperframes lint / check / snapshot / preview / render」：lint / check / snapshot / render 都实际跑过，结果写在下方说明里。"
+  ],
+  "notes": "执行环境：Windows + Chrome 158，HyperFrames CLI 0.10.25（npx hyperframes）。按 SKILL.md 的流程跑了三步。① npx hyperframes lint：0 错误、3 条警告，都是 nested_structure_needs_subcomposition——三个顶层片段（背景 / 主体 / 蒸汽）各自带子元素，工具建议拆成子合成文件；本案例是单文件页面，没有拆。② npx hyperframes check：runtime / layout / contrast / craft 四组都是 0 错误 0 警告。③ npx hyperframes snapshot（0 / 1.5 / 3 / 5.5 秒）与 npx hyperframes render：成片由 CLI 渲染，6.0 秒、1920×1080、30 fps、180 帧、约 2.1 MB，已换入案例目录，替换了 12-08 的旧成片；用 ffmpeg 抽帧（第 0 / 15 / 45 / 90 / 135 / 179 帧）核对，各帧画面不同，并与 CLI 的 snapshot 一致。lint 与 check 跑的是从案例页抽出的合成副本（去掉顶部说明栏与成片预览浮层）。按工具结果改过的地方：字体栈只写通用族 system-ui / -apple-system / Segoe UI / sans-serif（lint 的 font_family_without_font_face 不接受没有 @font-face 的字体名），页面没有嵌入字体。合成要点：全片一条暂停的时间轴；空间运动只用变换属性；坐标写死在 CSS 里；蒸汽只上升一次。页面直接打开时时间轴会自动播放一遍供预览，检测到 HyperFrames 渲染环境时不播放。",
+  "limits": "技能引用的 rules-index.md 与 blueprints-index.md 取不到（2026-12-10 在仓库镜像上复查仍是 404），动效没有照 rule 文件实现，而是按 SKILL.md 正文的「Pick 2-4 rules … with a single paused GSAP timeline」自行写了四条主干动效。技能写的运行方式是插件自带的 plugin-cli.mjs，这里用的是 npm 包的 npx hyperframes。",
+  "prompt": ""
+}

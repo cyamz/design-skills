@@ -1,0 +1,12 @@
+{
+  "medium": "html",
+  "brief": "为城市独立书店「页角」的落地页做一组动效：Hero 标题入场、三个特性卡依次错峰进入、三个数字（藏书量、会员数、年均活动场次）滚动到最终值；所有动效要能被 prefers-reduced-motion 关闭，并要求页面上标注每个动效用到的 GSAP API、缓动与时长。",
+  "basis": [
+    "「gsap.from(targets, vars) — animate from vars to current state (good for entrances)」→ Hero 眉题、标题两行、副文、两枚按钮、选书册与三张特性卡的入场全部用 gsap.from() 实现（页内脚本第 2、3 段），页面加载或滚动进入视口时从偏移态回到自然状态。",
+    "「gsap.matchMedia() (GSAP 3.11+) runs setup code only when a media query matches; when it stops matching, all animations and ScrollTriggers created in that run are reverted automatically」→ 全部动效包进一个 mm.add({ isDesktop, isMobile, reduceMotion }, …) 条件对象（脚本首段）；顶栏 status 灯实时显示当前命中的条件（isDesktop / isMobile / reduceMotion）。",
+    "「Use duration: 0 or skip the animation when reduceMotion is true」→ reduceMotion 命中时 handler 直接 return，不创建任何 tween：内容保持自然可见，数字维持 HTML 里的最终值 28,000/1,860/96（Playwright reducedMotion:'reduce' 模拟下确认标题无 transform、页面内 0 个用户 tween、0 个 ScrollTrigger）。",
+    "「Prefer timelines instead of chaining animations using delay」→ Hero 五段入场用一条 gsap.timeline() 以 \"-=0.15\"/\"-=0.35\"/\"-=0.3\"/\"-=0.5\" 位置参数编排，全页没有使用 delay 链；标注面板第 4 条说明也写明了这一点。",
+    "「use autoAlpha instead of opacity for fade in/out」与「Prefer transform aliases」→ 淡入一律 autoAlpha:0（为 0 时连带 visibility:hidden）；位移只用 y、rotation 变换别名，未动画 width/top/left 等布局属性；数字用 gsap.fromTo() 驱动纯对象 + snap:{val:1} 取整 + onUpdate 写回文本（页内脚本第 1 段与标注表第 7 行）。"
+  ],
+  "notes": "执行依据是 greensock/gsap-skills@main 的 skills/gsap-core/SKILL.md（14792 字节），与本页「SKILL.md 原文」展示的版本逐词比对一致。GSAP 源码取自 npm：npm pack gsap 得 3.15.1，把 dist/gsap.min.js（73357 字节）与 dist/ScrollTrigger.min.js（44683 字节）用脚本内联进单文件 HTML，页面不加载任何外部资源；字体只用系统字体栈。ScrollTrigger 是 GSAP 的另一个插件，本案例为完成需求（数字「滚动到最终值」与特性卡进入视口时错峰）额外使用，不是本技能的要求——完整版 SKILL.md 明确把 scroll-linked animation 划给 gsap-scrolltrigger 技能；页脚与标注面板均有同样声明，其余动效只用核心 API（from/fromTo/defaults/matchMedia/stagger/snap/onUpdate/autoAlpha/变换别名）。验证：shot.mjs 在 1100/800 宽全页截图 overflowX=false、consoleErrors 为空；另写 Playwright 脚本（.zwork/run/greensock-gsap-skills-gsap-core/verify.mjs）跑 16 项断言全部通过——reducedMotion:'reduce' 下状态栏显示「动效已全部关闭」、数字未滚动即显示最终值、页面内 0 用户 tween 与 0 ScrollTrigger、重播按钮无异常；正常环境滚动后数字精确到达 28,000/1,860/96 并可重播复现；标注开关后 9 枚徽标与 7 行标注表可见且无横向溢出；400px 宽无溢出；全程 0 控制台报错。修复过的两个问题：数字徽标原本插在 .stat-num 内部会被 onUpdate 的 textContent 写入清除（移到父级 .stat）；标注模式下徽标遮挡数字（加 body.annotate .stat { padding-top:66px } 等让位规则）。书店「页角」、地址与三项统计数字均为演示用虚构内容。reduced-motion 检查时 gsap.globalTimeline 里剩余的 1 个 tween 为 ScrollTrigger 内部 _refreshAll 延迟调用（目标是函数，属库内部机制），已从断言中排除。"
+}

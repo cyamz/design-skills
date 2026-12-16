@@ -1,0 +1,19 @@
+{
+  "lead": "按 iPhone 原生交互习惯做界面，并把键盘、动态字体、深色等约束逐项真实检查",
+  "howItWorks": [
+    "建立任务与约束：读请求的屏幕、周边导航、共享组件与设计令牌，确定主要任务、支持的机型、最低 iOS 版本与既有框架；只追问会改变实现的缺失信息；不迁移框架、不装 UI kit、不为一屏改动重建导航，并按用户给的范围做事（审计只产出发现）。",
+    "研究先于定稿：新设计、批准的重设计或实质改进自动走 research playbook——发现并检视相关屏幕与流程步骤、挑选有用范例、把经验变成可检查的规格；不需要手动浏览或清单批准，小技术修复不走这套仪式。",
+    "先图后码：新屏幕用授权的图像生成工具先做一张正视 UI 目标图并检视，记录实际尺寸，再用项目的原生文本、组件与控件 1:1 实现（不是贴一张平面图）；生成或原生渲染不可用时披露限制，只做现有证据支撑的断言。",
+    "定义导航与状态：为流程确定入口、主操作、下一目的地与退出；Tab 用于平级目的地、导航栈用于下钻、sheet 用于有边界的任务；决定哪些状态要在返回、切 Tab、关闭或请求失败后保留；防止重复提交、失败显示在相关操作旁并可重试；不发明账号创建、付费墙或多余步骤。",
+    "层级、自适应布局与状态检查：用语义文本样式、可缩放字体、色彩令牌、安全区与键盘 API（装饰背景到边、文字与控件避开系统 UI，底部操作在键盘弹出时仍可达）；实现空、加载、校验、失败、成功状态；有模拟器就跑流程并逐项检查键盘、更大文字、深色与减少动效、触控目标与无障碍标签；收尾如实报告真实跑过的检查与未验证项，不加评分、不承诺 App Store 过审。"
+  ],
+  "deps": "依赖：Uizze MCP（付费，检索真实 iOS 屏幕参考/字体/图标；未连接时技能允许继续，公开参考库浏览免费）；可用时还需授权的图像生成工具与 iOS 模拟器/真机；无脚本或框架层面的强制依赖",
+  "notFor": [
+    "对原生 App 的正式审计但没有可用的 iPhone 或模拟器——技能明确「a DOM scan does not audit a native app, and an unavailable device is not a clean result」，DOM 扫描不能替代真机审计",
+    "Android、桌面 Web 等非 iPhone 界面——技能的范围是 iPhone 原生交互模式与 HIG 习惯"
+  ],
+  "quotes": [
+    "Work in SwiftUI, UIKit, or React Native without replacing the project's framework or visual identity.",
+    "If generation or native rendering is unavailable, disclose the limit and continue only with claims the available evidence supports."
+  ]
+}

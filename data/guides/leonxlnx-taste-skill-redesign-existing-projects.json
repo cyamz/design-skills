@@ -1,0 +1,19 @@
+{
+  "lead": "按固定审计清单诊断现有页面，再按视觉影响七步排序在原栈上小步升级。",
+  "howItWorks": [
+    "三步流程：Scan 读代码库识别框架与样式方法 → Diagnose 按审计清单列出每个通用模式、薄弱点与缺失状态 → Fix 在现有栈上定点升级，不从零重写。",
+    "审计清单九类：排版、颜色与表面、布局、交互与状态、内容（禁 AI 腔与假整齐数据）、组件模式、图标、代码质量、AI 常漏项（法务链接、返回路径、404、表单校验、skip-link 等）。",
+    "修复按视觉影响排序七步：换字体 → 色板清理 → hover/active 状态 → 布局与间距 → 换套路组件 → 补加载/空/错误态 → 打磨字排比例。",
+    "升级技法库：可变字体动画、broken grid 非对称、视差卡片堆叠、真玻璃拟态（1px 内边框+内阴影）、聚光边框、颗粒噪声、带背景色的阴影。",
+    "硬规则：不迁移框架或样式库、不破坏功能且每次改动后测试、引入依赖前先查项目依赖文件（Tailwind 先分 v3/v4）、保持小而可审查的改动。"
+  ],
+  "deps": "依赖：无（只读现有代码并做 CSS 级定点修改，不依赖脚本、外部 API、MCP 或特定字体）。注意：该技能已 retired——skills.sh 标注改版/重样式/评审已并入 design-taste-frontend，仓库主线已移除，本文流程取自 2.1.0 标签存档 skills/redesign-skill/SKILL.md。",
+  "notFor": [
+    "从零新建页面：技能只处理已有项目，第一步就要求扫描现有代码库；且技能已 retired，新需求按 skills.sh 指引应改用 design-taste-frontend",
+    "想换框架或重写技术栈的场合：规则明确不迁移框架、以小步定点修改替代大重写"
+  ],
+  "quotes": [
+    "Audit and upgrade existing websites to premium design standards without breaking functionality.",
+    "Works with any CSS framework (Tailwind, vanilla CSS, styled-components) or tech stack by scanning and improving existing code rather than rewriting from scratch"
+  ]
+}

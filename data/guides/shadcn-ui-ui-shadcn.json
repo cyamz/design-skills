@@ -1,0 +1,19 @@
+{
+  "lead": "先读项目上下文，再用语义令牌组合现成组件拼页面",
+  "howItWorks": [
+    "先用项目包管理器运行 `npx shadcn@latest info --json` 拿到 aliases、base（radix/base）、图标库、Tailwind 版本等上下文；要用某组件时先 `npx shadcn@latest docs <component>` 取文档再写。",
+    "四条 Principles：优先用现有组件（先 `search` 注册表）；组合而非重造（设置页 = Tabs + Card + 表单控件，仪表盘 = Sidebar + Card + Chart + Table）；先用内置变体（variant/size）再考虑自定义；只用语义色（bg-primary、text-muted-foreground），不写裸色值。",
+    "Critical Rules 分组约束：className 只管布局不管样式；用 gap-* 不用 space-y-*；等宽高用 size-*；Badge 代替手写 span；Separator 代替手写分隔；Dialog/Sheet/Drawer 必须有 Title；TabsTrigger 必须在 TabsList 内；Items 必须在 Group 内。",
+    "表单用 FieldGroup + Field 组织，校验状态用 data-invalid + aria-invalid；图标在 Button 内用 data-icon 标记，不在组件内给图标加尺寸类。",
+    "添加组件后必须读一遍生成的文件核对组合与导入；切换 preset 前先问用户是覆盖、部分、合并还是跳过；更新组件用 --dry-run 与 --diff，不得未经同意 --overwrite。"
+  ],
+  "deps": "依赖：Node.js 项目与包管理器（npx / pnpm dlx / bunx）、Tailwind CSS（v3 或 v4）、Radix 或 Base UI 原语、lucide-react 等图标库；组件源码通过 CLI 写入项目。",
+  "notFor": [
+    "不用 Tailwind 或不想把组件源码放进仓库的项目——shadcn 的组件是复制进项目的源码，不是 npm 依赖。",
+    "需要运行时主题切换、多品牌皮肤且不能改源码的场景——它的定制方式就是改复制下来的源码与 CSS 变量。"
+  ],
+  "quotes": [
+    "A framework for building ui, components and design systems. Components are added as source code to the user's project via the CLI.",
+    "Use semantic colors. bg-primary, text-muted-foreground — never raw values like bg-blue-500."
+  ]
+}

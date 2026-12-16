@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "给独立咖啡烘焙品牌「山与豆」的电商首页做三个交互的动效：① 把一包豆子加入购物车后的反馈；② 产品卡进入视口；③ 结账抽屉的打开与关闭。先回答每个「该不该动、为什么动」，再给出时长、缓动曲线、位移量，页面上能对比动效开/关，并支持 prefers-reduced-motion。",
+  "basis": [
+    "SKILL.md「The Build Sequence」第 1 步：\"Run the sequence in order. Steps 1 and 2 gate everything. Don't reach for a curve before you know whether it animates at all.\" → 页面第一节「第一步先回答：该不该动」先过频率表再谈任何参数；三个交互各标档位（①③偶尔=标准动效，②回访用户天天刷=几十次/天档，只给近不可见入场）。",
+    "SKILL.md「Operating Posture」：\"Never present motion options as a menu. Make the call, state the reasoning in one line, write the code.\" → 「三个动效的决策记录」每张卡按 该不该动→目的→工具→属性→曲线/时长→中断/退出→减少动效 逐行落档，每行一句结论，并各带一个「被否决」项（购物车弹跳、clip-path 揭幕 600ms）说明为什么不做。",
+    "SKILL.md 第 5 步曲线表与曲线令牌：\"--ease-out: cubic-bezier(0.23, 1, 0.32, 1)\"、\"--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)\" → 「参数表」一节逐字使用这两条曲线（外加 toast 配方的 ease），时长按档位表：按压 160ms（100–160ms 档）、卡片 280ms（UI ≤300ms）、抽屉 500ms（Modals, drawers 200–500ms 书面例外）、stagger 50ms/40ms（30–80ms 区间）。",
+    "RECIPES.md「Toast」与「Button press」配方 → 演示页的 toast 按 配方原样用 @starting-style + transition（opacity/transform 400ms ease、从底部进入、退出走原路），不用 keyframes；按钮按压按配方 scale(0.97) + transform 160ms var(--ease-out)，标签注明 :active 在触屏同样成立。",
+    "SKILL.md「Hard Rules」第 4 条：\"Reduced motion and hover gating ship with the animation, not as a follow-up.\" → 演示页 CSS 里 prefers-reduced-motion 块（保留 opacity、去掉位移）与 @media (hover:hover) and (pointer:fine) 的 hover 门控和动效同版交付；工具栏还有「动效开/关」开关供实时对比，并显示系统减少动效状态。"
+  ],
+  "notes": "依据版本：GitHub main 分支完整 SKILL.md（12122 字节）与 RECIPES.md（8060 字节）；两份文件均取自 emilkowalski/skills@main，其中 SKILL.md 与本页「SKILL.md 原文」展示的版本逐词比对一致。动效全部原生 CSS/JS 实现（transition、@starting-style、animation + IntersectionObserver），未装任何动效库——技能规则 \"Cheapest tool that works. Don't install a motion library for a fade.\"；抽屉/toast 作为组件本应走 pick-ui-library 选型，本页是独立动效演示故手工实现壳子，但补齐焦点管理（打开聚焦、Esc 关闭、归还焦点），已在决策卡如实注明。验证（Playwright，脚本与结果存 .zwork/run/<id>/）：完整动效场景断言卡片入场中间态（opacity 0→0.98→1、translateY→0）、toast 入场中间态（opacity 0.53 / translateY 18px）与落定、抽屉打开 transform=identity、中断重定向（关→中途再开→仍打开）、Esc 关闭滑回底部、动效开关后 transition-duration=0.01ms；reducedMotion:'reduce' 场景断言抽屉 transition-property=opacity、卡片 animation-name=cardInFade 且基态 transform:none、抽屉打开=纯 opacity；两场景 console/page 错误均为 0。过程中修掉两个真 bug：reduced-motion 媒体查询写在基础 transition 简写之前被覆盖（移到样式表末尾）；toast 关闭监听器在重定向时会误关（加 data-closing 保护）。shot.mjs 1100/800 两档 overflowX=false、consoleErrors=0。无外部资源、字体系统栈；本案例与同事的「山与豆」首页相互独立，页面自带精简首页片段（导航+购物车+商品卡网格+抽屉+toast）。",
+  "prompt": ""
+}

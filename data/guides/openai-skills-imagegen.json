@@ -1,0 +1,19 @@
+{
+  "lead": "先把需求整理成标签式 prompt 规格，再用自带脚本或内置工具出位图",
+  "howItWorks": [
+    "只有两种顶层模式：默认用运行时内置的 image_gen 工具（不需要 OPENAI_API_KEY）；只有在用户明确要求时才走 scripts/image_gen.py 的 CLI 回退（需要 OPENAI_API_KEY），绝不自动切到 CLI，也不许另写一次性 SDK 脚本或修改 image_gen.py。",
+    "先判定意图（generate 还是 edit）与执行策略（单张、多张变体、还是 CLI 的 generate-batch），再把 prompt 整理成共享的标签式规格：Use case、Asset type、Primary request、Scene/backdrop、Subject、Style/medium、Composition/framing、Lighting/mood、Color palette、Materials/textures、Text (verbatim)、Constraints、Avoid。",
+    "需求已经具体时只做结构化、不额外添加角色/品牌/口号；需求笼统时才做克制的增强。图内文字必须逐字引用并说明字体与位置，棘手词要逐字母拼写。",
+    "用例分类有固定 slug（如 illustration-story、product-mockup、ui-mockup、photorealistic-natural；edit 类有 text-localization、identity-preserve 等），同一任务的 prompt 与参考图之间保持 slug 一致。",
+    "CLI 回退模式的约定：中间文件放 tmp/imagegen/，终稿放 output/imagegen/，用 --out / --out-dir 控制路径；--model 默认 gpt-image-1.5，--size 只有 1024x1024 / 1536x1024 / 1024x1536 / auto，--quality 为 low/medium/high/auto；生成后要核对主体、风格、构图、文字与不变量，并报告最终路径与模式。"
+  ],
+  "deps": "依赖：运行时内置 image_gen 工具（默认）；或 Python 3 + openai SDK（uv pip install openai）+ OPENAI_API_KEY（仅 CLI 回退）；缩图可选 Pillow",
+  "notFor": [
+    "延伸或匹配仓库里已有的 SVG / 矢量图标、logo 或插画库——应直接改矢量源文件",
+    "简单形状、示意图、线框、图标等更适合直接用 SVG / HTML / CSS / canvas 画出来的需求"
+  ],
+  "quotes": [
+    "Fallback CLI mode (explicit-only): `scripts/image_gen.py` CLI. Use only when the user explicitly asks for the CLI path. Requires `OPENAI_API_KEY`.",
+    "If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners."
+  ]
+}

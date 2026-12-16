@@ -1,0 +1,19 @@
+{
+  "lead": "把一套专业色板与字体配对当作主题，先展示样册、等用户选定，再一致地应用到工件",
+  "howItWorks": [
+    "展示 theme-showcase.pdf 主题样册（含 Ocean Depths、Sunset Boulevard、Forest Canopy 等 10 套预设主题），不做任何修改，仅供用户查看。",
+    "询问用户想把哪套主题应用到幻灯片 / 文档 / 网页工件，等待明确的选择确认后才继续。",
+    "从 themes/ 目录读取所选主题的定义文件：带十六进制值的调色板 + 标题 / 正文的互补字体配对。",
+    "把选定的颜色与字体贯穿应用到整个工件，保持视觉身份一致，并确保对比度与可读性。",
+    "十套预设都不合适时走「Create your Own Theme」：按用户给的基本描述生成新主题、起一个表达字体 / 颜色组合的名字，生成后先展示给用户核对确认，再按同样流程应用。"
+  ],
+  "deps": "依赖仓库内资产：theme-showcase.pdf 样册与 themes/ 目录的 10 份主题定义文件（预设字体为 DejaVu Sans）；无脚本、无外部 API、无 MCP。",
+  "notFor": [
+    "从零为产品建立品牌视觉识别或多主题令牌体系——技能只把一套选定主题应用到单个工件（SKILL.md 未写 When not to use，此条按流程推断）",
+    "用户尚未看过样册、无法做出选择时的自动套主题——流程明确要求展示样册并等待确认后才能应用"
+  ],
+  "quotes": [
+    "Display the `theme-showcase.pdf` file to allow users to see all available themes visually.",
+    "After generating the theme, show it for review and verification."
+  ]
+}

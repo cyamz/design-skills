@@ -1,0 +1,14 @@
+{
+  "medium": "html",
+  "brief": "为 12 人的社区餐厅「灶边小馆」做一个排班仪表盘：店长在周一早上打开它，要一眼看到本周总工时是否超预算、哪几个班次还空着、谁有加班风险，然后在一个 7 天 × 员工 的网格里看每人每天的上、下午班次与休息，并能直接去补空班。",
+  "basis": [
+    "SKILL.md「Step 1: Analyze User Requirements」——先抽取产品类型（餐厅运营/仪表盘）、受众与场景（店长、白天使用）、风格关键词，再进入搜索；页面说明中记录了这一步。",
+    "SKILL.md「Step 2: Generate Design System (REQUIRED for new pages/projects)」——真实运行 `search.py \"restaurant staff scheduling dashboard\" --design-system --density 8`，得到 Pattern（Real-Time / Operations Landing）、Style、Colors、Typography、Anti-patterns 与 Pre-Delivery Checklist，页面说明贴出了命令与结果摘要。",
+    "SKILL.md「Query Contract … Verify the returned domain/category, top result identity, and fit for the user's product and platform before applying it」——验证后保留了 Operations 模式与 Fira 等宽数据排版，但否决了不契合白天后厨场景的 OLED 深色主题，改用 `--domain color` 命中的 Restaurant/Food Service 配色（#DC2626 / #A16207 / #FEF2F2），取舍写在页面里。",
+    "SKILL.md「If a search returns 0 results … Retry once … say explicitly that no database match was found」——`--domain product` 对 \"restaurant staff scheduling\" 与 \"restaurant\" 两次均 0 结果，页面如实声明产品类型规则没有命中，结构依据改用 design-system 与 ux 域结果。",
+    "SKILL.md「Step 2c: Design Dials … --density 高 = Dense/dashboard (8-32px spacing scale) … use it for dashboards」——采用 Density 8 的间距阶（4/8/12/16/20/24/32px）压缩表格与卡片，使 12 人 × 7 天网格在一屏内可读。"
+  ],
+  "notes": "技能脚本 search.py 由 npm 包 ui-ux-pro-max-cli 取得并在本地真实运行（执行环境到 raw.githubusercontent.com 的直连 SSL 失败，改走 npm）；SKILL.md 原文引用的路径是 ${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py，内容一致。Step 4 的 stack 查询未执行：没有可检测技术栈的真实项目，本页为纯 HTML/CSS。字体：技能推荐 Fira Sans / Fira Code（Google Fonts），本页不引外部字体，用系统字体栈近似并保留等宽数字列。--design-system 推荐的 Dark Mode (OLED) 未采纳，理由见 basis 第 3 条；这是按技能「验证契合度后再应用」的规则做出的判断，不是忽略输出。",
+  "limits": "没有真实项目可检测技术栈，按技术栈补充查询这一步未执行。",
+  "prompt": ""
+}

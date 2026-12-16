@@ -1,0 +1,135 @@
+{
+  "group": "critique",
+  "skills": [
+    {
+      "slug": "leonxlnx/taste-skill@redesign-existing-projects", "installs": 458800, "tier": "core",
+      "tags": ["改版", "现有项目", "重构"],
+      "summary": "在不推翻信息架构的前提下改版现有项目：先诊断，再分优先级动手。",
+      "whenToUse": ["接手一个「能用但丑」的项目", "要在保留功能的前提下提升质感"]
+    },
+    {
+      "slug": "pbakaus/impeccable@critique", "installs": 82600, "tier": "core",
+      "tags": ["批评", "评审", "impeccable"],
+      "summary": "用一套明确的审美标准批评界面，指出问题并给出改法。",
+      "whenToUse": ["自己看不出问题在哪", "需要第二意见"]
+    },
+    {
+      "slug": "pbakaus/impeccable@audit", "installs": 81900, "tier": "recommended",
+      "tags": ["审计", "一致性"],
+      "summary": "系统审计界面的不一致之处。"
+    },
+    {
+      "slug": "jakubkrehel/skills@interface-review", "installs": 31900, "tier": "recommended",
+      "tags": ["界面评审"],
+      "summary": "界面评审清单。"
+    },
+    {
+      "slug": "jakubkrehel/skills@teardown", "installs": 5400, "tier": "recommended",
+      "tags": ["拆解"],
+      "summary": "拆解优秀界面的做法。"
+    },
+    {
+      "slug": "anthropics/knowledge-work-plugins@design-critique", "installs": 7000, "tier": "recommended",
+      "tags": ["设计批评", "Anthropic"],
+      "summary": "Anthropic 知识工作插件里的设计批评。"
+    },
+    {
+      "slug": "wondelai/skills@steve-jobs-design-review", "installs": 4400, "tier": "recommended",
+      "tags": ["评审", "乔布斯式"],
+      "summary": "以极简标准做设计评审。"
+    },
+    {
+      "slug": "open-mercato/skills@om-ux-review-pr", "installs": 3800, "tier": "recommended",
+      "tags": ["UX", "PR 评审"],
+      "summary": "在 PR 阶段做 UX 评审。"
+    },
+    {
+      "slug": "wondelai/skills@improve-website", "installs": 3300, "tier": "recommended",
+      "tags": ["网站改进"],
+      "summary": "改进现有网站。"
+    },
+    {
+      "slug": "juliobsz/skills@jury", "installs": 3300, "tier": "recommended",
+      "tags": ["多评审"],
+      "summary": "多个评审者视角评审。"
+    },
+    {
+      "slug": "wondelai/skills@improve-app", "installs": 3100, "tier": "recommended",
+      "tags": ["App 改进"],
+      "summary": "改进现有 App。"
+    },
+    {
+      "slug": "21st-dev/skill@21st-ui-review", "installs": 2400, "tier": "recommended",
+      "tags": ["UI 评审"],
+      "summary": "UI 评审。"
+    },
+    {
+      "slug": "uizze/uizze@anti-ui-slop", "installs": 2000, "tier": "recommended",
+      "tags": ["去 AI 味"],
+      "summary": "去除界面的 AI 味。"
+    },
+    {
+      "slug": "jezweb/claude-skills@ux-audit", "installs": 3500, "tier": "recommended",
+      "tags": ["UX 审计"],
+      "summary": "UX 审计。"
+    },
+    {
+      "slug": "erkamyaman/unslop-anything@unslop-anything", "installs": 271, "tier": "recommended",
+      "tags": ["去 AI 味"],
+      "summary": "去除任何内容的 AI 味。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@design-review", "installs": 802, "tier": "longtail", "tags": ["设计评审"], "summary": "设计评审。"
+    },
+    {
+      "slug": "rknall/claude-skills@UI/UX Design Review", "installs": 614, "tier": "longtail",
+      "url": "https://skills.sh/rknall/claude-skills/uiux-design-review",
+      "tags": ["UX 评审"], "summary": "UX 设计评审。"
+    },
+    {
+      "slug": "oakoss/agent-skills@ui-ux-polish", "installs": 597, "tier": "longtail", "tags": ["打磨"], "summary": "UI/UX 打磨。"
+    },
+    {
+      "slug": "tommygeoco/ui-audit@ui-audit", "installs": 586, "tier": "longtail", "tags": ["UI 审计"], "summary": "UI 审计。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@a11y-audit", "installs": 751, "tier": "longtail", "tags": ["无障碍审计"], "summary": "无障碍审计。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@redesign", "installs": 731, "tier": "longtail", "tags": ["改版"], "summary": "改版。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@apply-aesthetic", "installs": 716, "tier": "longtail", "tags": ["应用美学"], "summary": "应用一套美学。"
+    },
+    {
+      "slug": "plugin87/ux-ui-agent-skills@design-qa", "installs": 699, "tier": "longtail", "tags": ["设计 QA"], "summary": "设计 QA 检查。"
+    },
+    {
+      "slug": "arjenschwarz/agentic-coding@ui-ux-reviewer", "installs": 414, "tier": "longtail", "tags": ["UI/UX 评审"], "summary": "UI/UX 评审者。"
+    },
+    {
+      "slug": "phazurlabs/sumi@design-critique-case-studies", "installs": 155, "tier": "longtail", "tags": ["批评案例"], "summary": "设计批评案例库。"
+    },
+    {
+      "slug": "humbleteam/design-review@design-review", "installs": 89, "tier": "longtail", "tags": ["设计评审"], "summary": "设计评审。"
+    },
+    {
+      "slug": "claudiusararu/unslop-ui-skill@no-ai-slop", "installs": 93, "tier": "longtail", "tags": ["去 AI 味"], "summary": "无 AI 味 UI。"
+    },
+    {
+      "slug": "ferousco-dev/anti-slop-design@anti-slop-design", "installs": 66, "tier": "longtail", "tags": ["反模板"], "summary": "反模板化设计。"
+    },
+    {
+      "slug": "krirox/anti-ai-slop-skills@anti-ai-slop", "installs": 68, "tier": "longtail", "tags": ["去 AI 味"], "summary": "去 AI 味。"
+    },
+    {
+      "slug": "ayangabryl/seenry-skills@seenry-review", "installs": 71, "tier": "longtail", "tags": ["评审"], "summary": "界面评审。"
+    },
+    {
+      "slug": "victorbenazzi/ui-anti-slop-codex@ui-anti-slop-codex", "installs": 64, "tier": "longtail", "tags": ["去 AI 味"], "summary": "去 AI 味 UI。"
+    },
+    {
+      "slug": "jeltehomminga/figma-design-skills@design-fidelity-verify", "installs": 33, "tier": "longtail", "tags": ["还原度"], "summary": "校验实现与设计稿的还原度。"
+    }
+  ]
+}

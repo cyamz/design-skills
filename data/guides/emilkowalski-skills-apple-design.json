@@ -1,0 +1,19 @@
+{
+  "lead": "把 Apple 流体界面原则译成网页：弹簧、速度交接、可打断、橡皮筋逐条落地",
+  "howItWorks": [
+    "响应优先：在指针按下（pointer-down）而非抬起时就给出反馈，按钮按下瞬间高亮；审计输入路径上的每一处延迟（人工 debounce、定时器、过渡等待、~300ms 点击延迟）；反馈贯穿交互全程 1:1，而不是手势结束才动。",
+    "直接操纵且可打断：Pointer Events + setPointerCapture 做 1:1 跟踪并尊重抓取偏移（不吸附到元素中心）；任何动画都能随时抓住并反向——永远从屏幕上的当前值出发，反向时混合速度而不是硬切（避免速度断崖）；2D 运动拆成独立的 X/Y 弹簧。",
+    "弹簧与速度交接：手势能碰到的东西都用弹簧（阻尼比控制过冲：默认 1.0 临界阻尼，手势自带动量时才用 ~0.8；response 控制快慢，弹簧没有固定时长）；松手把指针速度作为弹簧初速交接，落点不就近吸附而是按 Apple 投影函数 current + (v/1000)·d/(1−d)（d≈0.998）选最近的吸附点。",
+    "边界与手势细节：边界用渐进阻力的橡皮筋而不是硬停；进出走同一路径、交互锚定触发源；~10px 阈值区分手势意图、从第一帧起并行识别并在意图明确后取消输者；只动 transform/opacity，rAF 是网页的显示同步时钟。",
+    "材质与无障碍：backdrop-filter 半透明浮层让内容从下方滚过，材质重量编码层次（大面板更强 blur 与更深阴影），玻璃上文字提高对比与字重；动效尊重三个系统信号——prefers-reduced-motion（交叉淡入/静态过渡、去过冲）、prefers-reduced-transparency（变实底）、prefers-contrast: more（近实底加边框）；排版按字号定字距与行高，默认用系统字体。"
+  ],
+  "deps": "依赖：无（纯指导型技能；网页实现用 CSS + Pointer Events + requestAnimationFrame 即可，可选用 Motion/Framer Motion 等弹簧库）",
+  "notFor": [
+    "不含交互动效的静态产出（印刷稿、纯图片、无手势的纯品牌视觉页）——技能的全部手段都服务于可触摸、可打断的界面手感",
+    "原生 iOS/Android 平台的动效实现——技能定位是「translated for the web」，面向 CSS、Pointer Events 与 requestAnimationFrame 的网页实现，不覆盖 UIKit/Compose 的原生 API"
+  ],
+  "quotes": [
+    "The through-line: an interface feels alive when motion starts from the current on-screen value, inherits the user's velocity, projects momentum forward, and can be grabbed and reversed at any instant.",
+    "Every animation must be interruptible and redirectable at any moment."
+  ]
+}

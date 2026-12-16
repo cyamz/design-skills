@@ -1,0 +1,14 @@
+{
+  "medium": "html",
+  "brief": "给「药提醒」App（提醒老人和照护者按时服药）建一套颜色系统：一个中性色阶、一个主强调色阶，以及这个产品真正会用到的状态色（漏服、即将服用、已服用）；语义令牌要映射到角色，关键文字与背景的对比度必须实测并给出数值。",
+  "basis": [
+    "SKILL.md「A system is ramps, not colors」：\"One neutral ramp, one accent ramp and only the status ramps the product actually renders.\" → 页面「色阶是系统」一节照此定结构：中性 12 步 + 强调 12 步 + 状态 10 步共 34 步；产品没有 info 状态就不建 info 色阶，warning/success 没有实底消费者就不生成实底步（同节配了 \"Do not generate a step no role consumes.\" 引言框与状态步数说明）。",
+    "SKILL.md 开篇铁律：\"Never report a contrast value you did not measure, and never estimate a color you could compute.\" → 页面「对比度实测」表 14 行、以及品牌色 4.15:1 / 6.95:1 等每个数值，全部由留档脚本 colorsystem.mjs 算出（culori@4.0.2 做色空间数学、apca-w3@0.1.9 算 APCA Lc、WCAG 2 比值按规范公式手写），页面「执行方式」一节写明脚本、公式与 values.json 留档。",
+    "palette-generation.md「Start from the brand color」：\"A brand color that fails contrast behind white text is still the brand color, just not the solid-fill step.\" → 页面「品牌色落在哪一步」框：品牌 #3577f1 实测白字 4.15:1（APCA Lc −73.5）未达 4.5，按规则不悄悄加深品牌色，把它按 OKLCH L 落到第 7 步（吸附 ΔE 0.0154），按钮实底改用第 9 步并复测 6.95:1。",
+    "token-naming.md「Two tiers」：\"Primitives name a value (--blue-600) and are never applied in a component.\" → 页面「两层命名」的 CSS 代码块与角色映射表：原始层 --neutral-/–blue-/--red-/--amber-/--green- 按色相+步号命名，语义层 --color-* 按角色命名且只指向原始层，组件示例（两个视图）的 CSS 只引用语义令牌。",
+    "palette-structure.md「Status colors」：\"Keep every status hue at least `15°` of OKLCH hue from the accent.\" → 页面「硬性规则核查」表第一行给出实测：强调 261.3° ↔ 红 27° / 琥珀 78° / 绿 148° 的 OKLCH 色相距离 125.7° / 176.7° / 113.3°（状态色互相 51° / 70° / 121°），全部 ≥15°，逐项标「符合」。",
+    "SKILL.md「Hold the hue across the ramp」：\"A ramp holds one hue end to end, peaks in vividness mid-ramp and steps more finely at the light end.\" → 色阶由脚本按固定色相 261.3°、L 阶梯 [0.975…0.220]（浅端步距 0.045、中段 0.075–0.08）、每步 chroma = sRGB 最大 chroma × 同一比例曲线生成，核查表逐项给出这些实测数字。"
+  ],
+  "notes": "依据版本：GitHub main 分支完整 SKILL.md（6808 字节）与全部 7 个 references（palette-structure / palette-generation / contrast / token-naming / color-usage / color-formats / reporting），全部取自 jakubkrehel/skills@main，其中 SKILL.md 与本页「SKILL.md 原文」展示的版本逐词比对一致。颜色数学全部真实执行：自写 Node 脚本 colorsystem.mjs（留档于 .zwork/run/<id>/，npm 依赖装在该目录），色阶生成算法为「固定 OKLCH 色相 + 12 步 L 阶梯 + 每步 chroma 取 sRGB 域内最大值（culori inGamut 二分）× 比例曲线」，34 步逐验证在 sRGB 域内；对比度 WCAG 2 用规范相对亮度公式实现，APCA 用 npm 包 apca-w3@0.1.9（APCAcontrast(sRGBtoY(fg), sRGBtoY(bg))），14 对双口径全过；所有页面数值取自其输出 values.json，无记忆估算。无外部 API / MCP / 字体依赖，字体用系统栈。验证：shot.mjs 1100px 与 800px 两档截图，overflowX=false、consoleErrors=0；另用 Playwright 元素截图人工复核色阶、令牌、实测表与组件示例（第一版色块被组件标签样式误置透明、swatch 标签换行难看，均已修复后复检）。品牌色 #3577f1 为本案例给定的输入（详见页面「执行方式」），状态色相 27°/78°/148° 按色彩惯例由脚本实现。",
+  "prompt": ""
+}

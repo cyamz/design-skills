@@ -1,0 +1,49 @@
+/* 设计令牌：颜色、字体、间距、圆角、动效 */
+:root {
+  --paper: #F4F1EA;
+  --paper-2: #ECE7DC;
+  --paper-3: #E3DDD0;
+  --ink: #15130F;
+  --ink-2: #4A453C;
+  --ink-3: #7A736A;
+  --line: rgba(21, 19, 15, 0.14);
+  --line-strong: rgba(21, 19, 15, 0.32);
+  --accent: #1F4FD8;
+
+  --serif: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  --r-s: 4px;
+  --r-m: 8px;
+
+  --t-fast: 160ms;
+  --t-med: 280ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --max: 1120px;
+  --side: 232px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171511;
+    --paper-2: #211E18;
+    --paper-3: #2B2720;
+    --ink: #ECE7DC;
+    --ink-2: #BDB5A8;
+    --ink-3: #8C857A;
+    --line: rgba(236, 231, 220, 0.14);
+    --line-strong: rgba(236, 231, 220, 0.34);
+  }
+}

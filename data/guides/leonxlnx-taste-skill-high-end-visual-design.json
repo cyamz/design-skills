@@ -1,0 +1,19 @@
+{
+  "lead": "先抽气质与版式原型组合，再按反模式禁令、双壳卡片与统一动效曲线产出高端页面。",
+  "howItWorks": [
+    "第 2 节 ABSOLUTE ZERO：命中任意一条即判失败——禁 Inter/Roboto/Arial/Open Sans/Helvetica 字体、粗描边图标、1px 灰边框与硬投影、贴顶通栏导航与对称三栏、linear/ease-in-out 过渡。",
+    "第 3 节 变化引擎：写码前先在 3 个气质原型（Ethereal Glass / Editorial Luxury / Soft Structuralism）与 3 个版式原型（Asymmetrical Bento / Z-Axis Cascade / Editorial Split）中各选一个组合，保证两次产出不重样。",
+    "第 4 节 组件规则：大卡片一律 Double-Bezel 外壳+内芯同心圆角；按钮做 Button-in-Button（箭头嵌进独立圆片）；区块留白放大到 py-24–py-40；大标题前加微型 eyebrow 徽标。",
+    "第 5 节 动效编排：统一自定义 cubic-bezier 曲线；悬浮玻璃药丸导航+汉堡变 X+全屏玻璃菜单链接错峰入场；按钮按压 scale(0.98) 模拟物理；滚动入场用 IntersectionObserver 做重入场（translate+blur+opacity），禁用 scroll 监听。",
+    "第 6–8 节 护栏与协议：只动 transform/opacity，backdrop-blur 只给固定元素，噪点只挂 fixed 伪元素，768px 以下塌单列；按 SCAFFOLD→ARCHITECT→CHOREOGRAPH 顺序产出，交付前过 PRE-OUTPUT CHECKLIST。"
+  ],
+  "deps": "依赖：无脚本、外部 API 或 MCP；技能假定 Geist、Clash Display、PP Editorial New、Plus Jakarta Sans 等商用字体可用（案例实际以系统字体替代）；滚动入场依赖浏览器 IntersectionObserver。",
+  "notFor": [
+    "没有被点名时不生效——这是 opt-in 的经典风格技能，只在叫到名字时运行",
+    "信息密度优先的工具型界面（后台表格、仪表盘）：巨字排版与超大留白会牺牲数据效率"
+  ],
+  "quotes": [
+    "You engineer $150k+ agency-level digital experiences, not just websites.",
+    "If your generated code includes ANY of the following, the design instantly fails:"
+  ]
+}

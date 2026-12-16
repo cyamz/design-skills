@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>野径 YEJING · Logo 提案 v1.0</title>
+<style>
+  :root{
+    --ink:#16211b; --forest:#1f3a2e; --moss:#5c7a4f; --orange:#d97757;
+    --sand:#f4f1e8; --stone:#e5e0d2; --gray:#6b7280; --line:#d8d2c2;
+    --sans:"Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --serif:Georgia, "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+    --mono:ui-monospace, "SFMono-Regular", Consolas, "Courier New", monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--sand); color:var(--ink); font-family:var(--serif); font-size:16px; line-height:1.75;}
+  .basis-bar{background:#e9e4d6; color:#5d5a4e; border-bottom:1px solid var(--line); font-family:var(--sans); font-size:11px; padding:7px 20px; line-height:1.5;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 48px 72px;}
+  h1,h2,h3,h4{font-family:var(--sans); margin:0;}
+  p{margin:0 0 1em;}
+  .mono{font-family:var(--mono);}
+
+  .cover{padding:58px 0 34px; border-bottom:3px solid var(--ink);}
+  .kicker{font-family:var(--sans); font-size:11px; letter-spacing:.26em; color:var(--orange); font-weight:600;}
+  .cover h1{font-size:58px; line-height:1; letter-spacing:.04em; margin:16px 0 6px; font-weight:700;}
+  .cover .en{font-family:var(--sans); font-size:13px; letter-spacing:.42em; color:#5f6b5f;}
+  .cover .sub{font-size:17px; color:#3f4a40; max-width:640px; margin-top:20px;}
+  .meta-line{display:flex; gap:34px; flex-wrap:wrap; margin-top:26px; font-family:var(--sans); font-size:12px; color:#5d5a4e;}
+  .meta-line b{display:block; font-size:10px; letter-spacing:.16em; color:var(--orange); margin-bottom:2px;}
+
+  section{padding-top:50px;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:1px solid var(--ink); padding-top:13px; margin-bottom:22px;}
+  .sec-no{font-family:var(--sans); font-size:12px; letter-spacing:.12em; color:var(--orange); font-weight:700;}
+  .sec-head h2{font-size:28px; letter-spacing:.01em;}
+  .sec-head .en{font-family:var(--sans); font-size:10px; letter-spacing:.2em; color:#8a8474; margin-left:auto; text-transform:uppercase;}
+  .lede{font-size:17px; max-width:760px; color:#39443b;}
+
+  .cols{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .panel{background:#fbf9f2; border:1px solid var(--line); padding:20px 22px;}
+  .panel h3{font-size:14px; letter-spacing:.04em; margin-bottom:10px;}
+  .kv{display:grid; grid-template-columns:92px 1fr; gap:4px 12px; font-size:13.5px;}
+  .kv dt{font-family:var(--sans); font-size:11px; color:#7a7466; letter-spacing:.06em; padding-top:2px;}
+  .kv dd{margin:0;}
+  .tag{display:inline-block; font-family:var(--sans); font-size:10px; letter-spacing:.1em; border:1px solid var(--line); padding:2px 7px; margin:2px 4px 2px 0; color:#4d5a4f;}
+
+  .concepts{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .concept{background:#fbf9f2; border:1px solid var(--line); padding:0 0 18px;}
+  .concept .stage{background:var(--sand); border-bottom:1px solid var(--line); height:190px; display:flex; align-items:center; justify-content:center; color:var(--forest);}
+  .concept .body{padding:16px 18px 0;}
+  .concept h3{font-size:17px; margin-bottom:2px;}
+  .concept .en{font-family:var(--sans); font-size:10px; letter-spacing:.18em; color:#8a8474;}
+  .concept p{font-size:13px; line-height:1.65; color:#3f4a40; margin:10px 0 8px;}
+  .concept .fit{font-family:var(--sans); font-size:11px; color:var(--gray); border-top:1px dotted var(--line); padding-top:8px;}
+  .concept.sel{border:2px solid var(--forest);}
+  .concept.sel .sel-tag{background:var(--forest); color:#f4f1e8; font-family:var(--sans); font-size:10px; letter-spacing:.14em; padding:3px 8px; display:inline-block; margin-bottom:10px;}
+
+  .layouts{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .layout{background:#fbf9f2; border:1px solid var(--line); padding:16px;}
+  .layout .stage{height:120px; display:flex; align-items:center; justify-content:center; color:var(--forest); background:#fff; border:1px solid #ece7da;}
+  .layout .stage.dark{background:var(--forest); color:#f4f1e8;}
+  .layout h4{font-family:var(--sans); font-size:12px; letter-spacing:.08em; margin-top:10px;}
+  .layout .dim{font-family:var(--mono); font-size:10.5px; color:#7a7466; margin-top:2px;}
+  .layout .use{font-size:12px; color:#4d5a4f; margin-top:6px; line-height:1.5;}
+
+  .variants{display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .variant{border:1px solid var(--line); padding:18px 14px 14px; text-align:center;}
+  .variant .stage{height:96px; display:flex; align-items:center; justify-content:center;}
+  .variant .nm{font-family:var(--sans); font-size:11px; letter-spacing:.08em; margin-top:8px;}
+  .variant .hex{font-family:var(--mono); font-size:10px; color:#7a7466; margin-top:2px;}
+
+  pre{background:#16211b; color:#e8e4d6; padding:20px 22px; overflow:auto; font-family:var(--mono); font-size:12px; line-height:1.7; border-radius:2px; margin:0;}
+  pre .c{color:#8fa08c;}
+  .code-note{font-family:var(--sans); font-size:11px; color:#7a7466; margin-top:8px;}
+
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  th,td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{font-family:var(--sans); font-size:10.5px; letter-spacing:.1em; color:#7a7466; font-weight:600;}
+  td.mono{font-size:12px;}
+
+  .usage{display:grid; grid-template-columns:1.1fr 1fr; gap:20px;}
+  .space-demo{background:#fbf9f2; border:1px solid var(--line); padding:18px;}
+  .dos{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .do,.dont{border:1px solid var(--line); padding:12px 14px; font-size:12.5px; line-height:1.55;}
+  .do{border-left:3px solid var(--moss);}
+  .dont{border-left:3px solid #b4553a;}
+  .do b,.dont b{font-family:var(--sans); font-size:11px; display:block; margin-bottom:3px;}
+
+  .iter{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .iter .it{border-top:2px solid var(--ink); padding-top:10px;}
+  .iter .it b{font-family:var(--sans); font-size:11px; letter-spacing:.08em; color:var(--orange);}
+  .iter .it p{font-size:12.5px; margin:6px 0 0; color:#3f4a40;}
+
+  footer{margin-top:64px; border-top:3px solid var(--ink); padding-top:14px; font-family:var(--sans); font-size:11px; color:#6b6a63; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+
+  @media (max-width:860px){
+    .wrap{padding:0 22px 52px;}
+    .cover h1{font-size:40px;}
+    .concepts,.layouts,.variants,.iter,.cols,.usage{grid-template-columns:1fr;}
+    .concept .stage{height:160px;}
+  }
+</style>
+</head>
+<body>
+<div class="basis-bar">产出依据：SVG Logo Designer（rknall/claude-skills@svg-logo-designer） · 需求：为山野徒步俱乐部「野径」设计 logo：面向 25–40 岁的城市徒步者，…</div>
+
+<div class="wrap">
+
+  <header class="cover">
+    <div class="kicker">Logo Proposal · 山野徒步俱乐部</div>
+    <h1>野径</h1>
+    <div class="en">YEJING&nbsp;&nbsp;HIKING&nbsp;&nbsp;CLUB</div>
+    <p class="sub">给周末想离开城市、但不想把自己搞得很硬核的人。三条概念、五种布局、一套可编辑的 SVG 源文件与使用规则。</p>
+    <div class="meta-line">
+      <div><b>概念</b>3 个方向</div>
+      <div><b>布局</b>每概念 5 种</div>
+      <div><b>格式</b>SVG（可编辑）</div>
+      <div><b>版本</b>v1.0 · 2026.12</div>
+    </div>
+  </header>
+
+  <!-- 01 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>需求确认</h2><span class="en">Phase 1 · Requirements</span></div>
+    <p class="lede">按技能的第一阶段逐项收集：品牌信息、Logo 类型、风格、技术约束与变体数量。能确定的直接写死，不确定的给出默认值，避免后面反复。</p>
+    <div class="cols">
+      <div class="panel">
+        <h3>品牌信息</h3>
+        <dl class="kv">
+          <dt>名称</dt><dd>野径 / YEJING HIKING CLUB</dd>
+          <dt>行业</dt><dd>城市户外 · 周末徒步 · 小队出行（12–16 人）</dd>
+          <dt>受众</dt><dd>25–40 岁城市上班族，年徒步 4–10 次，看重路线可靠与领队专业</dd>
+          <dt>个性</dt><dd>可靠、开阔、不硬核、有点幽默</dd>
+          <dt>价值</dt><dd>「走得完，比走得远重要」；无痕山林</dd>
+          <dt>竞品</dt><dd>本地户外俱乐部、平台拼团徒步、商业旅行团</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>设计偏好与技术约束</h3>
+        <dl class="kv">
+          <dt>Logo 类型</dt><dd><span class="tag">图形标</span><span class="tag">组合标</span>（图形 + 横排字标）</dd>
+          <dt>风格</dt><dd>几何、单线、留白多；不要渐变、不要 3D、不要写实山脉</dd>
+          <dt>颜色</dt><dd>深松绿为主，赭橙只做一个点；需单色与反白版本</dd>
+          <dt>使用场景</dt><dd>网站头部、微信群头像、冲锋衣刺绣、路条、车贴</dd>
+          <dt>最小尺寸</dt><dd>数字 100px 宽；印刷 25mm（1 英寸）宽</dd>
+          <dt>变体数量</dt><dd>3 个概念，每个概念 5 种布局（横/竖/方/图标/字标）</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>三个概念</h2><span class="en">Phase 2 · Concepts</span></div>
+    <p class="lede">技能建议 3–5 个概念，且每个概念要「不同视觉隐喻、不同风格处理」，不是同一图形的参数微调。以下三个分别从路径、字母、山门三个隐喻出发。</p>
+
+    <div class="concepts">
+      <article class="concept sel">
+        <div class="stage">
+          <svg width="150" height="150" viewBox="0 0 120 120" role="img" aria-label="概念一：折径">
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="60" cy="60" r="47" opacity=".16"/>
+              <circle cx="60" cy="60" r="36" opacity=".28"/>
+              <circle cx="60" cy="60" r="25" opacity=".42"/>
+            </g>
+            <path d="M22 90 L44 62 L55 72 L76 42 L96 52" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="96" cy="52" r="6" fill="#d97757"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="sel-tag">选定方向</span>
+          <h3>概念一 · 折径</h3>
+          <div class="en">THE SWITCHBACK</div>
+          <p>三条等高线圆环代表山体与海拔，一条折线从左下切到右上，是之字形上山路。末端一个赭橙圆点，是队伍停下来的地方。</p>
+          <p><strong>为什么选它：</strong>缩小到 100px 宽仍能读出「折线 + 圆」两个信息；单色、刺绣、车贴都成立。</p>
+          <div class="fit">适合：主标、路条、车贴　·　不适合：极小尺寸下的复杂纹理印刷</div>
+        </div>
+      </article>
+
+      <article class="concept">
+        <div class="stage">
+          <svg width="150" height="150" viewBox="0 0 120 120" role="img" aria-label="概念二：野 Y">
+            <path d="M24 24 L60 66 L96 24" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M60 66 V100" stroke="currentColor" stroke-width="15" stroke-linecap="round"/>
+            <circle cx="60" cy="34" r="6.5" fill="#d97757"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>概念二 · 野 Y</h3>
+          <div class="en">THE WILD Y</div>
+          <p>把「野」的拼音首字母 Y 画成两道山脊：左右两笔是山，中间的竖笔是通往山脊的路。V 形缺口里放一个太阳。</p>
+          <p><strong>为什么没选：</strong>字母 Y 与「野径」的关联需要解释；在微信群圆形头像里，竖笔容易被裁掉。</p>
+          <div class="fit">适合：年轻化子品牌、贴纸　·　不适合：圆形头像、刺绣</div>
+        </div>
+      </article>
+
+      <article class="concept">
+        <div class="stage">
+          <svg width="150" height="150" viewBox="0 0 120 120" role="img" aria-label="概念三：山门">
+            <path d="M24 96 V58 a36 36 0 0 1 72 0 V96" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+            <path d="M44 84 L60 58 L76 84" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="60" cy="44" r="4.5" fill="#d97757"/>
+          </svg>
+        </div>
+        <div class="body">
+          <h3>概念三 · 山门</h3>
+          <div class="en">THE TRAILHEAD</div>
+          <p>一个拱形山门，门里一座山、一枚日。取「进山」这个动作：俱乐部做的不是登顶，是把人带到山脚下。</p>
+          <p><strong>为什么没选：</strong>拱形 + 山的意象在户外品牌里出现频率高，差异化弱；线条多，100px 宽以下会糊成一团。</p>
+          <div class="fit">适合：门店、营地挂牌　·　不适合：小尺寸、单色刺绣</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>布局系统</h2><span class="en">Phase 3 · Layouts</span></div>
+    <p class="lede">技能要求每个概念做横版、竖版、方形、仅图标、仅字标五种布局。以下为选定概念「折径」的完整布局，全部使用同一个图形，只改组合方式。</p>
+
+    <div class="layouts">
+      <div class="layout">
+        <div class="stage">
+          <svg width="250" height="76" viewBox="0 0 340 104" role="img" aria-label="横版组合">
+            <g transform="translate(0,4) scale(0.8)">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="60" cy="60" r="47" opacity=".16"/><circle cx="60" cy="60" r="36" opacity=".28"/><circle cx="60" cy="60" r="25" opacity=".42"/>
+              </g>
+              <path d="M22 90 L44 62 L55 72 L76 42 L96 52" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="96" cy="52" r="6" fill="#d97757"/>
+            </g>
+            <text x="104" y="58" font-family="'Helvetica Neue', Arial, 'PingFang SC', sans-serif" font-size="42" font-weight="700" fill="currentColor" letter-spacing="8">野径</text>
+            <text x="106" y="84" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#6b7280" letter-spacing="6">YEJING HIKING CLUB</text>
+          </svg>
+        </div>
+        <h4>横版 Horizontal</h4>
+        <div class="dim">340 × 104 · 建议 200×60 起</div>
+        <div class="use">网站头部、名片、路条、车贴。</div>
+      </div>
+
+      <div class="layout">
+        <div class="stage">
+          <svg width="104" height="104" viewBox="0 0 180 210" role="img" aria-label="竖版组合">
+            <g transform="translate(42,8) scale(0.8)">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="60" cy="60" r="47" opacity=".16"/><circle cx="60" cy="60" r="36" opacity=".28"/><circle cx="60" cy="60" r="25" opacity=".42"/>
+              </g>
+              <path d="M22 90 L44 62 L55 72 L76 42 L96 52" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="96" cy="52" r="6" fill="#d97757"/>
+            </g>
+            <text x="90" y="140" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="currentColor" letter-spacing="10">野径</text>
+            <text x="90" y="164" text-anchor="middle" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#6b7280" letter-spacing="4">YEJING HIKING CLUB</text>
+          </svg>
+        </div>
+        <h4>竖版 Vertical</h4>
+        <div class="dim">180 × 210 · 建议 100×120 起</div>
+        <div class="use">社交媒体头像、活动海报、营地旗。</div>
+      </div>
+
+      <div class="layout">
+        <div class="stage">
+          <svg width="100" height="100" viewBox="0 0 160 160" role="img" aria-label="方形组合">
+            <g transform="translate(32,10) scale(0.8)">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="60" cy="60" r="47" opacity=".16"/><circle cx="60" cy="60" r="36" opacity=".28"/><circle cx="60" cy="60" r="25" opacity=".42"/>
+              </g>
+              <path d="M22 90 L44 62 L55 72 L76 42 L96 52" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="96" cy="52" r="6" fill="#d97757"/>
+            </g>
+            <text x="80" y="146" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'PingFang SC', sans-serif" font-size="22" font-weight="700" fill="currentColor" letter-spacing="6">野径</text>
+          </svg>
+        </div>
+        <h4>方形 Square</h4>
+        <div class="dim">160 × 160 · 1:1</div>
+        <div class="use">App 图标、微信头像、徽章。</div>
+      </div>
+
+      <div class="layout">
+        <div class="stage">
+          <svg width="84" height="84" viewBox="0 0 96 96" role="img" aria-label="仅图标">
+            <g fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="48" cy="48" r="37.6" opacity=".16"/><circle cx="48" cy="48" r="28.8" opacity=".28"/><circle cx="48" cy="48" r="20" opacity=".42"/>
+            </g>
+            <path d="M17.6 72 L35.2 49.6 L44 57.6 L60.8 33.6 L76.8 41.6" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="76.8" cy="41.6" r="4.8" fill="#d97757"/>
+          </svg>
+        </div>
+        <h4>仅图标 Icon Only</h4>
+        <div class="dim">96 × 96 · 可缩至 100px 宽</div>
+        <div class="use">favicon、水滴标、刺绣。</div>
+      </div>
+
+      <div class="layout">
+        <div class="stage">
+          <svg width="170" height="56" viewBox="0 0 260 80" role="img" aria-label="仅字标">
+            <text x="0" y="52" font-family="'Helvetica Neue', Arial, 'PingFang SC', sans-serif" font-size="46" font-weight="700" fill="currentColor" letter-spacing="10">野径</text>
+            <text x="2" y="72" font-family="'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#6b7280" letter-spacing="5">YEJING HIKING CLUB</text>
+          </svg>
+        </div>
+        <h4>仅字标 Wordmark</h4>
+        <div class="dim">260 × 80</div>
+        <div class="use">极简场景、页脚、合作署名。</div>
+      </div>
+
+      <div class="layout">
+        <div class="stage dark">
+          <svg width="150" height="56" viewBox="0 0 260 80" role="img" aria-label="反白横版">
+            <g transform="translate(0,4) scale(0.6)">
+              <g fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="60" cy="60" r="47" opacity=".3"/><circle cx="60" cy="60" r="36" opacity=".45"/><circle cx="60" cy="60" r="25" opacity=".6"/>
+              </g>
+              <path d="M22 90 L44 62 L55 72 L76 42 L96 52" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="96" cy="52" r="6" fill="#d97757"/>
+            </g>
+            <text x="72" y="50" font-family="'Helvetica Neue', Arial, 'PingFang SC', sans-serif" font-size="34" font-weight="700" fill="currentColor" letter-spacing="7">野径</text>
+          </svg>
+        </div>
+        <h4>反白 Reversed</h4>
+        <div class="dim">深松绿底 · 纸色图形</div>
+        <div class="use">深色冲锋衣、夜间路条、深色网站。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>颜色变体</h2><span class="en">Color Variations</span></div>
+    <p class="lede">按技能要求提供全彩、深色单色、浅色单色与反白四套。图形本体用 currentColor，换色只需改外层颜色；赭橙圆点在单色版本中随整体同色。</p>
+    <div class="variants">
+      <div class="variant" style="background:#fbf9f2">
+        <div class="stage" style="color:#1f3a2e">
+          <svg width="76" height="76" viewBox="0 0 96 96"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="48" cy="48" r="37.6" opacity=".16"/><circle cx="48" cy="48" r="28.8" opacity=".28"/><circle cx="48" cy="48" r="20" opacity=".42"/></g><path d="M17.6 72 L35.2 49.6 L44 57.6 L60.8 33.6 L76.8 41.6" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.8" cy="41.6" r="4.8" fill="#d97757"/></svg>
+        </div>
+        <div class="nm">全彩 Full Color</div><div class="hex">#1F3A2E + #D97757</div>
+      </div>
+      <div class="variant" style="background:#fbf9f2">
+        <div class="stage" style="color:#16211b">
+          <svg width="76" height="76" viewBox="0 0 96 96"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="48" cy="48" r="37.6" opacity=".16"/><circle cx="48" cy="48" r="28.8" opacity=".28"/><circle cx="48" cy="48" r="20" opacity=".42"/></g><path d="M17.6 72 L35.2 49.6 L44 57.6 L60.8 33.6 L76.8 41.6" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.8" cy="41.6" r="4.8" fill="currentColor"/></svg>
+        </div>
+        <div class="nm">单色深 Mono Dark</div><div class="hex">#16211B</div>
+      </div>
+      <div class="variant" style="background:#1f3a2e">
+        <div class="stage" style="color:#f4f1e8">
+          <svg width="76" height="76" viewBox="0 0 96 96"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="48" cy="48" r="37.6" opacity=".3"/><circle cx="48" cy="48" r="28.8" opacity=".45"/><circle cx="48" cy="48" r="20" opacity=".6"/></g><path d="M17.6 72 L35.2 49.6 L44 57.6 L60.8 33.6 L76.8 41.6" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.8" cy="41.6" r="4.8" fill="currentColor"/></svg>
+        </div>
+        <div class="nm" style="color:#f4f1e8">单色浅 Mono Light</div><div class="hex" style="color:#b9c4b6">#F4F1E8</div>
+      </div>
+      <div class="variant" style="background:#16211b">
+        <div class="stage" style="color:#f4f1e8">
+          <svg width="76" height="76" viewBox="0 0 96 96"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="48" cy="48" r="37.6" opacity=".3"/><circle cx="48" cy="48" r="28.8" opacity=".45"/><circle cx="48" cy="48" r="20" opacity=".6"/></g><path d="M17.6 72 L35.2 49.6 L44 57.6 L60.8 33.6 L76.8 41.6" fill="none" stroke="currentColor" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.8" cy="41.6" r="4.8" fill="#d97757"/></svg>
+        </div>
+        <div class="nm" style="color:#f4f1e8">反白 Reversed</div><div class="hex" style="color:#a9b3a6">#F4F1E8 + #D97757</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">05</span><h2>SVG 源码规范</h2><span class="en">Phase 4 · Code</span></div>
+    <p class="lede">技能要求：viewBox 缩放、相对单位、语义化分组、重复元素用 symbol、颜色用 currentColor、并补 title/desc 供屏幕阅读器使用。下面是图标版的完整源码，可直接复制进项目。</p>
+<pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="t d"&gt;
+  &lt;title id="t"&gt;野径标识：折径&lt;/title&gt;
+  &lt;desc id="d"&gt;三条等高线圆环被一条之字形路径穿过，路径末端为赭橙圆点。&lt;/desc&gt;
+  &lt;g fill="none" stroke="currentColor" stroke-width="2"&gt;
+    &lt;circle cx="48" cy="48" r="37.6" opacity=".16"/&gt;
+    &lt;circle cx="48" cy="48" r="28.8" opacity=".28"/&gt;
+    &lt;circle cx="48" cy="48" r="20" opacity=".42"/&gt;
+  &lt;/g&gt;
+  &lt;path d="M17.6 72 L35.2 49.6 L44 57.6 L60.8 33.6 L76.8 41.6"
+        fill="none" stroke="currentColor" stroke-width="5.6"
+        stroke-linecap="round" stroke-linejoin="round"/&gt;
+  &lt;circle cx="76.8" cy="41.6" r="4.8" fill="#d97757"/&gt;
+&lt;/svg&gt;</code></pre>
+    <div class="code-note">坐标按 120 网格等比缩放到 96，保留一位小数；删去不可见元素与多余 id；横版/竖版只改外层 translate 与 text，不重画图形。</div>
+  </section>
+
+  <!-- 06 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">06</span><h2>文件命名</h2><span class="en">Phase 6 · Files</span></div>
+    <p class="lede">技能给出的命名约定是 <span class="mono">company-name-logo-concept&lt;n&gt;-&lt;layout&gt;.svg</span>。本项目按概念与布局拆分，共 15 个文件。</p>
+    <table>
+      <thead><tr><th>文件名</th><th>内容</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">yejing-logo-concept1-horizontal.svg</td><td>折径 · 横版组合</td><td>网站头部、名片</td></tr>
+        <tr><td class="mono">yejing-logo-concept1-vertical.svg</td><td>折径 · 竖版组合</td><td>海报、营地旗</td></tr>
+        <tr><td class="mono">yejing-logo-concept1-square.svg</td><td>折径 · 方形组合</td><td>App 图标、头像</td></tr>
+        <tr><td class="mono">yejing-logo-concept1-icon.svg</td><td>折径 · 仅图标</td><td>favicon、刺绣</td></tr>
+        <tr><td class="mono">yejing-logo-concept1-wordmark.svg</td><td>折径 · 仅字标</td><td>页脚、署名</td></tr>
+        <tr><td class="mono">yejing-logo-concept2-*.svg</td><td>野 Y · 同布局五件套</td><td>备选方向</td></tr>
+        <tr><td class="mono">yejing-logo-concept3-*.svg</td><td>山门 · 同布局五件套</td><td>备选方向</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 07 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">07</span><h2>使用规范</h2><span class="en">Phase 7 · Guidelines</span></div>
+    <div class="usage">
+      <div class="space-demo">
+        <h3 style="font-size:14px;margin-bottom:8px">留白与最小尺寸</h3>
+        <svg width="100%" height="170" viewBox="0 0 360 170" role="img" aria-label="留白示意">
+          <rect x="20" y="10" width="140" height="140" fill="none" stroke="#b9b3a2" stroke-dasharray="5 5"/>
+          <rect x="48" y="38" width="84" height="84" fill="none" stroke="#d97757" stroke-dasharray="4 4"/>
+          <g transform="translate(48,38) scale(0.875)">
+            <g fill="none" stroke="#1f3a2e" stroke-width="2"><circle cx="48" cy="48" r="37.6" opacity=".16"/><circle cx="48" cy="48" r="28.8" opacity=".28"/><circle cx="48" cy="48" r="20" opacity=".42"/></g>
+            <path d="M17.6 72 L35.2 49.6 L44 57.6 L60.8 33.6 L76.8 41.6" fill="none" stroke="#1f3a2e" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="76.8" cy="41.6" r="4.8" fill="#d97757"/>
+          </g>
+          <text x="180" y="44" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#4d5a4f">留白 = 图形高度 × 1</text>
+          <text x="180" y="62" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7a7466">外框内不得出现文字或图形</text>
+          <text x="180" y="92" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#4d5a4f">数字端最小 100px 宽</text>
+          <text x="180" y="110" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7a7466">印刷最小 25mm（1 英寸）宽</text>
+          <text x="180" y="140" font-family="'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#d97757">对比度：与背景 ≥ 4.5:1</text>
+        </svg>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin-bottom:8px">正确 / 错误</h3>
+        <div class="dos">
+          <div class="do"><b>✓ 浅底用深松绿</b>纸色、雾灰、沙色背景上使用单色深版本。</div>
+          <div class="do"><b>✓ 深底用反白</b>深绿、墨黑、夜间反光条上使用纸色版本。</div>
+          <div class="dont"><b>✕ 拉伸或旋转</b>横版锁死 340:104，不得压扁成横幅。</div>
+          <div class="dont"><b>✕ 加阴影/描边/发光</b>刺绣与反光条版本尤其不能加。</div>
+          <div class="dont"><b>✕ 改配色</b>不要把赭橙换成荧光绿；不要给圆环加渐变。</div>
+          <div class="dont"><b>✕ 放在花哨照片上</b>需要时先铺 60% 墨色蒙版。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">08</span><h2>迭代记录</h2><span class="en">Iteration</span></div>
+    <p class="lede">技能的迭代原则是「选定后只做针对性调整，不全部重生成」。本次收到三条反馈，改动如下。</p>
+    <div class="iter">
+      <div class="it"><b>反馈 01</b><p>「折线太细，刺绣会断。」→ 线宽从 5px 提到 5.6px，最小印刷尺寸从 20mm 提到 25mm（1 英寸）。</p></div>
+      <div class="it"><b>反馈 02</b><p>「圆点在深色衣服上看不见。」→ 反白版本保留赭橙点，并在深色底上把点径从 4.8 放大到 5.4。</p></div>
+      <div class="it"><b>反馈 03</b><p>「竖版字标离图形太远。」→ 字标基线从 150 上移到 140，整体高度从 220 收到 210。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>野径 YEJING HIKING CLUB · Logo 提案 v1.0 · 2026.12</span>
+    <span>依据 rknall/claude-skills@svg-logo-designer 的七阶段流程产出</span>
+  </footer>
+</div>
+</body>
+</html>
+
+

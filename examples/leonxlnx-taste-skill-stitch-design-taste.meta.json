@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "为城市通勤骑行者的导航小程序「慢城出行」写一份给 Google Stitch 用的 DESIGN.md：受众是 25–40 岁每天骑车通勤的人，气质要冷静可靠、有道路感；需要完整的规则，包括视觉氛围、色彩校准、字体、组件行为、布局原则与动效。",
+  "basis": [
+    "「Evaluate the target project's intent. Use evocative adjectives from the taste spectrum」与「Default baseline: Variance 8, Motion 6, Density 4. Adapt dynamically based on user's vibe description.」：第 02 节按三轴定档并逐轴给出校准理由——变奏从默认 8 收到 6（冷静可靠拒绝混乱也拒绝居中对称），密度 5，动效 6；变奏 6>4 使「居中 Hero 禁止」规则生效。",
+    "「Maximum 1 accent color. Saturation below 80%」「Use absolute neutral bases (Zinc/Slate)」「Never use pure black (#000000)」「no warm/cool gray fluctuation」：第 03 节色彩锁定 Zinc 单一灰系，唯一强调色取非机动车道绿色铺装的 Bike-Lane Green #2E7D5B（HSL 饱和度 46%），最深只到 Zinc-950 #18181B，第 05 节以脚本核算全部配对（白字/车道绿 5.00:1 等）。",
+    "「Inter is BANNED for premium/creative contexts. Force unique character: Geist, Outfit, Cabinet Grotesk, or Satoshi」与「Serif is always BANNED in dashboards or software UIs」与「Use Sans-Serif pairings exclusively (Geist + Geist Mono or Satoshi + JetBrains Mono)」：第 03 节字体定为 Satoshi＋JetBrains Mono，等宽只用于时间/距离/桩号等测量数据，通用衬线在软件 UI 一律禁用。",
+    "「Tactile push feedback on active state. No neon outer glows」「Skeletal loaders matching layout dimensions — no generic circular spinners」「Empty States: Composed compositions」：第 04 节示意图逐条照做——按钮按压态、骨架 shimmer（transform 位移、无圆形 spinner）、折叠地图插画的空状态＋一个动作按钮、Route Strip 签名组件（ETA mono 大数字＋进行中节点 pulse）。",
+    "「Spring Physics default: stiffness: 100, damping: 20 — premium, weighty feel. No linear easing」「Perpetual Micro-Interactions」「Animate exclusively via transform and opacity」与九条反模式清单：第 03 节第 7–8 节逐条写入 DESIGN.md；第 04 节反模式墙把三等宽卡片、居中 Hero、纯黑、AI 紫发光、填充文案、通用衬线六项画成对照示意并盖「禁止」章。"
+  ],
+  "notes": "本技能的产出物就是一份 DESIGN.md 文本（喂给 Google Stitch 的视觉事实源），写完即流程完成；本案例真实执行到的一步正是写出这份 DESIGN.md（全文见第 03 节，文件另存 .zwork/run/leonxlnx-taste-skill-stitch-design-taste/DESIGN-slowcity.md）。SKILL.md 完整性经两路核对：页面展示的原文缓存（今日抓取）与仓库抓取文本逐行一致（仅 markdown 加粗/链接格式差异），技能自包含，无 references/、scripts/ 附属文件需要取回。环境里没有 labs.google/stitch 访问也没有 Stitch MCP Server（Prerequisites 原文的两项），Stitch 屏幕生成一步未执行——第 04 节全部界面示意由案例按 DESIGN.md 规则以 HTML/CSS/内联 SVG 绘制，并在页面醒目标注「Stitch 未被调用，没有 Stitch 生成结果」；示意字体用系统栈近似（页面载体禁外部字体），DESIGN.md 规定的 Satoshi/JetBrains Mono 字体名不受影响。对比度与饱和度数值由 WCAG 2.x 脚本核算（contrast.cjs）：正文/画布 16.95:1、钢灰 4.62:1、白字/车道绿 5.00:1、错误红 5.99:1，禁用灰 Zinc-400 2.56:1 仅限 disabled 并在 DESIGN.md 明文限制。动效示意（pulse/shimmer）受 prefers-reduced-motion 控制。整页 1100/840/800 三宽截图无横向溢出、无 console 报错；页面无任何外部资源（示意图均为内联 SVG，包括 Hero 的内嵌图片排版技法）。文案使用真实感地名与有机数字（「平安大街 · 3.2 km」「08:47 出发」），无通用名与假整数，无 emoji。",
+  "limits": "Stitch 屏幕生成未执行：环境无 labs.google/stitch 访问与 Stitch MCP Server，真实执行到的一步是写出 DESIGN.md 本身；第 04 节界面示意由案例按规则绘制，不是 Stitch 生成结果。示意字体为系统栈近似（载体禁外部字体）。"
+}

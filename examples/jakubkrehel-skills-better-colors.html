@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案例 · better-colors · 「药提醒」App 颜色系统</title>
+<style>
+  :root{
+    --doc-bg:#f6f7f9; --doc-card:#ffffff; --doc-ink:#1c1e21; --doc-ink2:#4b5157; --doc-ink3:#82888e;
+    --doc-line:#e2e5e9; --doc-line2:#c9cdd2; --doc-accent:#0f4fad;
+    --mono:ui-monospace,"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--doc-bg);color:var(--doc-ink);font:15px/1.75 var(--sans)}
+  .notice{background:#eef1f5;color:#5c636b;font-size:12px;line-height:1.6;padding:7px 24px;border-bottom:1px solid var(--doc-line)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px 72px}
+  header{padding:38px 0 22px;border-bottom:1px solid var(--doc-line)}
+  .kicker{font-size:12px;letter-spacing:.08em;color:var(--doc-ink3);margin:0 0 10px;text-transform:uppercase}
+  h1{font-size:30px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+  .lede{font-size:15.5px;color:var(--doc-ink2);margin:0;max-width:820px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .tag{font-size:12px;padding:2px 9px;border:1px solid var(--doc-line2);border-radius:999px;color:var(--doc-ink2)}
+  section{margin-top:38px}
+  h2{font-size:20px;line-height:1.35;margin:0 0 6px;font-weight:650}
+  h2 .en{font-size:12px;color:var(--doc-ink3);font-weight:400;margin-left:8px}
+  h3{font-size:15px;margin:20px 0 8px;font-weight:650}
+  p{margin:0 0 10px;color:var(--doc-ink2)}
+  .quote{border-left:3px solid var(--doc-accent);background:#eef3fa;padding:10px 14px;border-radius:0 6px 6px 0;font-size:13.5px;color:#31415c;margin:12px 0}
+  .quote i{font-style:normal;font-family:var(--mono);font-size:12.5px}
+  .quote .zh{display:block;margin-top:4px;color:#5b6b86}
+  code{font:12.5px var(--mono);background:#eceff3;padding:1px 5px;border-radius:3px;color:#24303f}
+  pre{background:#20242a;color:#e6e9ee;padding:16px 18px;border-radius:8px;font:12.5px/1.7 var(--mono);white-space:pre-wrap;word-break:break-word;margin:10px 0;tab-size:2}
+  pre .c{color:#8d959f}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0 14px;background:var(--doc-card)}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--doc-line)}
+  th{font-weight:600;color:var(--doc-ink3);font-size:12px;letter-spacing:.03em;background:#eef1f5}
+  td .num{font-family:var(--mono);font-size:12.5px}
+  .pass{color:#0d7a34;font-weight:600}
+  .fail{color:#b3121b;font-weight:600}
+  .pill{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;border:1px solid var(--doc-line2);color:var(--doc-ink2)}
+  .pill.ok{border-color:#79c796;color:#0d7a34;background:#f0f9f2}
+  .pill.no{border-color:#e39aa0;color:#b3121b;background:#fdf1f2}
+  .pill.info{border-color:#a9c4ea;color:#28518f;background:#f0f5fc}
+  .pill.warn2{border-color:#e6c26a;color:#7a5410;background:#fdf8ec}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:12px 0}
+  .card{background:var(--doc-card);border:1px solid var(--doc-line);border-radius:10px;padding:16px 18px}
+  .card h4{margin:0 0 8px;font-size:14px}
+  .card ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--doc-ink2)}
+  .card li{margin:4px 0}
+  .callout{display:grid;grid-template-columns:112px 140px;gap:16px;background:var(--doc-card);border:1px solid var(--doc-line);border-radius:10px;padding:16px 18px;margin:12px 0;font-size:13.5px;align-items:start}
+  .callout .lab{color:var(--doc-ink3);font-size:12px;letter-spacing:.04em}
+  .callout b{font-family:var(--mono);font-weight:600}
+  /* 色阶 */
+  .ramp{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin:10px 0 4px}
+  .sw{border:1px solid var(--doc-line);border-radius:6px;overflow:hidden;background:var(--doc-card)}
+  .sw .chip{height:44px;box-shadow:inset 0 0 0 1px rgba(16,20,26,.08)}
+  .sw .meta{padding:5px 6px;font-size:10.5px;line-height:1.5;color:var(--doc-ink2);font-family:var(--mono)}
+  .sw .meta .job{display:block;font-family:var(--sans);color:var(--doc-ink3);font-size:10.5px}
+  .sw.key{outline:2px solid var(--doc-accent);outline-offset:1px}
+  .ramphead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-top:18px}
+  .ramphead b{font-size:14px}
+  .ramphead span{font-size:12.5px;color:var(--doc-ink3)}
+  /* 组件示例 */
+  .demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,380px));gap:16px;margin:14px 0}
+  .phone{background:var(--color-bg-page);border:1px solid var(--doc-line);border-radius:14px;overflow:hidden;font-size:14px;align-self:start}
+  .phone .appbar{padding:12px 16px 8px;border-bottom:1px solid var(--color-separator)}
+  .phone .appbar b{font-size:15px;color:var(--color-text-primary)}
+  .phone .appbar span{display:block;font-size:12px;color:var(--color-text-secondary)}
+  .days{display:flex;gap:4px;padding:10px 16px 0}
+  .day{flex:1;text-align:center;font-size:12px;padding:6px 0;border-radius:8px;color:var(--color-text-secondary)}
+  .day.sel{background:var(--color-accent-subtle);color:var(--color-accent-text);font-weight:600}
+  .row{display:flex;align-items:center;gap:10px;margin:8px 12px;padding:11px 12px;background:var(--color-bg-surface);border:1px solid var(--color-border-subtle);border-radius:10px}
+  .row .time{font-family:var(--mono);font-size:12.5px;color:var(--color-text-secondary);width:44px}
+  .row .name{flex:1;min-width:0}
+  .row .name b{display:block;font-size:13.5px;color:var(--color-text-primary);font-weight:600}
+  .row .name span{font-size:12px;color:var(--color-text-secondary)}
+  .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:999px;font-weight:600;white-space:nowrap}
+  .chip svg{width:13px;height:13px}
+  .footbar{display:flex;gap:10px;padding:12px 16px 16px}
+  .btn{font:600 14px var(--sans);padding:10px 18px;border-radius:10px;border:none;cursor:default}
+  .btn.solid{background:var(--color-accent-solid);color:var(--color-text-on-accent)}
+  .btn.solid:active{background:var(--color-accent-solid-hover)}
+  .btn.ghost{background:none;color:var(--color-text-secondary);border:1px solid var(--color-border-default)}
+  .btn.danger{background:var(--color-danger-solid);color:var(--color-text-on-accent);width:100%}
+  .alert{margin:12px;background:var(--color-bg-surface);border:1px solid var(--color-danger-border);border-radius:12px;padding:14px}
+  .alert .head{display:flex;gap:9px;align-items:center;margin-bottom:6px}
+  .alert .head svg{width:20px;height:20px;color:var(--color-danger-text);flex:none}
+  .alert .head b{color:var(--color-text-primary);font-size:14px}
+  .alert p{font-size:13px;color:var(--color-text-secondary);margin:0 0 12px}
+  .note-under{font-size:12.5px;color:var(--doc-ink3);margin-top:6px}
+  .muted{color:var(--doc-ink3)}
+  .seclabel{font-size:12px;letter-spacing:.06em;color:var(--doc-ink3);margin:26px 0 4px;text-transform:uppercase}
+  @media (max-width:640px){ .callout{grid-template-columns:1fr;} .callout .lab{margin-bottom:2px} }
+</style>
+
+<style data-atlas-narrow>
+/* 图谱窄屏适配（视口不超过 480px 时生效）：网格允许收缩、长串折行、代码块与表格在自身内横向滚动。更宽的屏幕上呈现不变。 */
+@media (max-width:480px){
+*,*::before,*::after{min-width:0}
+body{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+td pre,th pre{white-space:pre-wrap;overflow-x:visible}
+/* 表格保留舒适列宽（自然宽度，最宽 560px），放不下时在上一级容器里横向滚动，而不是把列压到只剩一个字 */
+:has(> table){overflow-x:auto}
+table{display:table;width:max-content;max-width:max(560px,100%);min-width:100%}
+img,video,canvas{max-width:100%;height:auto}
+svg[viewBox]{max-width:100%;height:auto}
+.cards,.demo,.callout{grid-template-columns:minmax(0,1fr)}.phone{max-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="notice" id="notice">产出依据：better-colors · 需求：给「药提醒」App（提醒老人和照护者按时服药）建一套颜色系统：一个中性色阶、一个…</div>
+<div class="wrap">
+
+<header>
+  <p class="kicker">真实案例 · better-colors（jakubkrehel/skills）</p>
+  <h1>「药提醒」App 颜色系统</h1>
+  <p class="lede">给一款提醒老人与照护者按时服药的 App 建一套可落地的颜色系统：中性色阶、主强调色阶，以及产品真正会渲染的三条状态色阶（漏服 / 即将服用 / 已服用），语义令牌映射到角色，关键文字与背景的对比度全部实测并给出数值。</p>
+  <div class="tags">
+    <span class="tag">oklch() 记法（新系统默认）</span>
+    <span class="tag">Radix 1–12 角色模型</span>
+    <span class="tag">5 条色阶 · 34 步</span>
+    <span class="tag">14 组对比度实测</span>
+    <span class="tag">culori 4.0.2 + apca-w3 0.1.9</span>
+  </div>
+</header>
+
+<section id="s0">
+  <h2>执行方式<span class="en">how this was produced</span></h2>
+  <p>品牌方只给了一颗品牌色 <code>#3577f1</code> 与产品状态清单（漏服 / 即将服用 / 已服用）。其余全部按 better-colors 的流程产出：先定结构（要哪几条色阶、每步干什么活），再用颜色库算值（<b>不靠眼睛调</b>），最后对每一对「文字 / 背景」实测对比度。本页出现的每一个对比度数值、每一条 OKLCH / HEX 换算、每一个步距，都来自脚本 <code>colorsystem.mjs</code> 的输出（culori@4.0.2 做色空间数学，apca-w3@0.1.9 算 APCA Lc，WCAG 2 比值按规范公式实现），脚本与 <code>values.json</code> 随本案例留档。</p>
+  <div class="quote"><i>"Never report a contrast value you did not measure, and never estimate a color you could compute."</i><span class="zh">没有实测过的对比度不许报，能算出来的颜色不许估。—— 本页所有数字均由脚本算出。</span></div>
+</section>
+
+<section id="s1">
+  <h2>先分清：项目选择 vs 硬性规则<span class="en">project choices vs findings</span></h2>
+  <p>技能把决定分成两类：记法、中性色是否带色偏、渐变插值空间属于<b>项目选择</b>，不存在对错；角色映射断裂、实测不过的对、超出色域的步属于<b>硬性规则</b>，必须修正。</p>
+  <div class="quote"><i>"Notation, a tinted neutral and a gradient's interpolation space are project choices, not findings. A broken role mapping, a failing pair and an out-of-gamut step are findings."</i></div>
+  <div class="cards">
+    <div class="card">
+      <h4>本项目选择（project choices）</h4>
+      <ul>
+        <li><b>记法 oklch()</b>：全新系统，按技能默认取 <code>oklch()</code>，页面上每个值同时给出算得的 HEX 备查。</li>
+        <li><b>中性色带色偏</b>：全部 12 步中性色固定 <span class="num">C 0.008</span>、色相 <span class="num">261.3°</span>（品牌色相），落在技能给出的 0.005–0.02 区间，让灰阶归入品牌色家族。</li>
+        <li><b>不设渐变</b>：本产品界面无渐变需求，插值空间一项不适用。</li>
+        <li><b>仅浅色外观</b>：本次需求只交付浅色模式，暗色为后续工作（见验证一节）。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>硬性规则（findings，全部核查）</h4>
+      <ul>
+        <li>每条色相距强调色 ≥ 15°、相邻步 OKLCH L 差 ≥ 0.03、浅端步距 0.04–0.05、色相全程恒定、34 步全部在 sRGB 色域内 → 见「硬性规则核查」一节的实测值。</li>
+        <li>每对文字 / 背景按实际渲染位置测量（不是只测页面背景）→ 见「对比度实测」。</li>
+        <li>颜色永不单独承载含义 → 三个状态标签全部「图标 + 文字」，见组件示例。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2>色阶是系统，不是几颗颜色<span class="en">a system is ramps, not colors</span></h2>
+  <div class="quote"><i>"One neutral ramp, one accent ramp and only the status ramps the product actually renders."</i><span class="zh">一条中性、一条强调，加上产品真的会渲染的状态色阶。本产品没有「信息 info」状态，就不建 info 色阶；warning / success 没有实底消费者，就不生成实底步。</span></div>
+  <div class="quote"><i>"Do not generate a step no role consumes."</i></div>
+  <p>最终结构：<b>中性 12 步 + 强调 12 步 + 状态 10 步 = 34 步</b>。状态三条色阶只生成有消费者的步：danger 4 步（浅底 / 描边 / 实底 / 文字，实底给「立即补服」按钮用），warning 3 步、success 3 步（产品只会以浅底标签渲染它们）。</p>
+
+  <div class="ramphead"><b>中性色阶 neutral（12 步）</b><span>色相恒定 261.3°，C 固定 0.008（项目选择）；承担 80–90% 的界面</span></div>
+  <div class="ramp" data-ramp="neutral"></div>
+
+  <div class="ramphead"><b>强调色阶 blue（12 步）</b><span>与中性共用同一 L 阶梯与比例曲线，跨色阶逐步对齐明度</span></div>
+  <div class="ramp" data-ramp="accent"></div>
+  <p class="note-under">每步的 L 阶梯为 [0.975, 0.930, 0.885, 0.840, 0.770, 0.690, 0.610, 0.535, 0.460, 0.390, 0.325, 0.220]：浅端三段步距 0.045（技能要求 0.04–0.05），中段 0.075–0.08（要求 0.07–0.10），最小相邻步距 0.045（下限 0.03）。每步 chroma 取「该 (L, H) 在 sRGB 内最大 chroma × 同一比例曲线」（中段最高 0.97、两端趋近中性）——跨色相用<b>同一比例</b>而不是拷贝同一数值。</p>
+
+  <div class="ramphead"><b>状态色阶</b><span>惯例色相：红 = 危险 / 琥珀 = 警告 / 绿 = 已服用；步数按消费者裁剪</span></div>
+  <div class="ramp" data-ramp="danger"></div>
+  <div class="ramp" data-ramp="warning"></div>
+  <div class="ramp" data-ramp="success"></div>
+
+  <h3>品牌色落在哪一步</h3>
+  <div class="callout">
+    <span class="lab">品牌色</span>
+    <div><b>#3577f1</b><br><span class="muted">oklch(0.595 0.196 261.3)</span></div>
+    <span class="lab">落位（按 OKLCH L 就近）</span>
+    <div>第 <b>7</b> 步 --blue-7<br><span class="muted">吸附后 OKLab ΔE = 0.0154，肉眼不可辨</span></div>
+    <span class="lab">白字压品牌色（实测）</span>
+    <div><b>4.15 : 1</b> <span class="pill no">未达 4.5:1</span><br><span class="muted">APCA Lc −73.5。品牌色保持原样，不悄悄加深；按钮实底改用更暗的第 9 步</span></div>
+    <span class="lab">白字压第 9 步（实测）</span>
+    <div><b>6.95 : 1</b> <span class="pill ok">达标</span><br><span class="muted">按钮实底 = --blue-9，品牌色只用于 logo 与品牌插图</span></div>
+  </div>
+  <div class="quote"><i>"A brand color that fails contrast behind white text is still the brand color, just not the solid-fill step. Put it where it lands and use a darker step for interactive fills. Never quietly darken the brand."</i></div>
+</section>
+
+<section id="s3">
+  <h2>两层命名：原始层按色相，语义层按角色<span class="en">primitives by hue, semantics by role</span></h2>
+  <p>组件只允许引用语义层；换主题、加深色模式时只重指语义层，组件一行不改。品牌叫 <code>accent</code>，把 <code>primary</code> 留给「组内最突出」一个含义，避开最常见的 <code>--color-primary</code> / <code>--color-text-primary</code> 撞名。</p>
+  <pre id="tokencss"></pre>
+  <h3>角色映射（节选，全部映射见上方 CSS）</h3>
+  <table>
+    <tr><th>语义令牌</th><th>指向原始步</th><th>角色 / 消费者</th><th>实测</th></tr>
+    <tr><td><code>--color-bg-page</code></td><td>--neutral-1</td><td>页面背景</td><td class="num">P1</td></tr>
+    <tr><td><code>--color-bg-surface</code></td><td>--neutral-2</td><td>卡片 / 面板</td><td class="num">P2 P3</td></tr>
+    <tr><td><code>--color-border-strong</code></td><td>--neutral-9</td><td>输入框描边（技能注明输入边界需 3:1，普通装饰边不需要）</td><td class="num">P13 · 5.81:1</td></tr>
+    <tr><td><code>--color-border-focus</code></td><td>--blue-9</td><td>焦点环（测过 ≥3:1；用强调色而非灰阶，老人界面定位更明确）</td><td class="num">P11 · 6.95:1</td></tr>
+    <tr><td><code>--color-accent-solid</code></td><td>--blue-9</td><td>主按钮实底</td><td class="num">P4 · 6.95:1</td></tr>
+    <tr><td><code>--color-danger-solid</code></td><td>--red-3</td><td>「立即补服」实底按钮</td><td class="num">P9 · 6.19:1</td></tr>
+    <tr><td><code>--color-danger-text</code></td><td>--red-4</td><td>漏服标签文字与图标</td><td class="num">P6 P10</td></tr>
+    <tr><td><code>--color-separator</code></td><td>--neutral-6</td><td>分隔线——与 --color-border-subtle 今天同值，但角色分开建令牌，日后改输入框描边时互不牵连</td><td class="muted">装饰边，无要求</td></tr>
+  </table>
+  <div class="quote"><i>"Primitives name a value (--blue-600) and are never applied in a component. Semantic tokens name a job (--color-text-secondary), point at a primitive and are the only tier components reference."</i></div>
+</section>
+
+<section id="s4">
+  <h2>对比度实测<span class="en">measured pairs</span></h2>
+  <p>每对前景 / 背景都按<b>实际渲染位置</b>测量（卡片上的字对卡片背景测，不对页面背景测）。阈值按 contrast.md：正文 AA 4.5:1（APCA 正文 Lc 75）、标签类文字 4.5:1（APCA 标签 Lc 60）、精细图标 Lc 45、UI 部件 3:1（APCA Lc 30）。</p>
+  <table id="pairtable">
+    <tr><th>#</th><th>位置（前景在什么上）</th><th>前景 / 背景</th><th>WCAG 2</th><th>APCA Lc</th><th>结果</th></tr>
+  </table>
+  <p class="note-under">公式：WCAG 2 相对亮度 L = 0.2126·R + 0.7152·G + 0.0722·B（sRGB 线性化后），比值 = (L₁+0.05)/(L₂+0.05)；APCA Lc 用 apca-w3@0.1.9 的 APCAcontrast(sRGBtoY(前), sRGBtoY(背))，负值表示浅字深底，按绝对值与阈值比。第 1–11、13、14 对同时报两套数值，都达标才算过。</p>
+</section>
+
+<section id="s5">
+  <h2>硬性规则核查<span class="en">findings checks</span></h2>
+  <table>
+    <tr><th>规则（原文）</th><th>实测值</th><th>结果</th></tr>
+    <tr><td>"Keep every status hue at least <code>15°</code> of OKLCH hue from the accent."</td><td class="num">强调 261.3° ↔ 红 27° = 125.7°；↔ 琥珀 78° = 176.7°；↔ 绿 148° = 113.3°；状态互见 51° / 70° / 121°</td><td><span class="pill ok">全部 ≥ 15°</span></td></tr>
+    <tr><td>"A ramp holds one hue end to end, peaks in vividness mid-ramp and steps more finely at the light end."</td><td class="num">中性 / blue 全程 H = 261.3°（单一值）；chroma 比例曲线中段 0.95–0.97 最高、两端 0.27 / 0.44；浅端步距 0.045，中段 0.075–0.08</td><td><span class="pill ok">符合</span></td></tr>
+    <tr><td>"No two adjacent steps are indistinguishable… less than <code>0.03</code> apart in OKLCH L"</td><td class="num">最小相邻步距 0.045</td><td><span class="pill ok">符合</span></td></tr>
+    <tr><td>"Both ends stop short of pure black and white."</td><td class="num">浅端 L 0.975 / 深端 L 0.220，未触及 0 与 1</td><td><span class="pill ok">符合</span></td></tr>
+    <tr><td>"an out-of-gamut step" 属于 finding</td><td class="num">34 步全部在 sRGB 色域内（每步 chroma 按 sRGB 最大值封顶生成，逐验证）</td><td><span class="pill ok">0 步超域</span></td></tr>
+    <tr><td>"text-white on a Tailwind <code>500</code> fill → measure and report it"</td><td class="num">白字压品牌色 #3577f1 = 4.15:1，未达 4.5 → 实底用第 9 步（6.95:1）</td><td><span class="pill warn2">已测并处理</span></td></tr>
+    <tr><td>"an input boundary or a focus ring needs 3:1"</td><td class="num">输入框描边 5.81:1、焦点环 6.95:1（均在 3:1 上留足余量）</td><td><span class="pill ok">符合</span></td></tr>
+    <tr><td>"Never let color be the only carrier of meaning."</td><td>三个状态标签均为「图标 + 文字 + 颜色」，见组件示例；状态不靠色相区分</td><td><span class="pill ok">符合</span></td></tr>
+    <tr><td>"Fill exactly one action per view… Put the color on the background, not the label."</td><td>「今日」视图仅 1 颗强调实底按钮（记录服用），「补服弹层」仅 1 颗危险实底按钮（立即补服），其余动作中性</td><td><span class="pill ok">符合</span></td></tr>
+    <tr><td>"Text on a color with alpha… measure the rendered result, or use a solid token."</td><td>全部令牌为实色，界面无 alpha 文字底</td><td><span class="pill ok">不适用</span></td></tr>
+  </table>
+</section>
+
+<section id="s6">
+  <h2>组件示例：这套令牌在真实界面上<span class="en">the system rendered</span></h2>
+  <p>下面两个视图的所有颜色都只引用语义令牌（本页 CSS 即消费方）。老人界面刻意把正文 / 标签对比度都做到远超下限（正文最低 10.15:1，标签最低 6.19:1）。</p>
+  <div class="demo">
+    <div class="phone">
+      <div class="appbar"><b>今日用药</b><span>12 月 8 日 星期一 · 共 3 剂</span></div>
+      <div class="days">
+        <div class="day">日</div><div class="day">六</div><div class="day sel">一</div><div class="day">二</div><div class="day">三</div><div class="day">四</div><div class="day">五</div>
+      </div>
+      <div style="padding:4px 0 4px">
+        <div class="row">
+          <span class="time">08:00</span>
+          <span class="name"><b>二甲双胍片 0.5g</b><span>×1 · 饭后</span></span>
+          <span class="chip" data-chip="success"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6.5"></circle><path d="M5.2 8.2l2 2 3.6-4"></path></svg>已服用</span>
+        </div>
+        <div class="row">
+          <span class="time">12:30</span>
+          <span class="name"><b>阿莫西林胶囊 0.25g</b><span>×2 · 随餐</span></span>
+          <span class="chip" data-chip="warning"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"></circle><path d="M8 4.5V8l2.4 1.6"></path></svg>即将服用</span>
+        </div>
+        <div class="row">
+          <span class="time">18:00</span>
+          <span class="name"><b>缬沙坦片 80mg</b><span>×1 · 已过时 25 分钟</span></span>
+          <span class="chip" data-chip="danger"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2L14.5 13.2H1.5z"></path><path d="M8 6.4v3"></path><path d="M8 11.4v.02"></path></svg>漏服</span>
+        </div>
+      </div>
+      <div class="footbar">
+        <button class="btn solid">记录服用</button>
+        <button class="btn ghost">用药说明</button>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="appbar"><b>漏服提醒</b><span>视图 B · 该视图唯一的实底动作是补服</span></div>
+      <div class="alert">
+        <div class="head">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.2L14.5 13.2H1.5z"></path><path d="M8 6.4v3"></path><path d="M8 11.4v.02"></path></svg>
+          <b>18:00 的缬沙坦片还没有记录</b>
+        </div>
+        <p>已推迟 25 分钟。照护者可代为补记，系统会同步通知家属。</p>
+        <button class="btn danger">立即补服</button>
+        <div style="text-align:center;margin-top:8px"><button class="btn ghost" style="border:none">稍后再提醒</button></div>
+      </div>
+    </div>
+  </div>
+  <p class="note-under">三个状态标签 = <code>--color-*-subtle</code> 底 + <code>--color-*-text</code> 文字 / 图标 + 1px <code>--color-*-border</code> 描边；对应实测 P6 / P7 / P8 / P10。「记录服用」是视图 A 唯一实底动作（P4），「立即补服」是视图 B 唯一实底动作（P9）——两颗实底不充当竞争的并列动作。状态含义由图标 + 文字 + 颜色三者共同承载。</p>
+</section>
+
+<section id="s7">
+  <h2>验证说明<span class="en">verification</span></h2>
+  <table>
+    <tr><th>检查</th><th>方式与结果</th></tr>
+    <tr><td>令牌数值与色域</td><td>脚本逐项输出：34 步 OKLCH / HEX 两套记法一致，全部位于 sRGB 色域（inGamut 逐一验证）。</td></tr>
+    <tr><td>对比度</td><td>14 对全部按「声明令牌对」计算（WCAG 2 + APCA 双口径），无估算值；本页即用这些令牌渲染，声明值 = 渲染值（无 alpha、无底图）。</td></tr>
+    <tr><td>浏览器渲染</td><td>本页经无头 Chromium 截图核验：无横向溢出、无控制台报错、色块与文字即令牌实色。</td></tr>
+    <tr><td><b>Not verified</b></td><td>暗色外观（本次未交付，未建暗色块）；文字压在图片 / 毛玻璃上的对（产品界面无此用法）；遮罩层令牌 --color-bg-scrim（带 alpha，本页无文字压在其上，不构成需要测量的对）。</td></tr>
+  </table>
+</section>
+
+</div>
+<script>
+const V = {"brand":{"hex":"#3577f1","oklch":"oklch(0.595 0.196 261.3)","l":0.595,"c":0.196,"h":261.3},"params":{"L12":[0.975,0.93,0.885,0.84,0.77,0.69,0.61,0.535,0.46,0.39,0.325,0.22],"PROP12":[0.27,0.39,0.5,0.62,0.76,0.88,0.95,0.97,0.95,0.86,0.7,0.44],"NEUTRAL_C":0.008,"statusHues":{"danger":27,"warning":78,"success":148},"STATUS_PROP":{"subtle":0.35,"border":0.7,"solid":0.95,"text":0.9}},"neutral":[{"step":1,"l":0.975,"c":0.008,"h":261.3,"maxC":0.012,"prop":null,"oklch":"oklch(0.975 0.008 261.3)","hex":"#f4f7fc","inSrgb":true},{"step":2,"l":0.93,"c":0.008,"h":261.3,"maxC":0.033,"prop":null,"oklch":"oklch(0.93 0.008 261.3)","hex":"#e5e8ed","inSrgb":true},{"step":3,"l":0.885,"c":0.008,"h":261.3,"maxC":0.056,"prop":null,"oklch":"oklch(0.885 0.008 261.3)","hex":"#d6d9de","inSrgb":true},{"step":4,"l":0.84,"c":0.008,"h":261.3,"maxC":0.079,"prop":null,"oklch":"oklch(0.84 0.008 261.3)","hex":"#c8cbd0","inSrgb":true},{"step":5,"l":0.77,"c":0.008,"h":261.3,"maxC":0.117,"prop":null,"oklch":"oklch(0.77 0.008 261.3)","hex":"#b1b4b9","inSrgb":true},{"step":6,"l":0.69,"c":0.008,"h":261.3,"maxC":0.163,"prop":null,"oklch":"oklch(0.69 0.008 261.3)","hex":"#999ba0","inSrgb":true},{"step":7,"l":0.61,"c":0.008,"h":261.3,"maxC":0.211,"prop":null,"oklch":"oklch(0.61 0.008 261.3)","hex":"#808388","inSrgb":true},{"step":8,"l":0.535,"c":0.008,"h":261.3,"maxC":0.236,"prop":null,"oklch":"oklch(0.535 0.008 261.3)","hex":"#6b6d72","inSrgb":true},{"step":9,"l":0.46,"c":0.008,"h":261.3,"maxC":0.203,"prop":null,"oklch":"oklch(0.46 0.008 261.3)","hex":"#55585d","inSrgb":true},{"step":10,"l":0.39,"c":0.008,"h":261.3,"maxC":0.172,"prop":null,"oklch":"oklch(0.39 0.008 261.3)","hex":"#434549","inSrgb":true},{"step":11,"l":0.325,"c":0.008,"h":261.3,"maxC":0.143,"prop":null,"oklch":"oklch(0.325 0.008 261.3)","hex":"#323438","inSrgb":true},{"step":12,"l":0.22,"c":0.008,"h":261.3,"maxC":0.097,"prop":null,"oklch":"oklch(0.22 0.008 261.3)","hex":"#181b1e","inSrgb":true}],"accent":[{"step":1,"l":0.975,"c":0.003,"h":261.3,"maxC":0.012,"prop":0.27,"oklch":"oklch(0.975 0.003 261.3)","hex":"#f5f7f9","inSrgb":true},{"step":2,"l":0.93,"c":0.013,"h":261.3,"maxC":0.033,"prop":0.39,"oklch":"oklch(0.93 0.013 261.3)","hex":"#e3e8f1","inSrgb":true},{"step":3,"l":0.885,"c":0.028,"h":261.3,"maxC":0.056,"prop":0.5,"oklch":"oklch(0.885 0.028 261.3)","hex":"#cfdaec","inSrgb":true},{"step":4,"l":0.84,"c":0.049,"h":261.3,"maxC":0.079,"prop":0.62,"oklch":"oklch(0.84 0.049 261.3)","hex":"#b9cbeb","inSrgb":true},{"step":5,"l":0.77,"c":0.089,"h":261.3,"maxC":0.117,"prop":0.76,"oklch":"oklch(0.77 0.089 261.3)","hex":"#95b5ee","inSrgb":true},{"step":6,"l":0.69,"c":0.143,"h":261.3,"maxC":0.163,"prop":0.88,"oklch":"oklch(0.69 0.143 261.3)","hex":"#689af3","inSrgb":true},{"step":7,"l":0.61,"c":0.201,"h":261.3,"maxC":0.211,"prop":0.95,"oklch":"oklch(0.61 0.201 261.3)","hex":"#377bf9","inSrgb":true},{"step":8,"l":0.535,"c":0.229,"h":261.3,"maxC":0.236,"prop":0.97,"oklch":"oklch(0.535 0.229 261.3)","hex":"#085eee","inSrgb":true},{"step":9,"l":0.46,"c":0.193,"h":261.3,"maxC":0.203,"prop":0.95,"oklch":"oklch(0.46 0.193 261.3)","hex":"#094cc1","inSrgb":true},{"step":10,"l":0.39,"c":0.148,"h":261.3,"maxC":0.172,"prop":0.86,"oklch":"oklch(0.39 0.148 261.3)","hex":"#103e92","inSrgb":true},{"step":11,"l":0.325,"c":0.1,"h":261.3,"maxC":0.143,"prop":0.7,"oklch":"oklch(0.325 0.1 261.3)","hex":"#143166","inSrgb":true},{"step":12,"l":0.22,"c":0.043,"h":261.3,"maxC":0.097,"prop":0.44,"oklch":"oklch(0.22 0.043 261.3)","hex":"#0f1a2e","inSrgb":true}],"status":{"danger":[{"name":"danger","role":"subtle","l":0.965,"c":0.006,"h":27,"maxC":0.017,"prop":0.35,"oklch":"oklch(0.965 0.006 27)","hex":"#f7f2f1","inSrgb":true},{"name":"danger","role":"border","l":0.86,"c":0.0529,"h":27,"maxC":0.076,"prop":0.7,"oklch":"oklch(0.86 0.053 27)","hex":"#f2c5be","inSrgb":true},{"name":"danger","role":"solid","l":0.5,"c":0.1936,"h":27,"maxC":0.204,"prop":0.95,"oklch":"oklch(0.5 0.194 27)","hex":"#b8151a","inSrgb":true},{"name":"danger","role":"text","l":0.42,"c":0.154,"h":27,"maxC":0.171,"prop":0.9,"oklch":"oklch(0.42 0.154 27)","hex":"#8e1717","inSrgb":true}],"warning":[{"name":"warning","role":"subtle","l":0.965,"c":0.0106,"h":78,"maxC":0.03,"prop":0.35,"oklch":"oklch(0.965 0.011 78)","hex":"#f7f3ec","inSrgb":true},{"name":"warning","role":"border","l":0.86,"c":0.0896,"h":78,"maxC":0.128,"prop":0.7,"oklch":"oklch(0.86 0.09 78)","hex":"#f2ca8d","inSrgb":true},{"name":"warning","role":"text","l":0.4,"c":0.075,"h":78,"maxC":0.083,"prop":0.9,"oklch":"oklch(0.4 0.075 78)","hex":"#5e420f","inSrgb":true}],"success":[{"name":"success","role":"subtle","l":0.965,"c":0.0204,"h":148,"maxC":0.058,"prop":0.35,"oklch":"oklch(0.965 0.02 148)","hex":"#ebf8ec","inSrgb":true},{"name":"success","role":"border","l":0.86,"c":0.1742,"h":148,"maxC":0.249,"prop":0.7,"oklch":"oklch(0.86 0.174 148)","hex":"#76f08d","inSrgb":true},{"name":"success","role":"text","l":0.42,"c":0.1094,"h":148,"maxC":0.122,"prop":0.9,"oklch":"oklch(0.42 0.109 148)","hex":"#145c27","inSrgb":true}]},"pairs":[{"id":"P1","where":"正文 · 页面背景","kind":"body","fgName":"--color-text-primary","fg":"#181b1e","bgName":"--color-bg-page","bg":"#f4f7fc","wcag":16.1,"apca":99.2,"wcagNeed":4.5,"apcaNeed":75,"pass":true,"note":""},{"id":"P2","where":"正文 · 卡片背景","kind":"body","fgName":"--color-text-primary","fg":"#181b1e","bgName":"--color-bg-surface","bg":"#e5e8ed","wcag":14.08,"apca":90.4,"wcagNeed":4.5,"apcaNeed":75,"pass":true,"note":""},{"id":"P3","where":"次要文字 · 卡片背景","kind":"body","fgName":"--color-text-secondary","fg":"#323438","bgName":"--color-bg-surface","bg":"#e5e8ed","wcag":10.15,"apca":84.6,"wcagNeed":4.5,"apcaNeed":75,"pass":true,"note":""},{"id":"P4","where":"按钮文字 · 强调实底","kind":"label","fgName":"--color-text-on-accent","fg":"#f4f7fc","bgName":"--color-accent-solid","bg":"#094cc1","wcag":6.95,"apca":-84.5,"wcagNeed":4.5,"apcaNeed":60,"pass":true,"note":""},{"id":"P5","where":"强调文字/链接 · 页面背景","kind":"label","fgName":"--color-accent-text","fg":"#143166","bgName":"--color-bg-page","bg":"#f4f7fc","wcag":11.77,"apca":93.4,"wcagNeed":4.5,"apcaNeed":60,"pass":true,"note":""},{"id":"P6","where":"漏服标签 · 危险浅底","kind":"label","fgName":"--color-danger-text","fg":"#8e1717","bgName":"--color-danger-subtle","bg":"#f7f2f1","wcag":8.28,"apca":82.4,"wcagNeed":4.5,"apcaNeed":60,"pass":true,"note":""},{"id":"P7","where":"即将服用标签 · 警告浅底","kind":"label","fgName":"--color-warning-text","fg":"#5e420f","bgName":"--color-warning-subtle","bg":"#f7f3ec","wcag":8.39,"apca":84.3,"wcagNeed":4.5,"apcaNeed":60,"pass":true,"note":""},{"id":"P8","where":"已服用标签 · 成功浅底","kind":"label","fgName":"--color-success-text","fg":"#145c27","bgName":"--color-success-subtle","bg":"#ebf8ec","wcag":7.4,"apca":81.4,"wcagNeed":4.5,"apcaNeed":60,"pass":true,"note":""},{"id":"P9","where":"补服按钮文字 · 危险实底","kind":"label","fgName":"--color-text-on-accent","fg":"#f4f7fc","bgName":"--color-danger-solid","bg":"#b8151a","wcag":6.19,"apca":-80.4,"wcagNeed":4.5,"apcaNeed":60,"pass":true,"note":""},{"id":"P10","where":"状态图标 · 危险浅底","kind":"icon","fgName":"--color-danger-text","fg":"#8e1717","bgName":"--color-danger-subtle","bg":"#f7f2f1","wcag":8.28,"apca":82.4,"wcagNeed":3,"apcaNeed":45,"pass":true,"note":""},{"id":"P11","where":"焦点环 · 页面背景","kind":"ui","fgName":"--color-border-focus","fg":"#094cc1","bgName":"--color-bg-page","bg":"#f4f7fc","wcag":6.95,"apca":80.1,"wcagNeed":3,"apcaNeed":30,"pass":true,"note":""},{"id":"P12","where":"禁用文字 · 卡片背景（无硬性要求，目标 Lc30）","kind":"info","fgName":"--color-text-disabled","fg":"#434549","bgName":"--color-bg-surface","bg":"#e5e8ed","wcag":7.82,"apca":78.5,"wcagNeed":null,"apcaNeed":null,"pass":true,"note":""},{"id":"P13","where":"输入框描边 · 卡片背景","kind":"ui","fgName":"--color-border-strong","fg":"#55585d","bgName":"--color-bg-surface","bg":"#e5e8ed","wcag":5.81,"apca":71.1,"wcagNeed":3,"apcaNeed":30,"pass":true,"note":""},{"id":"P14","where":"按钮文字 · 强调实底 hover","kind":"label","fgName":"--color-text-on-accent","fg":"#f4f7fc","bgName":"--color-accent-solid-hover","bg":"#103e92","wcag":9.2,"apca":-91.1,"wcagNeed":4.5,"apcaNeed":60,"pass":true,"note":""}],"checks":{"hueDistances":[{"a":"accent","b":"danger","deg":125.7},{"a":"accent","b":"warning","deg":176.7},{"a":"accent","b":"success","deg":113.3},{"a":"danger","b":"warning","deg":51},{"a":"warning","b":"success","deg":70},{"a":"danger","b":"success","deg":121}],"lightEndGaps":[{"from":1,"to":2,"dL":-0.045},{"from":2,"to":3,"dL":-0.045},{"from":3,"to":4,"dL":-0.045}],"midGaps":[{"from":5,"to":6,"dL":-0.08},{"from":6,"to":7,"dL":-0.08},{"from":7,"to":8,"dL":-0.075},{"from":8,"to":9,"dL":-0.075}],"minAdjGap":0.045,"hueConst":{"neutral":261.3,"accent":261.3},"allInSrgb":true,"brand":{"hex":"#3577f1","oklch":"oklch(0.595 0.196 261.3)","landsOn":7,"dEoklabToStep":0.0154,"whiteOnBrand":{"fg":"#ffffff","bg":"#3577f1","wcag":4.15,"apca":-73.5},"whiteOnBorder7":{"wcag":3.54,"apca":60.7},"whiteOnAccent9":{"wcag":7.46,"apca":-89.9},"neutral1OnAccent9":{"wcag":6.95,"apca":-84.5}}},"formulas":{"wcag":"WCAG 2 relative luminance: L = 0.2126R+0.7152G+0.0722B (linearised sRGB), ratio = (L1+0.05)/(L2+0.05)","apca":"APCA Lc via apca-w3@0.1.9 APCAcontrast(sRGBtoY(txt), sRGBtoY(bg))","ramp":"per step: fixed OKLCH hue; L from L12 ladder; C = proportion × max in-sRGB chroma at (L,H) via bisection; hex via culori formatHex","lib":"culori@4.0.2 (oklch/rgb/oklab/inGamut/formatHex), apca-w3@0.1.9"},"brief40":"给「药提醒」App（提醒老人和照护者按时服药）建一套颜色系统：一个中性色阶、一个"};
+(function(){
+  // 说明栏
+  document.getElementById('notice').textContent = document.getElementById('notice').textContent.replace('__BRIEF40__', V.brief40);
+
+  // 色阶
+  const jobZh = {
+    neutral: {1:'页面背景',2:'卡片 / 微底',3:'输入框 / 凹陷',4:'行悬停',5:'选中底',6:'浅描边 / 分隔',7:'默认描边',8:'悬停描边',9:'输入框实描边',10:'禁用文字',11:'次要文字',12:'正文文字'},
+    accent:  {1:'（备用浅底）',2:'强调浅底',3:'（备用底）',4:'（备用悬停）',5:'（备用选中）',6:'（备用浅边）',7:'品牌落位步',8:'强调深底',9:'实底 · 主按钮',10:'实底悬停',11:'强调文字 / 链接',12:'深底强调文字'}
+  };
+  document.querySelectorAll('.ramp').forEach(el=>{
+    const key = el.dataset.ramp;
+    let list;
+    const rn = {subtle:1,border:2,solid:3,text:4};
+    const prefixOf = (s) => {
+      if (key==='neutral') return 'neutral-'+s.step;
+      if (key==='accent') return 'blue-'+s.step;
+      return {danger:'red-',warning:'amber-',success:'green-'}[key] + rn[s.role];
+    };
+    if (key==='neutral'||key==='accent') { list = V[key]; }
+    else { list = V.status[key]; }
+    el.innerHTML = list.map(s=>{
+      const job = key==='neutral'||key==='accent' ? jobZh[key][s.step] : ({subtle:'浅底',border:'描边',solid:'实底',text:'文字 / 图标'}[s.role]);
+      const isKey = (key==='accent'&&(s.step===9||s.step===7||s.step===11)) || (key==='neutral'&&(s.step===1||s.step===2||s.step===11||s.step===12)) || (s.role==='solid'||s.role==='text');
+      return '<div class="sw'+(isKey?' key':'')+'"><div class="chip" style="background:'+s.hex+'"></div><div class="meta">'+prefixOf(s)+
+        '<br>'+s.oklch.replace('oklch(','').replace(')','')+'<br>'+s.hex+
+        '<span class="job">'+job+'</span></div></div>';
+    }).join('');
+  });
+
+  // 令牌 CSS 展示
+  const tok = [];
+  tok.push('/* ===== 第一层：原始层（色相 + 步号）。组件不得直接引用 ===== */');
+  const grp = (title, arr, name) => {
+    tok.push('/* ' + title + ' */');
+    arr.forEach(s=>tok.push(name+'-'+(s.step||({subtle:1,border:2,solid:3,text:4}[s.role]))+': '+s.oklch+'; /* '+s.hex+' */'));
+  };
+  grp('中性（色相恒定 261.3°，C 0.008）', V.neutral, '--neutral');
+  grp('强调（品牌 #3577f1 吸附于 --blue-7；实底用 --blue-9）', V.accent, '--blue');
+  V.status.danger.forEach(s=>tok.push('--red-'+({subtle:1,border:2,solid:3,text:4}[s.role])+': '+s.oklch+'; /* '+s.hex+' · '+s.role+' */'));
+  V.status.warning.forEach(s=>tok.push('--amber-'+({subtle:1,border:2,solid:3,text:4}[s.role])+': '+s.oklch+'; /* '+s.hex+' · '+s.role+' */'));
+  V.status.success.forEach(s=>tok.push('--green-'+({subtle:1,border:2,solid:3,text:4}[s.role])+': '+s.oklch+'; /* '+s.hex+' · '+s.role+' */'));
+  tok.push('');
+  tok.push('/* ===== 第二层：语义层（角色）。组件只引用这一层 ===== */');
+  const sem = [
+    ['--color-bg-page','--neutral-1','页面背景'],
+    ['--color-bg-surface','--neutral-2','卡片 / 面板'],
+    ['--color-bg-sunken','--neutral-3','输入框 / 凹陷区'],
+    ['--color-bg-hover','--neutral-4','行悬停'],
+    ['--color-bg-selected','--neutral-5','选中行 / 选中日'],
+    ['--color-bg-scrim','--neutral-12 / 60%','遮罩，实际用法 60% alpha（本页未渲染）'],
+    ['--color-text-primary','--neutral-12','正文'],
+    ['--color-text-secondary','--neutral-11','次要文字'],
+    ['--color-text-disabled','--neutral-10','禁用文字'],
+    ['--color-text-inverse','--neutral-1','深色表面上的文字'],
+    ['--color-text-on-accent','--neutral-1','实底上的文字（P4）'],
+    ['--color-border-subtle','--neutral-6','浅描边'],
+    ['--color-separator','--neutral-6','分隔线（与浅描边分角色）'],
+    ['--color-border-default','--neutral-7','默认描边'],
+    ['--color-border-hover','--neutral-8','悬停描边'],
+    ['--color-border-strong','--neutral-9','输入框描边（P13）'],
+    ['--color-border-focus','--blue-9','焦点环（P11）'],
+    ['--color-accent-subtle','--blue-2','强调浅底（选中日）'],
+    ['--color-accent-border','--blue-7','强调描边（本页未渲染）'],
+    ['--color-accent-solid','--blue-9','主按钮实底（P4）'],
+    ['--color-accent-solid-hover','--blue-10','主按钮悬停（P14）'],
+    ['--color-accent-text','--blue-11','链接 / 强调文字（P5）'],
+    ['--color-danger-subtle','--red-1','漏服浅底（P6）'],
+    ['--color-danger-border','--red-2','漏服描边'],
+    ['--color-danger-solid','--red-3','补服实底（P9）'],
+    ['--color-danger-text','--red-4','漏服文字 / 图标（P6 P10）'],
+    ['--color-warning-subtle','--amber-1','即将服用浅底（P7）'],
+    ['--color-warning-border','--amber-2','即将服用描边'],
+    ['--color-warning-text','--amber-4','即将服用文字 / 图标（P7）'],
+    ['--color-success-subtle','--green-1','已服用浅底（P8）'],
+    ['--color-success-border','--green-2','已服用描边'],
+    ['--color-success-text','--green-4','已服用文字 / 图标（P8）'],
+  ];
+  sem.forEach(([t,p,c])=>tok.push(t+': var('+p.split(' / ')[0]+'); /* '+c+' */'));
+  document.getElementById('tokencss').innerHTML = tok.map(l=>l.replace(/&/g,'&amp;').replace(/</g,'&lt;')).join('\n').replace(/(\/\*[^]*?\*\/)/g,'<span class="c">$1</span>');
+
+  // 对比度表
+  const tb = document.getElementById('pairtable');
+  V.pairs.forEach(p=>{
+    const tr = document.createElement('tr');
+    const res = p.kind==='info'
+      ? '<span class="pill info">无硬性要求</span>'
+      : (p.pass ? '<span class="pill ok">达标</span>' : '<span class="pill no">未达标</span>');
+    tr.innerHTML = '<td class="num">'+p.id+'</td><td>'+p.where+
+      '</td><td><span class="num">'+p.fgName.replace('--color-','')+'</span> on <span class="num">'+p.bgName.replace('--color-','')+'</span></td>'+
+      '<td class="num">'+p.wcag.toFixed(2)+':1 <span class="muted">(需'+(p.wcagNeed===null?'—':p.wcagNeed+':1')+')</span></td>'+
+      '<td class="num">'+Math.abs(p.apca)+' <span class="muted">(需'+(p.apcaNeed===null?'—':'Lc '+p.apcaNeed)+')</span></td><td>'+res+'</td>';
+    tb.appendChild(tr);
+  });
+
+  // 组件示例使用真实令牌渲染
+  const st = (n,r)=>V.status[n].find(s=>s.role===r).hex;
+  const ac = i=>V.accent[i-1].hex, ne = i=>V.neutral[i-1].hex;
+  const css = document.documentElement.style;
+  css.setProperty('--color-bg-page', ne(1));
+  css.setProperty('--color-bg-surface', ne(2));
+  css.setProperty('--color-bg-sunken', ne(3));
+  css.setProperty('--color-separator', ne(6));
+  css.setProperty('--color-border-subtle', ne(6));
+  css.setProperty('--color-border-default', ne(7));
+  css.setProperty('--color-text-primary', ne(12));
+  css.setProperty('--color-text-secondary', ne(11));
+  css.setProperty('--color-text-on-accent', ne(1));
+  css.setProperty('--color-accent-subtle', ac(2));
+  css.setProperty('--color-accent-solid', ac(9));
+  css.setProperty('--color-accent-solid-hover', ac(10));
+  css.setProperty('--color-accent-text', ac(11));
+  css.setProperty('--color-danger-solid', st('danger','solid'));
+  css.setProperty('--color-danger-border', st('danger','border'));
+  css.setProperty('--color-danger-text', st('danger','text'));
+  css.setProperty('--color-danger-subtle', st('danger','subtle'));
+  css.setProperty('--color-warning-text', st('warning','text'));
+  css.setProperty('--color-warning-subtle', st('warning','subtle'));
+  css.setProperty('--color-warning-border', st('warning','border'));
+  css.setProperty('--color-success-text', st('success','text'));
+  css.setProperty('--color-success-subtle', st('success','subtle'));
+  css.setProperty('--color-success-border', st('success','border'));
+  document.querySelectorAll('.chip[data-chip]').forEach(ch=>{
+    const k = ch.dataset.chip;
+    ch.style.background = 'var(--color-'+k+'-subtle)';
+    ch.style.color = 'var(--color-'+k+'-text)';
+    ch.style.border = '1px solid var(--color-'+k+'-border)';
+  });
+})();
+</script>
+</body>
+</html>

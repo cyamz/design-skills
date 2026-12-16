@@ -1,0 +1,19 @@
+{
+  "lead": "把页面当手册跑十步：抽方向、真实浏览器门禁、看图修到 0 FAIL",
+  "howItWorks": [
+    "第 3 步 draw.mjs 按 sector/brief/sections 抽三个研究方向，选定后出全表：hero、type、palette、逐节蓝图与 dealt 动效，不与「本来会做的版式」混合",
+    "第 4 步填立意句 On this page, X becomes Y：X 必须来自对主体的 8–12 项盘点，且经得起「最近的竞争者」替换检验；还要定一个访客能操作的 live thing",
+    "第 6 步按蓝图建页：图片按「项目自有 → 生成 → 开放图库（assets.mjs，--get 下载并记 credit）→ 手绘」的顺序取，至少四张真实图片（SVG 不计入），并把现场那件事做进对应小节",
+    "第 7–8 步是门与眼：lint.mjs 扫源码违禁样式与套话，inspect.mjs 在真实浏览器 1440/768/390 度量并截图，修到 0 FAIL，再按 critique.md 的十四遍与 Awwwards 加权打分，最多三轮",
+    "第 9 步动效是硬要求：表上的签名动作、分节 60–90ms 入场阶梯、每个控件的反馈、一张会动的图，检查器数到不足八个动元素会 FAIL；第 10 步列了汇报前必须全真的硬条件"
+  ],
+  "deps": "依赖：Node 22+ 与已安装的 Chrome/Edge/Chromium（inspect.mjs 与 scenes.mjs 经 CDP 驱动真实浏览器）；draw.mjs 读取技能包 library/*.json；assets.mjs 需要外网（Openverse、Wikimedia Commons、Art Institute of Chicago、Met，无需密钥，找图找视频都用它）；类型表默认 Google Fonts 在线字体，离线需自备 woff2；无需 npm 安装",
+  "notFor": [
+    "仪表盘、后台、设置页等 app screen——技能自述 Not for dashboards or app screens，那些走 references/app-screens.md 的另一套流程",
+    "只要一版式或一张图、不需要完整可发布页面的场合——十步的价值在门禁与看图循环，跳过就会退化成普通生成"
+  ],
+  "quotes": [
+    "Do these in order. Steps 1–5 take a few minutes and decide whether the page is any good.",
+    "Fix every FAIL. Treat each WARN as wrong unless you can defend it to a designer in one sentence."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "lead": "把「做得更好看」拆成读产品、选 playbook、反 slop、渲染核对的流程",
+  "howItWorks": [
+    "Work from the product：先读 brief、现有 UI、tokens、PRODUCT.md / DESIGN.md，确认受众、主任务、重要状态；精确的小修不做需求工作坊。",
+    "新设计或大幅改进先走 research playbook：自动发现并检视相关屏幕与流程，把经验转成可核对的规格；小修不需要。",
+    "Image first：有授权图像工具时先生成真实感 UI 图并检视，再按 1:1 实现；没有工具就说明并沿用现有目标或项目惯例，不假装生成或验证过。",
+    "按动作选 playbook：new-work / operate / polish / distill / audit / iOS / overdrive，实现用 craft；audit 默认只读，修不修由用户决定。",
+    "Finish：在代表性桌面与移动尺寸渲染并检视真实结果，批量修复后再看一次；用 visual verification 保存截图、状态与源码哈希，交接只写改了什么、测了什么、还剩什么限制。"
+  ],
+  "deps": "依赖：无硬依赖（SKILL.md 声明免费技能不需要账户、token、MCP、脚本或可执行文件）；可选：付费 Uizze MCP 提供真实产品参考、字体与图标；可选：授权的图像生成工具用于 image-first。",
+  "notFor": [
+    "没有界面可做、可改或可评的后端或纯逻辑任务",
+    "希望一键自动「变好看」、不愿在真实渲染结果上做检视的请求"
+  ],
+  "quotes": [
+    "“Make it look better” gets old after the tenth prompt. Give your agent a workflow for choosing layouts, fixing visual hierarchy, and polishing the details you notice when you use the app.",
+    "Never claim it is connected without an actual host result."
+  ]
+}

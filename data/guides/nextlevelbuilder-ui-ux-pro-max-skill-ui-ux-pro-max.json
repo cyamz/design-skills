@@ -1,0 +1,19 @@
+{
+  "lead": "动手画界面前，先用本地数据库检索风格、配色、字体与 UX 规则",
+  "howItWorks": [
+    "先从请求中抽取产品类型、受众与使用场景、风格关键词，并从项目文件检测技术栈（package.json / pubspec.yaml / xcodeproj 等）；检测不到就问，不默认假设。",
+    "新页面/新项目必须跑 `search.py \"<关键词>\" --design-system`，一次得到 Pattern、Style、Colors、Typography、Key Effects、Anti-patterns 和 Pre-Delivery Checklist；可用 `--variance / --motion / --density` 三个旋钮调节，`--persist --output-dir` 把结果写成 MASTER.md。",
+    "查询遵循「Query Contract」：一个主导意图、2–5 个关键词、必要时加 `--domain` 或 `--stack`；拿到结果后要核对域、首条结果与产品契合度，不契合就换词重试一次，仍不合适就明说没有命中、只给通用默认建议。",
+    "补充查询用 `--domain`（style / color / typography / ux / chart / landing / icons / gsap 等），实现细节用 `--stack`；0 结果不得编造，必须按规则重试并声明。",
+    "交付前对照 Pre-Delivery Checklist（无 emoji 图标、可点击元素 pointer、对比度 4.5:1、可见焦点、prefers-reduced-motion、375/768/1024/1440 响应式）与 pro-rules.md 的原生/移动端清单。"
+  ],
+  "deps": "依赖：Python 3.x（脚本只用标准库，不联网）、技能目录内的 CSV 数据与 scripts/search.py；可选 Google Fonts 用于推荐字体；CLI 版 `uipro init` 可把技能装到各 agent 目录。",
+  "notFor": [
+    "纯后端逻辑、API/数据库设计、非视觉的性能或基础设施工作——技能自己声明这类任务应跳过。",
+    "需要真实截图或运行时渲染验证的场景——它是检索与推理层，不渲染页面，也不替代人工评审。"
+  ],
+  "quotes": [
+    "Use --design-system when the task needs a coherent product-wide visual direction",
+    "Never present a 0-result search as if it returned data."
+  ]
+}

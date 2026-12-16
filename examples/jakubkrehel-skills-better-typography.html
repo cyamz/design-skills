@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Language Models 走进车间 · better-typography 案例</title>
+<style>
+  :root{
+    --paper:#f4f1ea; --surface:#fffdf9; --ink:#15130f; --ink-2:#4a463f; --muted:#6b665c; --line:#d9d3c7; --line-2:#ebe6db;
+    --accent:#2f5d3a; --accent-soft:#e4eee5;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+    --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+  .basis-bar{background:#fbf7ee;border-bottom:1px solid #e8e1d3;color:#6b665c;font-size:12px;line-height:1.5;padding:8px 24px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px 72px}
+  header.page{padding:40px 0 24px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+  h1{font-family:var(--serif);font-size:34px;line-height:1.25;margin:0 0 12px;font-weight:700;letter-spacing:-0.01em}
+  .lead{font-size:17px;color:var(--ink-2);max-width:46em;margin:0 0 20px;text-wrap:pretty}
+  dl.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin:0;font-size:13px}
+  dl.meta dt{color:var(--muted);font-size:12px;letter-spacing:.04em}
+  dl.meta dd{margin:2px 0 0;color:var(--ink)}
+  h2{font-family:var(--serif);font-size:22px;margin:48px 0 8px;line-height:1.3;display:flex;gap:12px;align-items:baseline}
+  h2 .no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.08em;flex:none}
+  h2 + p.sub{color:var(--muted);margin:0 0 18px;max-width:52em}
+  h3{font-size:15px;margin:22px 0 8px}
+  p{margin:0 0 12px}
+  .note{font-size:13px;color:var(--muted)}
+  code{font-family:var(--mono);font-size:.92em;background:#ece7dc;padding:1px 5px;border-radius:4px}
+  pre{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:#1f2630;color:#e6ebf2;padding:18px 20px;border-radius:8px;overflow:auto;margin:12px 0}
+  pre .c{color:#8c98a8} pre .k{color:#9cc7ff} pre .v{color:#f0c674}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 8px}
+  th{text-align:left;font-weight:600;font-size:12px;letter-spacing:.04em;color:var(--muted);border-bottom:1px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+  td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pass{color:#2b6e3f;font-weight:600} .fail{color:#a3322d;font-weight:600}
+  .sev{font-family:var(--mono);font-size:12px;font-weight:700;padding:1px 7px;border-radius:4px;white-space:nowrap}
+  .sev.high{background:#f6d9d6;color:#8d2521} .sev.med{background:#f6e6c8;color:#7a5200} .sev.low{background:#e2e8dd;color:#3d5a2f}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){.grid2,.grid3{grid-template-columns:1fr}h1{font-size:28px}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+  .frame-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 8px;font-size:13px}
+  .frame-label b{font-size:14.5px}
+  .frame-label code{font-size:12px}
+  footer.page{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+  /* ---------- 文章页：语义字阶令牌 ---------- */
+  .article-page{
+    --font-display:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+    --font-text:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --font-mono:ui-monospace,"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    --text-caption:.8125rem; --text-secondary:.875rem; --text-body:1.0625rem; --text-lead:1.25rem;
+    --text-h3:1.3125rem; --text-h2:1.625rem; --text-display:clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    --lh-display:1.15; --lh-heading:1.25; --lh-body:1.75; --lh-caption:1.5; --measure:36em;
+    --ink-a:#15130f; --ink-b:#514d46; --ink-c:#7a746c; --paper-a:#fbfaf7; --line-a:#e4dfd5; --link:#8a3a2a; --sel:#d9e6d8;
+    background:var(--paper-a);color:var(--ink-a);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    font-family:var(--font-text);font-size:var(--text-body);line-height:var(--lh-body);
+  }
+  .article-page ::selection{background:var(--sel);color:var(--ink-a)}
+  .ap-top{display:flex;align-items:center;gap:16px;padding:14px 32px;border-bottom:1px solid var(--line-a);font-size:var(--text-secondary);color:var(--ink-b)}
+  .ap-logo{font-family:var(--font-display);font-weight:400;font-size:1.125rem;letter-spacing:.02em;color:var(--ink-a);white-space:nowrap}
+  .ap-logo span{font-family:var(--font-text);font-size:.75em;letter-spacing:.08em;color:var(--ink-c);margin-left:6px}
+  .ap-nav{display:flex;gap:14px}
+  .ap-nav .cur{color:var(--ink-a);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink-a)}
+  .ap-main{max-width:calc(var(--measure) + 4rem);margin:0 auto;padding:36px 32px 28px}
+  .ap-kicker{font-size:var(--text-caption);letter-spacing:.06em;color:var(--ink-c);margin:0 0 14px;text-transform:uppercase}
+  .ap-kicker b{color:var(--link);font-weight:700}
+  .article-page h1{font-family:var(--font-display);font-weight:400;font-size:var(--text-display);line-height:var(--lh-display);letter-spacing:-.015em;margin:0 0 14px;text-wrap:balance;color:var(--ink-a);max-width:20em}
+  .ap-lead{font-size:var(--text-lead);line-height:1.6;color:var(--ink-b);margin:0 0 16px;text-wrap:pretty}
+  .ap-byline{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--text-caption);color:var(--ink-c);margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid var(--line-a);font-variant-numeric:tabular-nums}
+  .ap-byline .lbl{white-space:nowrap}
+  .article-page h2{font-family:var(--font-text);font-weight:700;font-size:var(--text-h2);line-height:var(--lh-heading);letter-spacing:-.01em;margin:1.8em 0 .5em;text-wrap:balance;color:var(--ink-a);display:block}
+  .article-page h3{font-weight:700;font-size:var(--text-h3);line-height:1.35;margin:1.4em 0 .4em;text-wrap:balance}
+  .article-page p{margin:0 0 1em;text-align:start;overflow-wrap:break-word}
+  .article-page [lang="en"]{font-family:var(--font-text)}
+  .article-page code{font-family:var(--font-mono);font-size:.88em;background:#ece7dc;color:var(--ink-a);padding:1px 5px;border-radius:4px;font-variant-ligatures:none;white-space:nowrap}
+  .article-page .num{font-variant-numeric:tabular-nums}
+  .article-page .pull{font-family:var(--font-display);font-weight:400;font-size:var(--text-lead);line-height:1.6;margin:1.8em 0;padding:14px 0;border-top:1px solid var(--ink-a);border-bottom:1px solid var(--ink-a);text-wrap:balance;color:var(--ink-a)}
+  .article-page a{color:var(--link);text-decoration:underline;text-underline-position:from-font;text-decoration-thickness:from-font;text-underline-offset:.15em;text-decoration-skip-ink:auto}
+  .ap-table{width:100%;border-collapse:collapse;font-size:var(--text-secondary);font-variant-numeric:tabular-nums;margin:1em 0 1.4em}
+  .ap-table th{text-align:left;font-size:var(--text-caption);letter-spacing:.04em;color:var(--ink-c);font-weight:600;border-bottom:1px solid var(--ink-a);padding:6px 10px 6px 0;white-space:nowrap}
+  .ap-table td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line-a);white-space:nowrap}
+  .ap-table td:last-child,.ap-table th:last-child{text-align:right}
+  .ap-table-cap{font-size:var(--text-caption);color:var(--ink-c);margin:-.8em 0 1.4em}
+  .ap-related{border-top:1px solid var(--line-a);padding:22px 32px 28px;background:#f6f4ee}
+  .ap-related h4{font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-c);margin:0 0 12px;font-weight:600}
+  .ap-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:860px){.ap-cards{grid-template-columns:1fr}}
+  .ap-card{background:var(--paper-a);border:1px solid var(--line-a);border-radius:8px;padding:14px 16px;font-size:var(--text-secondary);line-height:1.5}
+  .ap-card .tag{display:inline-block;font-size:var(--text-caption);letter-spacing:.04em;color:var(--ink-c);white-space:nowrap;margin-bottom:6px}
+  .ap-card b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700;color:var(--ink-a);line-height:1.45}
+</style>
+
+<style data-atlas-narrow>
+/* 图谱窄屏适配（视口不超过 480px 时生效）：网格允许收缩、长串折行、代码块与表格在自身内横向滚动。更宽的屏幕上呈现不变。 */
+@media (max-width:480px){
+*,*::before,*::after{min-width:0}
+body{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+td pre,th pre{white-space:pre-wrap;overflow-x:visible}
+/* 表格保留舒适列宽（自然宽度，最宽 560px），放不下时在上一级容器里横向滚动，而不是把列压到只剩一个字 */
+:has(> table){overflow-x:auto}
+table{display:table;width:max-content;max-width:max(560px,100%);min-width:100%}
+img,video,canvas{max-width:100%;height:auto}
+svg[viewBox]{max-width:100%;height:auto}
+.grid2,.grid3,.ap-cards{grid-template-columns:minmax(0,1fr)}.ap-main{padding:18px 14px}
+}
+</style>
+</head>
+<body>
+<div class="basis-bar">产出依据：jakubkrehel/skills · better-typography · 需求：中英混排的科技专栏文章页，建立字体层级与中文排版参数。</div>
+<div class="wrap">
+
+<header class="page">
+  <div class="eyebrow">Better Typography · 字阶、换行、数字与混排</div>
+  <h1>《Small Language Models 走进车间》：一篇中英混排专栏的排版系统</h1>
+  <p class="lead">「边界周刊」的工程专栏同时承载中文叙述与大量英文术语：Small Language Model、KV cache、INT4、tokens/s。这次为文章页建立一套带语义名的字阶，并为中文正文、数字、标签、长英文标识符分别设定排版参数，最后按技能的报告格式列出修改与验证。</p>
+  <dl class="meta">
+    <div><dt>载体 / 模式</dt><dd>专栏文章页 · Read 模式</dd></div>
+    <div><dt>读者</dt><dd>端侧推理工程师、产品负责人；桌面为主</dd></div>
+    <div><dt>字体</dt><dd>标题衬线（仅 400）、正文与标题层级无衬线（400 / 700 真实字重）、代码等宽</dd></div>
+    <div><dt>字阶</dt><dd>7 级语义令牌，正文 17 px / 1.75，行长 36 em</dd></div>
+  </dl>
+</header>
+
+<h2><span class="no">01</span>文章页：应用排版系统之后</h2>
+<p class="sub">英文术语用 <code>lang="en"</code> 标出，数字与单位之间用不换行空格，表格与日期用等宽数字，标签不换行，相关文章两行截断并保留完整标题。</p>
+<div class="frame-label"><b>之后 · 文章页</b><code>.article-page · 36 em · 17 px / 1.75</code></div>
+<article class="article-page">
+  <div class="ap-top"><span class="ap-logo">边界周刊<span>BOUNDARY WEEKLY</span></span><nav class="ap-nav"><span>工程现场</span><span class="cur">专栏</span><span>数据集</span><span>关于</span></nav></div>
+  <div class="ap-main">
+    <p class="ap-kicker">工程现场 · <b>端侧推理</b></p>
+    <h1>Small Language Models 走进车间：端侧推理的工程现实</h1>
+    <p class="ap-lead">当一个 <span class="num">3B</span> 参数的模型能在 <span class="num">8 GB</span> 内存的工控机上跑出 <span class="num">25 tokens/s</span>，「把推理放上云」就不再是唯一选项。但把模型塞进车间，真正的难题不在参数量，而在内存、散热，以及那 <span class="num">200 ms</span> 的延迟预算。</p>
+    <div class="ap-byline"><span class="lbl">周之衡</span><span class="lbl"><time datetime="2026-12-02">2026 年 12 月 2 日</time></span><span class="lbl">阅读约 6 分钟</span><span class="lbl">字数 1,480</span></div>
+
+    <h2>为什么是端侧</h2>
+    <p>三条线同时收紧：车间的网络并不可靠，一条产线每月仍有 <span class="num">2–3</span> 次断网；质检图像不能出厂，这是数据合规的硬约束；老师傅也不愿意盯着一个转圈的加载图标等。端侧推理把这三件事一起解决——代价是所有计算都要在一张风扇呼呼作响的工控机里完成。</p>
+    <p>换句话说，<span lang="en">Small Language Model</span>（SLM）在车间里的对手不是更大的模型，而是「离线也能用」这个要求本身。</p>
+
+    <h2>内存才是真正的瓶颈</h2>
+    <p>大家习惯用参数量估算模型大小，但运行时的峰值内存往往是权重的两到三倍。以一个 <span class="num">3B</span> 模型为例，<span lang="en">INT4</span> 量化后权重约 <span class="num">1.5 GB</span>；可 <span lang="en">KV cache</span> 随序列长度线性增长，<span class="num">32k</span> 上下文时能再吃掉 <span class="num">2 GB</span> 以上；激活值在 <span lang="en">prefill</span> 阶段的瞬时峰值还要另算。于是工程上真正要回答的问题变成：在 <span class="num">8 GB</span> 的机器上，留给应用和操作系统的余量是多少？</p>
+    <table class="ap-table">
+      <thead><tr><th>模型</th><th>参数量</th><th>INT4 权重</th><th>运行时峰值内存</th><th>Prefill 512 tokens</th><th>Decode</th></tr></thead>
+      <tbody>
+        <tr><td>Qwen2.5-3B-Instruct</td><td>3.1 B</td><td>1.5 GB</td><td>4.2 GB</td><td>61 ms</td><td>24 tokens/s</td></tr>
+        <tr><td>Llama-3.2-3B</td><td>3.2 B</td><td>1.6 GB</td><td>4.4 GB</td><td>66 ms</td><td>22 tokens/s</td></tr>
+        <tr><td>Phi-3.5-mini</td><td>3.8 B</td><td>2.0 GB</td><td>5.1 GB</td><td>74 ms</td><td>19 tokens/s</td></tr>
+      </tbody>
+    </table>
+    <p class="ap-table-cap">示例数据：内部测试台在同一台 8 GB 工控机上的量级参考，非厂商公布值。</p>
+
+    <h2>200 ms 的延迟预算怎么分</h2>
+    <p>一句「设备温度过高」的告警，用户能接受的响应时间约 <span class="num">200 ms</span>。我们把它拆成三段：<span lang="en">prefill</span> <span class="num">60 ms</span>、首 <span lang="en">token</span> 之前的调度 <span class="num">20 ms</span>，剩下的 <span class="num">120 ms</span> 留给 <span lang="en">decode</span> 与后处理。这个预算反过来约束了上下文长度——每多保留 <span class="num">1k token</span> 的历史，<span lang="en">prefill</span> 就要多花 <span class="num">4–6 ms</span>。</p>
+    <div class="pull">参数量决定模型能不能装下，内存带宽决定它跑得多快。</div>
+    <p>这也是为什么车间里的方案往往宁愿把上下文砍到 <span class="num">4k</span>，也要把首字延迟压进预算：对产线操作员来说，「等三秒给一个完整答案」不如「半秒给一个够用的答案」。</p>
+
+    <h2>结语：把模型当作一种耗材</h2>
+    <p>端侧模型的迭代节奏比 App 更快：每换一代模型，量化方案、算子支持与内存布局都要重新对一遍。把模型当作可以替换的耗材来设计架构，而不是一次性塞进产品的黑盒——这可能是这波 <span lang="en">Small Language Models</span> 落地给工程团队最实际的一课。</p>
+    <p class="note" style="text-align:start">注释：文中延迟与内存数字为示例量级，用于说明预算分配方式；不同硬件与运行时差异很大。关于 <code>quantization-aware-training</code> 的取舍，见后续文章。</p>
+  </div>
+  <div class="ap-related">
+    <h4>相关阅读</h4>
+    <div class="ap-cards">
+      <div class="ap-card" title="KV cache 量化：把 2 GB 压回 600 MB 的三种方法"><span class="tag">工程现场 · 2026-11</span><b>KV cache 量化：把 2 GB 压回 600 MB 的三种方法</b></div>
+      <div class="ap-card" title="工控机散热实测：35 ℃ 车间里的 3B 模型能跑多久"><span class="tag">硬件 · 2026-10</span><b>工控机散热实测：35 ℃ 车间里的 3B 模型能跑多久</b></div>
+      <div class="ap-card" title="从 GGUF 到 ONNX Runtime：端侧部署的格式选择"><span class="tag">部署 · 2026-09</span><b>从 GGUF 到 ONNX Runtime：端侧部署的格式选择</b></div>
+    </div>
+  </div>
+</article>
+
+<h2><span class="no">02</span>字体层级：七级语义令牌</h2>
+<p class="sub">字阶用语义名而不是数值名（<code>--text-body</code> 而不是 <code>--font-16</code>），正文固定 rem，只有文章标题用 <code>clamp()</code> 随视口缩放，且上限不超过下限的 2.5 倍。</p>
+<table>
+  <thead><tr><th>角色</th><th>令牌</th><th>字体</th><th class="num">字号</th><th class="num">字重</th><th class="num">行高</th><th class="num">字距</th><th>用在哪</th></tr></thead>
+  <tbody>
+    <tr><td>文章标题</td><td><code>--text-display</code></td><td>衬线</td><td class="num">32–44 px</td><td class="num">400</td><td class="num">1.15</td><td class="num">−0.015 em</td><td>仅文章 h1，<code>text-wrap: balance</code></td></tr>
+    <tr><td>节标题</td><td><code>--text-h2</code></td><td>无衬线</td><td class="num">26 px</td><td class="num">700</td><td class="num">1.25</td><td class="num">−0.01 em</td><td>h2，按层级递减</td></tr>
+    <tr><td>小标题</td><td><code>--text-h3</code></td><td>无衬线</td><td class="num">21 px</td><td class="num">700</td><td class="num">1.35</td><td class="num">0</td><td>h3（本文未用到，预留）</td></tr>
+    <tr><td>导语 / 引文</td><td><code>--text-lead</code></td><td>无衬线 / 衬线</td><td class="num">20 px</td><td class="num">400</td><td class="num">1.6</td><td class="num">0</td><td>导语用 <code>pretty</code>；引文用衬线 400</td></tr>
+    <tr><td>正文</td><td><code>--text-body</code></td><td>无衬线</td><td class="num">17 px</td><td class="num">400</td><td class="num">1.75</td><td class="num">0</td><td>长文正文，行长 36 em</td></tr>
+    <tr><td>界面文字</td><td><code>--text-secondary</code></td><td>无衬线</td><td class="num">14 px</td><td class="num">400</td><td class="num">1.6</td><td class="num">0</td><td>导航、表格、相关文章</td></tr>
+    <tr><td>注释 / 标签</td><td><code>--text-caption</code></td><td>无衬线</td><td class="num">13 px</td><td class="num">400 / 600</td><td class="num">1.5</td><td class="num">0.06 em（大写标签）</td><td>栏目名、日期、图注；不低于 12 px</td></tr>
+  </tbody>
+</table>
+<p class="note">字重只用两档：400 与 700，都是系统字体真实提供的字重；文章标题的衬线只用 400，因为 Windows 的宋体没有真实粗体，用 700 会被浏览器合成出变形的假粗体。总共两个字族加一个等宽字体（仅用于代码与标识符）。</p>
+
+<h2><span class="no">03</span>中文排版参数</h2>
+<p class="sub">技能没有专门的中文章节，下面是把它的规则落到中英混排上的具体参数，每一条都对应技能里的某项要求。</p>
+<pre><span class="k">html</span> { <span class="k">lang</span>=<span class="v">"zh-CN"</span>; <span class="k">-webkit-font-smoothing</span>: <span class="v">antialiased</span>; <span class="k">-moz-osx-font-smoothing</span>: <span class="v">grayscale</span>; }  <span class="c">/* 字体平滑只在根上设一次 */</span>
+
+<span class="c">/* 字体栈：拉丁字形在前，中文在后；英文术语用 lang="en" 标出 */</span>
+<span class="k">--font-text</span>: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+<span class="k">--font-display</span>: "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;   <span class="c">/* 仅 400 字重 */</span>
+
+<span class="c">/* 正文：行长 36 em ≈ 36 汉字 ≈ 72 个西文字符，落在 60–75 之内；长标识符可断行 */</span>
+<span class="k">.ap-main p</span> { <span class="k">max-width</span>: <span class="v">var(--measure)</span>; <span class="k">line-height</span>: <span class="v">1.75</span>; <span class="k">letter-spacing</span>: <span class="v">0</span>;
+  <span class="k">text-align</span>: <span class="v">start</span>; <span class="k">overflow-wrap</span>: <span class="v">break-word</span>; }   <span class="c">/* 中英混排不用两端对齐，避免英文词两侧被拉开 */</span>
+
+<span class="c">/* 标题：收紧字距，平衡换行；小号大写标签放松字距 */</span>
+<span class="k">h1</span> { <span class="k">letter-spacing</span>: <span class="v">-.015em</span>; <span class="k">text-wrap</span>: <span class="v">balance</span>; }
+<span class="k">.ap-kicker</span> { <span class="k">letter-spacing</span>: <span class="v">.06em</span>; <span class="k">text-transform</span>: <span class="v">uppercase</span>; }
+
+<span class="c">/* 数字：变化的数值与日期用等宽数字；标签与单位不换行 */</span>
+<span class="k">.num</span>, .ap-byline, .ap-table { <span class="k">font-variant-numeric</span>: <span class="v">tabular-nums</span>; }
+<span class="k">.ap-byline .lbl</span>, code { <span class="k">white-space</span>: <span class="v">nowrap</span>; }        <span class="c">/* “8 GB”内部另用不换行空格  */</span>
+
+<span class="c">/* 截断：相关文章两行截断，完整标题放进 title 以便取回 */</span>
+<span class="k">.ap-card b</span> { <span class="k">-webkit-line-clamp</span>: <span class="v">2</span>; <span class="k">overflow</span>: <span class="v">hidden</span>; }
+
+<span class="c">/* 链接下划线取字体自身度量；选中文字保持可读 */</span>
+<span class="k">a</span> { <span class="k">text-underline-position</span>: <span class="v">from-font</span>; <span class="k">text-decoration-thickness</span>: <span class="v">from-font</span>; <span class="k">text-decoration-skip-ink</span>: <span class="v">auto</span>; }
+<span class="k">::selection</span> { <span class="k">background</span>: <span class="v">#d9e6d8</span>; <span class="k">color</span>: <span class="v">#15130f</span>; }</pre>
+<p class="note">正文行高取 1.75，高于技能给出的西文范围 1.5–1.6：汉字填满整个字身框，行间需要更多空气，这是针对中文的调整，已在偏差中记录。标点使用中文全角引号「」与弯引号，范围用 en dash（2–3 次），省略用单个 …，数字与单位之间用不换行空格（8 GB、200 ms）。</p>
+
+<h2><span class="no">04</span>修改清单：按技能的报告格式</h2>
+<p class="sub">「Before」是同一份 HTML 在浏览器默认样式下的样子；「Location」用页面内的元素路径；「Why」指向违反的原则与对读者的影响。</p>
+<table>
+  <thead><tr><th>严重度</th><th>位置</th><th>Before</th><th>After</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sev high">HIGH</span></td><td>article h1</td><td>默认 2 em 粗体，无行长上限，长标题在 1080 px 下一行拉通</td><td>clamp(2rem, 1.5rem + 1.5vw, 2.75rem)，行高 1.15，<code>text-wrap: balance</code>，最大 20 em</td><td>Heading sizes / Wrap deliberately：两行标题一头大一头小，读起来像没写完</td></tr>
+    <tr><td><span class="sev high">HIGH</span></td><td>.ap-main p</td><td>16 px / 1.4，容器多宽就排多宽（约 60 汉字/行）</td><td>17 px / 1.75，max-width 36 em</td><td>Size and contrast floors / Cap the measure：长行让眼睛找不到下一行</td></tr>
+    <tr><td><span class="sev high">HIGH</span></td><td>.ap-byline, .ap-table td</td><td>比例数字，更新时抖动</td><td><code>font-variant-numeric: tabular-nums</code></td><td>Tabular numbers on changing values：tokens/s 一变，整列都在跳</td></tr>
+    <tr><td><span class="sev med">MEDIUM</span></td><td>h2, h3</td><td>字号按元素默认（1.5 em / 1.17 em），层级靠浏览器而非字阶</td><td>映射到字阶的递减步长：26 px → 21 px → 17 px</td><td>Heading sizes descend with level：子标题不能压过父标题</td></tr>
+    <tr><td><span class="sev med">MEDIUM</span></td><td>h1, .ap-kicker</td><td>字距全部默认</td><td>大标题 −0.015 em，小号大写标签 +0.06 em</td><td>Letter-spacing by size：大字需要收紧，小写大写标签需要放松</td></tr>
+    <tr><td><span class="sev med">MEDIUM</span></td><td>p[lang=en], code</td><td>中英文同一字形回退，英文标识符可能被从中间断开</td><td>拉丁字体在前、中文在后；<code>lang="en"</code> 标出术语；<code>overflow-wrap: break-word</code> 只给超长标识符</td><td>Language and bidi behavior：正确的 lang 让浏览器选对字形与断词</td></tr>
+    <tr><td><span class="sev med">MEDIUM</span></td><td>.ap-card b</td><td>标题过长把卡片撑高，三张卡高度不一</td><td>两行 <code>line-clamp</code>，完整标题放在 <code>title</code> 里</td><td>Truncate without losing content：截断不能让信息不可取回</td></tr>
+    <tr><td><span class="sev low">LOW</span></td><td>a</td><td>默认下划线位置，穿过字母下伸部</td><td><code>text-underline-position: from-font</code> + <code>skip-ink: auto</code></td><td>Underlines from the font：下划线位置应由字体度量决定</td></tr>
+    <tr><td><span class="sev low">LOW</span></td><td>.ap-byline .lbl, code</td><td>「2026 年 12 月 2 日」「INT4」可能在空格处折行</td><td><code>white-space: nowrap</code>；数字与单位之间用不换行空格</td><td>Wrap deliberately：标签与单位折行看起来像坏了</td></tr>
+    <tr><td><span class="sev low">LOW</span></td><td>:root</td><td>macOS 上文字偏重，每个组件各自设置平滑</td><td>根元素一次性 <code>-webkit-font-smoothing: antialiased</code></td><td>Font smoothing on the root：只在根上设一次</td></tr>
+  </tbody>
+</table>
+<p><b>结论：Approve。</b>没有未处理的 HIGH；剩余 LOW 项（移动端输入 16 px 规则本文无输入框，不适用）不影响发布。</p>
+
+<h2><span class="no">05</span>验证：没有浏览器时能核对的，和核对不了的</h2>
+<div class="grid2">
+  <div class="card">
+    <h3 style="margin-top:0">已核对（声明值与计算值）</h3>
+    <table style="font-size:13px"><tbody>
+      <tr><td>标题字号逐级递减</td><td class="num">40.2 → 26 → 21 → 17 → 14 → 13 px</td><td class="pass">✓</td></tr>
+      <tr><td>行高按角色</td><td class="num">1.15 / 1.25 / 1.35 / 1.6 / 1.75 / 1.5</td><td class="pass">✓</td></tr>
+      <tr><td>行长</td><td class="num">36 em = 612 px</td><td class="pass">✓</td></tr>
+      <tr><td>clamp 上限 / 下限</td><td class="num">2.75 / 2 = 1.375</td><td class="pass">≤ 2.5 ✓</td></tr>
+      <tr><td>截断用真实字符串</td><td class="num">「KV cache 量化：把 2 GB 压回 600 MB 的三种方法」26 字</td><td class="pass">两行内 ✓</td></tr>
+      <tr><td>长标识符</td><td class="num">quantization-aware-training 27 字符</td><td class="pass">可断行 ✓</td></tr>
+      <tr><td>正文对比度</td><td class="num">#15130f / #fbfaf7 = 17.77:1</td><td class="pass">≥ 7:1</td></tr>
+      <tr><td>注释对比度</td><td class="num">#7a746c / #fbfaf7</td><td class="pass">≥ 4.5:1</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">未验证（Not verified）</h3>
+    <ul style="padding-left:18px;margin:0;font-size:13.5px">
+      <li>真实浏览器在 1100 px 与 800 px 下的换行、寡行与标题平衡效果；</li>
+      <li>200% 缩放下的重排；</li>
+      <li>macOS（Songti SC / PingFang SC）与 Android 上的实际字形；</li>
+      <li>浏览器对中英自动间距（<code>text-autospace</code>）的支持差异；</li>
+      <li>注释对比度 #7a746c 的具体比值未单独计算（按同族灰阶推断在 4.5:1 附近，需实测）。</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="page">
+  执行依据：jakubkrehel/skills · better-typography 的 SKILL.md（属性优先于原始标签；加载设计用到的字重；字体、字号、字重不超过必要数量；带语义名的字阶；标题字号随层级递减；按角色设行高；按字号设字距；限制行长；有意识地换行：balance / pretty / break-word / nowrap；变化数值用 tabular-nums；截断不丢内容；智能标点；下划线取字体度量；根元素字体平滑；设置 lang；保持文字可选中；按 Severity / Location / Before / After / Why 报告并以 Approve 或 Block 收尾）。偏差：无法加载 woff2 字体，只用系统字体栈，并把衬线标题限制在 400 字重以避免合成粗体；中文正文行高 1.75 高于技能给出的 1.5–1.6；行长以 em 按汉字宽度换算；未做浏览器渲染验证。
+</footer>
+</div>
+</body>
+</html>

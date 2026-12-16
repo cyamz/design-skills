@@ -1,0 +1,241 @@
+{
+  "group": "web",
+  "skills": [
+    {
+      "slug": "anthropics/skills@frontend-design", "installs": 1200000, "tier": "core",
+      "tags": ["落地页", "作品集", "HTML", "反模板"],
+      "summary": "Anthropic 官方前端设计技能：强调独特性、真实图像与克制动效，是大量同类前端审美技能的上游。",
+      "whenToUse": ["做落地页、作品集、产品介绍页", "页面有明显的「AI 模板感」需要重做"]
+    },
+    {
+      "slug": "vercel-labs/agent-skills@web-design-guidelines", "installs": 955000, "tier": "core",
+      "tags": ["规范", "可用性", "交互细节"],
+      "summary": "Vercel 的 Web 界面规范：交互、反馈、表单、加载态的细节清单，按条可查。",
+      "whenToUse": ["写页面前过一遍规范", "检查按钮、表单、空态、加载态是否到位"]
+    },
+    {
+      "slug": "uxpilot-ai/frontend-design-skill@ui-design", "installs": 255200, "tier": "core",
+      "tags": ["UI", "前端", "需求到界面"],
+      "summary": "从一句话需求到界面方案的前端 UI 设计流程。",
+      "whenToUse": ["需要从需求直接生成界面方案", "做空状态、引导页这类容易被忽略的界面"]
+    },
+    {
+      "slug": "mattpocock/skills@design-an-interface", "installs": 209000, "tier": "core",
+      "tags": ["界面设计", "方法", "边界"],
+      "summary": "界面设计方法论：先定义界面不做什么，再决定它长什么样。",
+      "whenToUse": ["需求模糊，需要先理清界面职责", "功能越加越多，想砍回核心"]
+    },
+    {
+      "slug": "autonnel/autonnel-skills@landing-page-conversion-audit", "installs": 155700, "tier": "core",
+      "tags": ["落地页", "转化", "审计"],
+      "summary": "落地页转化审计：按首屏、承诺、证据、行动号召逐项检查。",
+      "whenToUse": ["落地页有流量但转化低", "上线前做一次系统检查"]
+    },
+    {
+      "slug": "101-skills/superpowers@landing-page-design", "installs": 73100, "tier": "recommended",
+      "tags": ["落地页", "结构"],
+      "summary": "落地页设计流程，多个仓库存在同名 fork，装一个即可。",
+      "whenToUse": ["需要一套落地页的段落结构与文案节奏"],
+      "forks": ["magentosh/superpowers@landing-page-design", "skills-shell/superpowers@landing-page-design", "qu-skills/superpowers@landing-page-design", "bankai-skills/superpowers@landing-page-design", "its-a-skill-issue/superpowers@landing-page-design", "beltsh/superpowers@landing-page-design", "whytryharder/superpowers@landing-page-design"]
+    },
+    {
+      "slug": "pbakaus/impeccable@frontend-design", "installs": 53200, "tier": "recommended",
+      "tags": ["前端", "审美"],
+      "summary": "impeccable 体系下的前端设计子技能。",
+      "whenToUse": ["已经在用 impeccable 的其他子技能"]
+    },
+    {
+      "slug": "jakubkrehel/skills@better-interface", "installs": 45300, "tier": "recommended",
+      "tags": ["界面优化"],
+      "summary": "界面优化清单，聚焦可读性与操作效率。",
+      "whenToUse": ["界面能用但「不顺手」"]
+    },
+    {
+      "slug": "dammyjay93/interface-design@interface-design", "installs": 36800, "tier": "recommended",
+      "tags": ["界面设计"],
+      "summary": "通用界面设计方法。",
+      "whenToUse": ["需要一套界面设计的基础框架"]
+    },
+    {
+      "slug": "firecrawl/firecrawl-workflows@firecrawl-website-design-clone", "installs": 33900, "tier": "recommended",
+      "tags": ["复刻", "抓取"],
+      "summary": "抓取目标网站的样式与结构，用于复刻设计。",
+      "whenToUse": ["想参考某个网站的版式与配色"]
+    },
+    {
+      "slug": "ibelick/ui-skills@baseline-ui", "installs": 28200, "tier": "recommended",
+      "tags": ["UI 基线"],
+      "summary": "一套可直接用的 UI 基线规范。",
+      "whenToUse": ["项目没有设计规范，先套一个底线"]
+    },
+    {
+      "slug": "mbfinotti/advertising-skills@paid-landing-page-audit", "installs": 26800, "tier": "recommended",
+      "tags": ["落地页", "广告", "审计"],
+      "summary": "面向付费投放的落地页审计。",
+      "whenToUse": ["投放页的转化成本偏高"]
+    },
+    {
+      "slug": "wshobson/agents@responsive-design", "installs": 23800, "tier": "recommended",
+      "tags": ["响应式", "断点"],
+      "summary": "响应式设计的断点与布局策略。",
+      "whenToUse": ["页面在手机上排版错乱", "从零定断点体系"]
+    },
+    {
+      "slug": "conardli/garden-skills@web-design-engineer", "installs": 11000, "tier": "recommended",
+      "tags": ["Web 设计", "中文"],
+      "summary": "code 秘密花园的 Web 设计工程师技能，中文。",
+      "whenToUse": ["希望用中文指令做网页设计"]
+    },
+    {
+      "slug": "google-gemini/demolab@gemini-frontend-design", "installs": 8200, "tier": "recommended",
+      "tags": ["前端设计", "Gemini"],
+      "summary": "Gemini Demobit 的前端设计技能。",
+      "whenToUse": ["在 Gemini 生态里做前端设计"]
+    },
+    {
+      "slug": "samber/dev-event-organizer-skills@event-landing-page", "installs": 6900, "tier": "recommended",
+      "tags": ["活动页"],
+      "summary": "活动 / 会议落地页。",
+      "whenToUse": ["做 meetup、发布会页面"]
+    },
+    {
+      "slug": "onewave-ai/claude-skills@landing-page-copywriter", "installs": 6800, "tier": "recommended",
+      "tags": ["落地页", "文案"],
+      "summary": "落地页文案写作。",
+      "whenToUse": ["版式定了但文案不对劲"]
+    },
+    {
+      "slug": "mengto/skills@build-awwwards-quality-sites", "installs": 6600, "tier": "recommended",
+      "tags": ["Awwwards", "高品质"],
+      "summary": "以 Awwwards 获奖站为标准的网站构建方法。",
+      "whenToUse": ["做品牌站、作品集站，要拿奖级别"]
+    },
+    {
+      "slug": "github/awesome-copilot@premium-frontend-ui", "installs": 5300, "tier": "recommended",
+      "tags": ["前端 UI"],
+      "summary": "高质量前端 UI 模式集。",
+      "whenToUse": ["需要现成的高质量 UI 参考"]
+    },
+    {
+      "slug": "bytedance/deer-flow@frontend-design", "installs": 3800, "tier": "recommended",
+      "tags": ["前端设计"],
+      "summary": "字节 Deer-flow 项目的前端设计技能。",
+      "whenToUse": ["需要前端设计的通用规则"]
+    },
+    {
+      "slug": "daniel-dan-conrad/ui-designer-skill@ui-designer", "installs": 3700, "tier": "recommended",
+      "tags": ["UI 设计师"],
+      "summary": "扮演 UI 设计师的技能。",
+      "whenToUse": ["需要以设计师视角评审或产出"]
+    },
+    {
+      "slug": "wondelai/skills@create-website", "installs": 3200, "tier": "recommended",
+      "tags": ["建站"],
+      "summary": "从零创建网站。",
+      "whenToUse": ["快速起一个简单站点"]
+    },
+    {
+      "slug": "mengto/skills@landing-page", "installs": 3500, "tier": "recommended",
+      "tags": ["落地页"],
+      "summary": "落地页设计。",
+      "whenToUse": ["需要落地页的版式参考"]
+    },
+    {
+      "slug": "revnu-app/revnu-plugin@revnu-landing-page-audit", "installs": 3500, "tier": "recommended",
+      "tags": ["落地页", "审计"],
+      "summary": "落地页审计。",
+      "whenToUse": ["上线前检查转化要素"]
+    },
+    {
+      "slug": "ulpi-io/skills@frontend-design-ui-ux", "installs": 2500, "tier": "recommended",
+      "tags": ["前端", "UI/UX"],
+      "summary": "前端设计与 UI/UX 结合的规则。"
+    },
+    {
+      "slug": "404kidwiz/claude-supercode-skills@frontend-ui-ux-engineer", "installs": 2000, "tier": "recommended",
+      "tags": ["前端", "UI/UX"],
+      "summary": "前端 UI/UX 工程师技能。"
+    },
+    {
+      "slug": "nexscope-ai/ecommerce-skills@ecommerce-landing-page", "installs": 1900, "tier": "recommended",
+      "tags": ["电商", "落地页"],
+      "summary": "电商落地页。"
+    },
+    {
+      "slug": "kostja94/marketing-skills@landing-page-generator", "installs": 1900, "tier": "recommended",
+      "tags": ["落地页", "生成"],
+      "summary": "营销落地页生成。"
+    },
+    {
+      "slug": "nexscope-ai/ecommerce-skills@shopify-landing-page-builder", "installs": 1400, "tier": "recommended",
+      "tags": ["Shopify", "落地页"],
+      "summary": "Shopify 落地页构建。"
+    },
+    {
+      "slug": "rebyteai-template/rebyte-skills@awwwards-landing-page", "installs": 1400, "tier": "recommended",
+      "tags": ["Awwwards", "落地页"],
+      "summary": "Awwwards 风格落地页。"
+    },
+    {
+      "slug": "bear2u/my-skills@landing-page-guide-v2", "installs": 1400, "tier": "recommended",
+      "tags": ["落地页", "指南"],
+      "summary": "落地页指南第二版。"
+    },
+    {
+      "slug": "mouse-lin/finesse-skill@finesse-ui", "installs": 1300, "tier": "recommended",
+      "tags": ["UI"],
+      "summary": "精细打磨 UI 的规则。"
+    },
+    {
+      "slug": "jezweb/claude-skills@landing-page", "installs": 1600, "tier": "recommended",
+      "tags": ["落地页"],
+      "summary": "落地页设计。"
+    },
+    {
+      "slug": "mindrally/skills@front-end-developer", "installs": 1400, "tier": "recommended",
+      "tags": ["前端开发"],
+      "summary": "前端开发者技能，偏实现。"
+    },
+    {
+      "slug": "asyrafhussin/agent-skills@web-design-guidelines", "installs": 1000, "tier": "longtail",
+      "tags": ["镜像"],
+      "summary": "web-design-guidelines 的镜像版本。"
+    },
+    {
+      "slug": "poteto/noodle@frontend-design", "installs": 477, "tier": "longtail", "tags": ["前端设计"], "summary": "前端设计。"
+    },
+    {
+      "slug": "curiositech/some_claude_skills@web-design-expert", "installs": 462, "tier": "longtail", "tags": ["Web 设计"], "summary": "Web 设计专家。"
+    },
+    {
+      "slug": "skills.volces.com@frontend-design", "installs": 378, "tier": "longtail", "tags": ["镜像"], "summary": "frontend-design 的镜像版本。"
+    },
+    {
+      "slug": "galaxy-dawn/claude-scholar@frontend-design", "installs": 385, "tier": "longtail", "tags": ["前端设计"], "summary": "前端设计。"
+    },
+    {
+      "slug": "boraoztunc/skills@frontend-design", "installs": 277, "tier": "longtail", "tags": ["前端设计"], "summary": "前端设计。"
+    },
+    {
+      "slug": "tech-leads-club/agent-skills@frontend-design", "installs": 259, "tier": "longtail", "tags": ["前端设计"], "summary": "前端设计。"
+    },
+    {
+      "slug": "garethmanning/education-agent-skills@dual-coding-designer", "installs": 232, "tier": "longtail", "tags": ["设计开发一体"], "summary": "同时扮演设计师与开发者。"
+    },
+    {
+      "slug": "shawnchee/frontend-god-mode@frontend-god-mode", "installs": 232, "tier": "longtail", "tags": ["前端"], "summary": "前端全能模式。"
+    },
+    {
+      "slug": "zstvns/design-skills@web-design", "installs": 200, "tier": "longtail", "tags": ["Web 设计"], "summary": "Web 设计。"
+    },
+    {
+      "slug": "osmontero/opencode-skills@designing-frontend-interfaces", "installs": 857, "tier": "longtail", "tags": ["前端界面"], "summary": "前端界面设计。"
+    },
+    {
+      "slug": "shovonsheikh/saas-ui-master@saas-ui-master", "installs": 145, "tier": "longtail", "tags": ["SaaS UI"], "summary": "SaaS 界面模式。"
+    },
+    {
+      "slug": "danielmiessler/lifeos@Webdesign", "installs": 76, "tier": "longtail", "tags": ["Web 设计"], "summary": "Web 设计。"
+    }
+  ]
+}

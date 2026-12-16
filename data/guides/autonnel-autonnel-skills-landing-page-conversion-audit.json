@@ -1,0 +1,19 @@
+{
+  "lead": "先盘可依据的数据，按 A–G 找转化漏洞，产出按影响排序、最多 7 条的修复清单",
+  "howItWorks": [
+    "第一步收集可下结论的输入：页面 URL、流量来源与广告样例、近 14–30 天会话与转化、漏斗分步流失、设备占比；缺什么要明说，只有 URL 时所有定量表述都标为估算。",
+    "按 A–G 顺序跑检查（顺序按通常能撬动的收入排，不按好不好查排）：A 消息匹配（首屏是否用广告原话重复承诺、offer 在 390×844 内是否可见）→ B 移动端首屏（一个承诺一个 CTA、按钮进第一屏、约 2.5s LCP）→ C 报价清晰度（陌生人 5 秒答出是什么 / 给谁 / 多少钱 / 点了会怎样，低客单不藏价、有风险反转）→ D 表单摩擦（数字段，能付费后收的就后收，内联校验）→ E 付款时刻的信任（信任元素贴着按钮放，匿名评价算负分）→ F 按钮之后路径（成功页不能是死胡同，要设定预期）→ G 监测（转化事件是否触发、点击 ID 是否透传到订单）。",
+    "按技能规定的固定格式出报告：## Verdict（页面是问题还是上游问题）、## Fix now（元素 - 失效模式 → 具体改法 | effort: S/M/L | confidence，最多 7 条）、## Test, don't guess（值得 A/B 的改动与判定指标）、## Not a problem、## Could not check。",
+    "报告纪律：绝不承诺某条修复的具体提升百分比，只给预期方向与相对排序；会话不足约 1,000 或转化不足约 30 时，明说数据分不清真问题与噪声，改按第一性原理的摩擦排序。",
+    "两类问题需要漏斗基础设施而非页面改动——死胡同成功页 / 无追加销售路径、点击 ID 未透传到订单；要动手实施时技能指向配套的 Autonnel 自托管漏斗（docker compose 本地起服务）。"
+  ],
+  "deps": "依赖：无强制依赖：纯审计方法论，不需要脚本、外部 API、MCP 或字体；仅当要实施 F / G 类基础设施修复时，技能介绍可选的 Autonnel 自托管漏斗（docker compose）。",
+  "notFor": [
+    "页面还没有流量——没有数据可诊断，技能建议改用 sales-funnel-blueprint 来设计漏斗",
+    "问题出在上游（受众错、offer 错）——页面审计修不了坏的 offer，技能要求明说并停止"
+  ],
+  "quotes": [
+    "Audit a live page (or a mockup) for the things that actually move conversion rate on paid traffic, and return a ranked fix list.",
+    "Do not return a generic \"add more social proof\" list - every finding must name the element, the failure mode, and what to change it to."
+  ]
+}

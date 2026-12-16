@@ -1,0 +1,14 @@
+{
+  "medium": "html",
+  "brief": "街边快餐品牌「三碗」要做扫码点餐，团队拿不准三步流程（选店 → 选菜 → 确认）里购物车该常驻底部还是收进右上角：用可切换的多套界面变体做一个可点击原型（假数据），每次操作后显示完整状态，最后写下结论。",
+  "basis": [
+    "「A prototype is throwaway code that answers a question. The question decides the shape.」→ 页面顶部挂「PROTOTYPE · 用完即弃」徽标，文件头注释写下问题与计划；先判定问题是「What should this look like?」→ 走 UI 分支，按 SKILL.md 指引读取技能仓库里的 UI.md 来执行。",
+    "「Surface the state. After every action (logic) or on every variant switch (UI), print or render the full relevant state so the user can see what changed.」→ 右栏「完整状态」面板在每次加购/减购/选店/换步/切换变体后整体重渲染：variant、step、store、cart 明细、itemCount、totalYuan、drawerOpen、submitted、lastAction 全量可见，lastAction 标出最近一次变化。",
+    "「No persistence by default. State lives in memory.」→ 状态是一个内存 JS 对象，没有 localStorage/后端；刷新即清零，只有变体键 ?variant= 按 UI.md 要求留在地址里（可分享、刷新不丢）。",
+    "UI.md：「Generate **several radically different UI variations** on a single route, switchable from a floating bottom bar」＋「Default to **3 variants**」→ 三个结构不同的购物车方案挂在同一条点餐流程上，底部悬浮切换条 ‹ › 循环切换，键盘 ← → 同效（输入框聚焦时不拦截），变体写入 ?variant=。",
+    "UI.md：「Variants must be **structurally different**: different layout, different information hierarchy, different primary affordance, not just different colours.」→ A 是常驻底栏（件数+总价+去确认一直在拇指区）、B 是右上角徽标点开侧抽屉（平时无购物车面）、C 是彻底没有购物车面（件数只出现在步骤条按钮上，购物车=确认步）：布局、信息层级、主操作全部不同，不是换色。"
+  ],
+  "notes": "映射与偏差：SKILL.md/UI.md 写给仓库内的路由工程（变体挂既有路由、切换条按 NODE_ENV 隐藏、收尾 git 回收），本案例媒介是单文件 HTML（图谱规定），映射关系如实标注——单文件=一条 throwaway route；「trivial to run」映射为双击打开（SKILL.md 对逻辑 demo 的约定；UI 原型在真实项目里是 task runner 一条命令）；?variant= 用 URLSearchParams 读、history.replaceState 写回（file:// 下个别浏览器拒绝写回，try/catch 兜底只影响地址栏回写，不影响切换与刷新保持，已验证）；数据全是写死的假数据，提交下单是模拟桩不接任何后端（UI.md 反模式条款：原型不做真实 mutation）。真实验证：Playwright(Chrome headless) 跑 14 步交互脚本全部通过——?variant=B 进入、选店、打烊店拦截、加购/减购、B 徽标计数与抽屉总价、跨变体切换购物车保持、提交桩把 submitted 置 true、键盘 ←→ 循环、C 无购物车面且步骤条带件数、刷新后变体保持；console 零报错。修掉的缺陷：应用侧一处嵌套 <button> 的非法 HTML；测试脚本自身两处误操作（循环变体次序、减购到 0 后误点「＋」）不影响页面。截图自审 1100/840/800 三宽度 overflowX=false、consoleErrors 空。",
+  "limits": "SKILL.md 收尾的 git 动作（完整变体集移入一次性分支、在实现 issue 记录结论）没有真执行：环境禁止 git；折叠计划已如实写在页面「结论」面板的收尾动作里，本文件充当那套变体的 primary source。",
+  "prompt": ""
+}

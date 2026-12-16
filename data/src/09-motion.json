@@ -1,0 +1,293 @@
+{
+  "group": "motion",
+  "skills": [
+    {
+      "slug": "heygen-com/hyperframes@hyperframes-animation", "installs": 1000000, "tier": "core",
+      "tags": ["动画", "Hyperframes", "视频"],
+      "summary": "Hyperframes 动画体系的核心技能，用代码描述动画并渲染。",
+      "whenToUse": ["做代码驱动的动画 / 视频素材", "需要可复现、可版本管理的动效"]
+    },
+    {
+      "slug": "heygen-com/hyperframes@slideshow", "installs": 636200, "tier": "core",
+      "tags": ["幻灯片", "视频"],
+      "summary": "把内容转成可播放的幻灯片视频。",
+      "whenToUse": ["要把图文做成演示视频", "短视频里的知识卡片"]
+    },
+    {
+      "slug": "anthropics/skills@pptx", "installs": 272900, "tier": "core",
+      "tags": ["PPTX", "官方"],
+      "summary": "Anthropic 官方 PPTX 技能：生成与编辑 .pptx，依赖 python-pptx 与 LibreOffice。",
+      "whenToUse": ["需要真正的 PowerPoint 文件", "在现有 pptx 上改内容"]
+    },
+    {
+      "slug": "emilkowalski/skills@animate", "installs": 282400, "tier": "core",
+      "tags": ["动效", "Web", "实现"],
+      "summary": "Web 动效实现方法：何时动、动多少、用什么缓动，配套 review / improve / performance 等子技能。",
+      "whenToUse": ["给页面加过渡与微交互", "不知道某个交互该不该动"],
+      "related": ["emilkowalski/skills@review-animations", "emilkowalski/skills@improve-animations", "emilkowalski/skills@animation-performance", "emilkowalski/skills@choreograph", "emilkowalski/skills@gestures", "emilkowalski/skills@find-animation-opportunities", "emilkowalski/skills@animation-vocabulary", "emilkowalski/skills@remove-animations"]
+    },
+    {
+      "slug": "greensock/gsap-skills@gsap-core", "installs": 109000, "tier": "core",
+      "tags": ["GSAP", "时间轴", "复杂动效"],
+      "summary": "GSAP 核心：时间轴、缓动、滚动触发，适合复杂编排。",
+      "whenToUse": ["多元素协同动画", "滚动驱动的叙事页面"]
+    },
+    {
+      "slug": "emilkowalski/skills@review-animations", "installs": 366200, "tier": "recommended",
+      "tags": ["动效评审"],
+      "summary": "评审已有动效是否必要、是否自然。"
+    },
+    {
+      "slug": "emilkowalski/skills@animation-vocabulary", "installs": 339600, "tier": "recommended",
+      "tags": ["动效词汇"],
+      "summary": "动效术语与沟通语言。"
+    },
+    {
+      "slug": "emilkowalski/skills@improve-animations", "installs": 329300, "tier": "recommended",
+      "tags": ["动效改进"],
+      "summary": "改进现有动效。"
+    },
+    {
+      "slug": "emilkowalski/skills@find-animation-opportunities", "installs": 309800, "tier": "recommended",
+      "tags": ["动效机会"],
+      "summary": "找出适合加动效的位置。"
+    },
+    {
+      "slug": "emilkowalski/skills@animate-expo", "installs": 230500, "tier": "recommended",
+      "tags": ["Expo", "动效"],
+      "summary": "React Native Expo 动效。"
+    },
+    {
+      "slug": "emilkowalski/skills@break-ui", "installs": 165900, "tier": "recommended",
+      "tags": ["压力测试"],
+      "summary": "用极端输入测试界面。"
+    },
+    {
+      "slug": "emilkowalski/skills@animation-performance", "installs": 138800, "tier": "recommended",
+      "tags": ["动效性能"],
+      "summary": "动效性能优化。"
+    },
+    {
+      "slug": "emilkowalski/skills@remove-animations", "installs": 88200, "tier": "recommended",
+      "tags": ["删减动效"],
+      "summary": "识别并移除多余动效。"
+    },
+    {
+      "slug": "pbakaus/impeccable@animate", "installs": 81700, "tier": "recommended",
+      "tags": ["动效"],
+      "summary": "impeccable 的动效子技能。"
+    },
+    {
+      "slug": "heygen-com/hyperframes@css-animations", "installs": 72300, "tier": "recommended",
+      "tags": ["CSS 动画"],
+      "summary": "CSS 动画实现。"
+    },
+    {
+      "slug": "heygen-com/hyperframes@waapi", "installs": 68700, "tier": "recommended",
+      "tags": ["WAAPI"],
+      "summary": "Web Animations API 实现。"
+    },
+    {
+      "slug": "emilkowalski/skills@choreograph", "installs": 76900, "tier": "recommended",
+      "tags": ["编排"],
+      "summary": "多元素动效编排。"
+    },
+    {
+      "slug": "emilkowalski/skills@gestures", "installs": 66400, "tier": "recommended",
+      "tags": ["手势"],
+      "summary": "手势交互设计。"
+    },
+    {
+      "slug": "nextlevelbuilder/ui-ux-pro-max-skill@slides", "installs": 62100, "tier": "recommended",
+      "tags": ["幻灯片"],
+      "summary": "ui-ux-pro-max 的幻灯片子技能。"
+    },
+    {
+      "slug": "googleworkspace/cli@recipe-create-presentation", "installs": 34900, "tier": "recommended",
+      "tags": ["Google Slides"],
+      "summary": "创建 Google Slides 演示。"
+    },
+    {
+      "slug": "jimliu/baoyu-skills@baoyu-slide-deck", "installs": 32500, "tier": "recommended",
+      "tags": ["幻灯片", "中文"],
+      "summary": "宝玉的幻灯片技能，中文。"
+    },
+    {
+      "slug": "lottiefiles/motion-design-skill@motion-design", "installs": 33700, "tier": "recommended",
+      "tags": ["Lottie", "动效设计"],
+      "summary": "Lottie 动效设计。"
+    },
+    {
+      "slug": "benjitaylor/skills@stageshow", "installs": 29300, "tier": "recommended",
+      "tags": ["演示"],
+      "summary": "舞台式演示制作。"
+    },
+    {
+      "slug": "expo/skills@expo-animation", "installs": 25100, "tier": "recommended",
+      "tags": ["Expo", "动画"],
+      "summary": "Expo 动画。"
+    },
+    {
+      "slug": "lewislulu/html-ppt-skill@html-ppt", "installs": 22200, "tier": "recommended",
+      "tags": ["HTML PPT"],
+      "summary": "用 HTML 做 PPT。"
+    },
+    {
+      "slug": "slidevjs/slidev@slidev", "installs": 14700, "tier": "recommended",
+      "tags": ["Slidev", "Markdown"],
+      "summary": "Slidev 官方技能，Markdown 写幻灯片。"
+    },
+    {
+      "slug": "antfu/skills@slidev", "installs": 13800, "tier": "recommended",
+      "tags": ["Slidev"],
+      "summary": "Slidev 的另一个实现。"
+    },
+    {
+      "slug": "claude-office-skills/skills@ppt-visual", "installs": 13400, "tier": "recommended",
+      "tags": ["PPT 视觉"],
+      "summary": "PPT 视觉设计。"
+    },
+    {
+      "slug": "ibelick/ui-skills@fixing-motion-performance", "installs": 30400, "tier": "recommended",
+      "tags": ["动效性能"],
+      "summary": "修复动效性能问题。"
+    },
+    {
+      "slug": "diffusionstudio/lottie@text-to-lottie", "installs": 12500, "tier": "recommended",
+      "tags": ["Lottie"],
+      "summary": "文本生成 Lottie。"
+    },
+    {
+      "slug": "hustcer/pptx-nova@pptx-nova", "installs": 10100, "tier": "recommended",
+      "tags": ["PPTX", "中文"],
+      "summary": "PPTX Nova，中文。"
+    },
+    {
+      "slug": "iart-ai/motion-design-skills@color-motion", "installs": 9000, "tier": "recommended",
+      "tags": ["色彩动效"],
+      "summary": "色彩过渡动效。"
+    },
+    {
+      "slug": "iart-ai/web-animation-skills@svg-animation", "installs": 6700, "tier": "recommended",
+      "tags": ["SVG 动画"],
+      "summary": "SVG 动画。"
+    },
+    {
+      "slug": "minimax-ai/skills@pptx-generator", "installs": 6600, "tier": "recommended",
+      "tags": ["PPTX 生成"],
+      "summary": "PPTX 生成。"
+    },
+    {
+      "slug": "charlie947/motion-graphics-skills@motion-effects", "installs": 5400, "tier": "recommended",
+      "tags": ["动效"],
+      "summary": "动态图形特效。"
+    },
+    {
+      "slug": "charlie947/motion-graphics-skills@reel-export", "installs": 5200, "tier": "recommended",
+      "tags": ["导出"],
+      "summary": "作品集视频导出。"
+    },
+    {
+      "slug": "suzheng/k2f@k2f-sales-deck", "installs": 5100, "tier": "recommended",
+      "tags": ["销售演示", "k2f"],
+      "summary": "销售演示文稿。"
+    },
+    {
+      "slug": "charlie947/motion-graphics-skills@motion-prompt-writer", "installs": 4100, "tier": "recommended",
+      "tags": ["动效提示词"],
+      "summary": "写动效生成提示词。"
+    },
+    {
+      "slug": "iart-ai/data-animation-skills@presentation-video", "installs": 4500, "tier": "recommended",
+      "tags": ["演示视频"],
+      "summary": "演示视频制作。"
+    },
+    {
+      "slug": "softaworks/agent-toolkit@marp-slide", "installs": 4200, "tier": "recommended",
+      "tags": ["Marp"],
+      "summary": "Marp 幻灯片。"
+    },
+    {
+      "slug": "minimax-ai/minimax-h3@brand-promo-video-generator", "installs": 3800, "tier": "recommended",
+      "tags": ["品牌视频"],
+      "summary": "品牌宣传视频生成。"
+    },
+    {
+      "slug": "supermemoryai/skills@svg-animations", "installs": 3200, "tier": "recommended",
+      "tags": ["SVG 动画"],
+      "summary": "SVG 动画集。"
+    },
+    {
+      "slug": "getsentry/skills@presentation-creator", "installs": 3300, "tier": "recommended",
+      "tags": ["演示"],
+      "summary": "演示文稿创建。"
+    },
+    {
+      "slug": "jwynia/agent-skills@presentation-design", "installs": 3200, "tier": "recommended",
+      "tags": ["演示设计"],
+      "summary": "演示设计原则。"
+    },
+    {
+      "slug": "haidrrrry/claude-remotion-skill@remotion-motion-graphics", "installs": 2900, "tier": "recommended",
+      "tags": ["Remotion"],
+      "summary": "Remotion 动态图形。"
+    },
+    {
+      "slug": "layerai/skills@layer-motion-graphics", "installs": 2300, "tier": "recommended",
+      "tags": ["动态图形"],
+      "summary": "Layer 动态图形。"
+    },
+    {
+      "slug": "lingzhi227/agent-research-skills@slide-generation", "installs": 1800, "tier": "recommended",
+      "tags": ["幻灯片生成"],
+      "summary": "研究向幻灯片生成。"
+    },
+    {
+      "slug": "practicalswan/agent-skills@powerpoint-ppt", "installs": 1700, "tier": "recommended",
+      "tags": ["PowerPoint"],
+      "summary": "PowerPoint 制作。"
+    },
+    {
+      "slug": "gabberflast/academic-pptx-skill@academic-pptx", "installs": 1600, "tier": "recommended",
+      "tags": ["学术 PPT"],
+      "summary": "学术 PPTX。"
+    },
+    {
+      "slug": "zarazhangrui/frontend-slides@frontend-slides", "installs": 1400, "tier": "recommended",
+      "tags": ["前端幻灯片"],
+      "summary": "前端幻灯片。"
+    },
+    {
+      "slug": "abubakrchan/product-launch-motion@product-launch-motion", "installs": 1500, "tier": "recommended",
+      "tags": ["发布动效"],
+      "summary": "产品发布动效。"
+    },
+    {
+      "slug": "orchestra-research/ai-research-skills@presenting-conference-talks", "installs": 1200, "tier": "recommended",
+      "tags": ["会议演讲"],
+      "summary": "会议演讲幻灯片。"
+    },
+    {
+      "slug": "mblode/agent-skills@presentation-creator", "installs": 1100, "tier": "recommended",
+      "tags": ["演示"],
+      "summary": "演示文稿创建。"
+    },
+    {
+      "slug": "zlanqing/codex-claude-academic-skills@office-academic-skill", "installs": 1100, "tier": "recommended",
+      "tags": ["学术办公"],
+      "summary": "学术办公文档。"
+    },
+    {
+      "slug": "dylantarre/animation-principles@presentations", "installs": 850, "tier": "longtail", "tags": ["演示"], "summary": "演示中的动效。"
+    },
+    {
+      "slug": "evoscientist/evoskills@academic-slides", "installs": 539, "tier": "longtail", "tags": ["学术幻灯片"], "summary": "学术幻灯片。"
+    },
+    {
+      "slug": "openai/skills@slides", "installs": 610, "tier": "longtail", "tags": ["Slides"], "summary": "OpenAI slides 技能。"
+    },
+    {
+      "slug": "modelscope.cn@pptx-generator", "installs": 1700, "tier": "longtail", "tags": ["镜像"], "summary": "pptx-generator 镜像。"
+    }
+  ]
+}

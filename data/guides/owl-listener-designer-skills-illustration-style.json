@@ -1,0 +1,19 @@
+{
+  "lead": "把插画拆成线条、色彩、人物、类型、应用五组可执行规则，让多次委托不走样",
+  "howItWorks": [
+    "Style Definition 用五组对立项定风格：几何 vs 有机、平面 vs 2.5D/3D、细节 vs 极简、抽象 vs 具象，以及线条（粗细、转角、端点）。",
+    "Color in Illustration 要求只取产品色板的子集，明确 primary / secondary / accent 三种插画用色，规定渐变与阴影的用法，并给出深色模式变体。",
+    "Character Design（如适用）规定人物比例与体型、面部细节程度、多元与代表性准则、姿势与表情库。",
+    "Illustration Types 区分 spot、hero、empty states、onboarding、error states 五类；Application Rules 规定何时用/不用、各场景尺寸约束、与网格的对齐、插画元素的动画规则。",
+    "Best Practices：所有插画保持同一风格、建立可复用元素库、为贡献者记录创作流程、按实际显示尺寸测试、考虑无障碍（不要只靠插画传达信息）。"
+  ],
+  "deps": "依赖：无（纯文档型技能；若要据此出图，另需图像生成工具）",
+  "notFor": [
+    "图标系统——SKILL.md 的 description 明确把图标交给 icon-system（design-systems）",
+    "一次性的单张插画需求，不需要跨产品保持一致时"
+  ],
+  "quotes": [
+    "You create illustration style guides ensuring consistent visual storytelling across a product.",
+    "Keep a consistent style across all illustrations"
+  ]
+}

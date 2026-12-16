@@ -1,0 +1,15 @@
+{
+  "medium": "html",
+  "brief": "记录一次「Figma 稿到代码」的工作流：从一个 Figma 文件里读出一张卡片组件的布局与样式，再用代码实现它；要求每一步写清会发起的 MCP 工具名与参数。",
+  "basis": [
+    "「When available, call create_session with fileKey and description before file reads or edits ... then pass the returned sessionId unchanged to every call that accepts it」→ 第 1 步发起 create_session(fileKey, description)，第 2–5 步每个调用都显式带上同一个 sessionId 参数。",
+    "「Always include figma-use in the comma-separated skillNames parameter when calling use_figma.」→ 第 3、4 步 use_figma 调用参数里都带 skillNames: \"figma-use\"，并注明经 MCP resource 加载时应写成 resource:figma-use。",
+    "「If Figma MCP tools appear as deferred tools, batch-load all their schemas in a single ToolSearch call using the select: syntax」→ 第 0 步就是 ToolSearch(query: \"select:use_figma,get_screenshot,get_metadata,create_new_file\")，注释写明一次往返载入全部 schema。",
+    "「Broad reads return id, name, type and counts only. Fetch details for selected IDs in later calls.」→ 第 3 步发现组件只返回 {id, name, type}，第 4 步才对选定的 12:345 用 getNodeByIdAsync 取布局、填充、描边、文本样式的完整细节，两个调用分开。",
+    "「Call get_metadata for structural correctness ... and get_screenshot for visual correctness」＋「The most recent passing screenshot is the final check」→ 第 5 步对 12:345 发起 get_metadata（层级计数核对）与 get_screenshot（视觉参考，默认最长边 ≤1024px）双核对；因未连接 MCP，两条都标注「未执行」且不伪造截图。",
+    "只读脚本本身按关键规则写：类型窄化（\"characters\" in t、fontName === figma.mixed 分支，规则 3a）、目标先判空再动手（规则 3b）、结构化返回带全部节点 ID（规则 15）、单页单次 setCurrentPageAsync（规则 9），并引用 gotchas.md 的 findAllWithCriteria 索引式查找与「get_metadata 不带 nodeId 返回页面索引」的便宜做法。"
+  ],
+  "notes": "真实性边界：执行环境没有连接 Figma MCP，第 0–5 步的全部工具调用（ToolSearch / create_session / get_metadata / use_figma / get_screenshot）一次都没有真的发起，页面顶部红色横幅与每步的「未执行」徽标都如实标注；所有「本来会返回什么」的 JSON（fileKey、sessionId、节点 12:345、布局与样式值）都是按 SKILL.md 与 references/ 构造的虚构示例，代码块用暗红色底区分。第 6 步的 HTML/CSS 是按虚构示例手写的演示（页面原话：不是「从 Figma 读出来的真实还原」），渲染是真实执行的效果。参考文档 references/gotchas.md（55KB）与 common-patterns.md 从 figma/mcp-server-guide@main 经 gcore.jsdelivr.net 镜像下载到 .zwork/run/<id>/references（GitHub API 限额 403，全部走镜像；SKILL.md 全文取自本页展示的原文，结尾完整）。数值来源：0–1 颜色 ↔ hex 换算表由 node 脚本按 hex/255 计算；虚构 JSON 的体积估算 ~2.6KiB 对应 100KiB 预算规则；其余（8、16/24、12 等尺寸）属于标注过的虚构示例值。验证：1100/840/800 三宽度截图 overflowX=false、consoleErrors 空；换算表逐项复核。只读需求不涉及可见设计改动，按 SKILL.md 例外条款未加载 figma-generate-design，页面注明了这一点。",
+  "limits": "未连接 Figma MCP：create_session / use_figma / get_metadata / get_screenshot 全部「未执行」，第 0–5 步是按 SKILL.md 写出的调用计划，返回值为标注清楚的虚构示例；真实完成的只有第 6 步（按示例数据手写实现并真实渲染）。",
+  "prompt": ""
+}

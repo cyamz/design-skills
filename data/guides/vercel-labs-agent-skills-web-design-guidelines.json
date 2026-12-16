@@ -1,0 +1,18 @@
+{
+  "lead": "按内置规则清单逐行审计 UI 代码，以 file:line 输出问题",
+  "howItWorks": [
+    "先读技能内置的 references/command.md（规则固定到上游某个 commit，不从网络取规则），再读用户指定的文件或匹配模式；没有指定文件就先询问。",
+    "对照规则的全部章节逐条检查：无障碍、焦点、表单、动效、排版、内容处理、图片、性能、导航与状态、触控、安全区、暗色模式、本地化、水合、悬停状态、文案、反模式。",
+    "输出按文件分组，用 file:line 定位，每条只写问题与位置，修正方式仅在不够显而易见时补充；通过的文件标 ✓ pass，不写前言。",
+    "反模式一节点名的写法会被直接标出：禁用缩放、阻止粘贴、transition: all、无替代的 outline-none、div 充当按钮、无尺寸图片、无标签输入框、无 aria-label 的图标按钮、写死的日期与数字格式等。"
+  ],
+  "deps": "依赖：无（规则随技能打包在 references/command.md；不需要网络、MCP 或字体）",
+  "notFor": [
+    "判断视觉风格与审美方向（它只审合规、可用性与交互细节）",
+    "需要真实浏览器渲染或截图对比的视觉回归测试"
+  ],
+  "quotes": [
+    "Review files for compliance with Web Interface Guidelines.",
+    "The rules are bundled with this skill in the references/command.md file. Read that file before each review. Do not fetch rules from the network."
+  ]
+}

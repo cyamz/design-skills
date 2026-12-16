@@ -1,0 +1,19 @@
+{
+  "lead": "掷骰指派设计方向，立六块契约再动 UI；发布尺寸实拍批修，完成评审后才算做完",
+  "howItWorks": [
+    "Setup 每会话先运行 scripts/impeccable context：launcher 执行随附或首次下载的自包含引擎（按 engine-checksums.txt 校验），它加载 PRODUCT.md、DESIGN.md 与表面简报并输出指令；launcher 不可用则明说一句，改为直接读项目既有上下文，不阻塞。",
+    "路由：缺 PRODUCT.md 的新表面先经 init 写 PRODUCT.md，再进 new-work；新界面或替换视觉世界读 reference/new-work.md，动任何 UI（含小修）之前立刻读 reference/craft-floor.md——质量底线与绝对禁令都在那里。",
+    "新世界必须先跑 concept-seed 掷骰：从自己按共鸣排序的 grounded 列表按 ASSIGNED INDEX 取方向（不许按口味重掷），catalog 挑战者逐一融合后按「受众识别、产品清晰」双轴裁决，declined 者各捐一项纪律注入方向；方向以六块契约（THESIS/OWN-WORLD/STORY/FIRST VIEWPORT/FORM/FINISH）写进表面简报，无图像生成即为 code-led 构建。",
+    "构建后按发布尺寸验证：engine shot 一次实拍全部断点，把一眼看到的问题批量修完再拍一次确认，不逐改逐截；无 hook 的 web 构建再跑 detect --json，机械项修掉、其余 findings 交给评审。",
+    "构建后的收尾写在 reference/new-work.md：spawn 随附的 finish-reviewer 子代理按四个处置词（recapture/rebuild/fix/ship）评审；新世界再由 document 子代理从建成代码写出带令牌的 DESIGN.md（Commands 表的 document 一行）——该参考文件的原话是「unreviewed and undocumented is unfinished」。"
+  ],
+  "deps": "依赖：scripts/impeccable 启动器与其自包含引擎二进制（首次运行从 GitHub releases 下载并校验）；context / concept-seed / surface-brief / detect / shot / first-viewport / comp-diff 等引擎动词；finish-reviewer 与 documenter 子代理（无子代理能力时按 reference/degraded/*.md 以 in-thread 替代）；shot/first-viewport 需要可运行的浏览器；craft-floor 建议自托管特色字体（Google 字体经 font-fetch）。无外部 API、无 MCP。",
+  "notFor": [
+    "纯后端或非界面任务——SKILL.md 描述自己写明「Not for backend-only or non-UI tasks.」",
+    "只想要口头评价而不打算让结果过完成评审与文档收尾的快速咨询——流程以 FINISH 线收束（unreviewed and undocumented is unfinished），评审与 DESIGN.md 不可跳过"
+  ],
+  "quotes": [
+    "Finish the job. No hedging, no shortcuts: the deliverable is complete, except assets the user must provide.",
+    "Verify by looking at the rendered result at the sizes it ships at, and batch the checks: fix what one look shows before looking again, rather than screenshotting after every tweak."
+  ]
+}

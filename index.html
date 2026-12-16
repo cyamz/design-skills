@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计审美技能图谱</title>
+  <meta name="description" content="把设计类 Agent Skills 按审美维度分成 11 组，每个技能一页完整介绍：它是什么、SKILL.md 原文怎么说、按它真实执行一次的产出长什么样。">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4F1EA'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%2315130F' stroke-width='2.5'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%231F4FD8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/views.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到内容</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>设计审美技能图谱</a>
+      <div class="searchbar">
+        <label class="vh" for="q">搜索技能</label>
+        <input id="q" type="search" placeholder="搜索技能、标签或用途，例如：海报、配色、Figma" autocomplete="off" spellcheck="false" aria-controls="sr">
+        <span class="q-hint" aria-hidden="true">/</span>
+        <span class="q-count" id="q-count" aria-live="polite"></span>
+        <div class="sr" id="sr" hidden></div>
+      </div>
+      <button class="menu-btn" id="menu-btn" aria-label="打开分组目录">目录</button>
+    </div>
+  </header>
+
+  <div class="layout wrap">
+    <nav class="side" id="side" aria-label="分组目录"></nav>
+    <main id="main"></main>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>设计审美技能图谱 · 快照 2026-12-08 · 数据来自 <a href="https://skills.sh/" target="_blank" rel="noopener">skills.sh</a></span>
+      <span>零构建静态页 · 可离线打开 · 核心技能附真实执行案例</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/skills.js"></script>
+  <script src="app/render.js"></script>
+  <script src="app/router.js"></script>
+  <script src="app/search.js"></script>
+  <script src="app/ui.js"></script>
+  <script src="app/main.js"></script>
+</body>
+</html>

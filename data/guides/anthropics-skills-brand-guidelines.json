@@ -1,0 +1,19 @@
+{
+  "lead": "把一套固定色板与字体规则套进任何视觉产出",
+  "howItWorks": [
+    "给出 4 个中性色（Dark #141413、Light #FAF9F5、Mid Gray #B0AEA5、Light Gray #E8E6DC）与橙、蓝、绿 3 个强调色，并说明各自用途。",
+    "标题（24pt 及以上）用 Poppins，正文用 Lora；系统缺少字体时自动回退 Arial 与 Georgia。",
+    "非文字的形状使用强调色，并在橙、蓝、绿之间循环取色。",
+    "根据背景明暗自动选择文字颜色，保持可读性与视觉层级。",
+    "颜色以 RGB 值精确匹配，并通过 python-pptx 的 RGBColor 应用。"
+  ],
+  "deps": "依赖：系统已安装的 Poppins / Lora 字体（可选，缺失时回退 Arial / Georgia）；无脚本、无外部 API、无 MCP。",
+  "notFor": [
+    "为全新品牌从零推导色板与字体（它只负责套用一套既定规范）",
+    "需要生成 logo、图形资产或排版稿的任务"
+  ],
+  "quotes": [
+    "To access Anthropic's official brand identity and style resources, use this skill.",
+    "Automatically falls back to Arial/Georgia if custom fonts unavailable"
+  ]
+}

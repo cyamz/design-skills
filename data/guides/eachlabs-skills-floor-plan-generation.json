@@ -1,0 +1,19 @@
+{
+  "lead": "把户型需求按七要素写成 each::sense 提示词，备好 SSE 生成请求",
+  "howItWorks": [
+    "生成走一个 SSE 接口：POST /v1/chat/completions，X-API-Key 鉴权、Accept: text/event-stream，model 固定 eachsense/beta、stream true；提示词放在 messages[0].content 里。",
+    "生成前按「Mode Selection」先问用户要 eco（快、草图）还是 max（慢、终稿质量）；想在定稿前比较布局，用 eco 批量出多个方案并排对比。",
+    "提示词按「Prompt Tips」七要素 + Example Prompt Structure 句式写全：空间类型、总面积、房间清单、风格、视图类型（2D/3D/草图/图纸感）、特殊要求（无障碍、朝向、动线）、细节程度（概念/家具/技术标注）。",
+    "响应是 SSE 流：thinking_delta（推理）→ status / tool_call（如 search_models 选图像模型）→ progress → generation_response（图片 URL、模型、耗时）→ complete；出现 clarification_needed 时把用户答复带同一 session_id 续问；复杂生成要把客户端超时设到至少 10 分钟。",
+    "多轮迭代靠 session_id 续聊改图（加阳光房、加大衣柜、转 3D 可视化都是 SKILL.md 给的示例）；余额不足报 HTTP 422，要去 eachlabs.ai 充值。"
+  ],
+  "deps": "依赖：Eachlabs 云端 API each::sense（需 EACHLABS_API_KEY，HTTP 422 表示余额不足）；本地无需模型、脚本或字体",
+  "notFor": [
+    "单个房间的软装与陈设搭配——SKILL.md 的 Related Skills 把这类需求指向 interior-design-generation",
+    "建筑外观与室外渲染——归 architectural-visualization；房产营销物料归 real-estate-marketing"
+  ],
+  "quotes": [
+    "Generate professional floor plans and architectural layouts using each::sense.",
+    "Include square footage: Helps AI understand scale and proportions"
+  ]
+}

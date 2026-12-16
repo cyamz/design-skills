@@ -1,0 +1,127 @@
+{
+  "group": "print",
+  "skills": [
+    {
+      "slug": "jimliu/baoyu-skills@baoyu-cover-image", "installs": 33300, "tier": "core",
+      "tags": ["封面图", "中文", "文章配图"],
+      "summary": "宝玉的文章封面图技能，中文指令，擅长把标题做成有版式的封面。",
+      "whenToUse": ["公众号 / 博客文章需要封面", "想让封面有编辑感而不是大字报"]
+    },
+    {
+      "slug": "nexu-io/open-design@poster-hero", "installs": 3200, "tier": "core",
+      "tags": ["海报", "主视觉", "中文"],
+      "summary": "海报主视觉生成，同仓库还有杂志海报、图像海报等变体。",
+      "whenToUse": ["活动海报、主 KV", "需要多种海报版式方向"],
+      "related": ["nexu-io/open-design@magazine-poster", "nexu-io/open-design@image-poster", "nexu-io/open-design@frame-liquid-bg-hero"]
+    },
+    {
+      "slug": "jimliu/baoyu-skills@baoyu-xhs-images", "installs": 32500, "tier": "recommended",
+      "tags": ["小红书", "图文", "中文"],
+      "summary": "小红书图文卡片生成，中文。",
+      "whenToUse": ["做小红书多图笔记"]
+    },
+    {
+      "slug": "suzheng/k2f@k2f-flyer", "installs": 8800, "tier": "recommended",
+      "tags": ["传单", "k2f"],
+      "summary": "活动传单。"
+    },
+    {
+      "slug": "suzheng/k2f@k2f-invitation", "installs": 3100, "tier": "recommended",
+      "tags": ["邀请函", "k2f"],
+      "summary": "活动邀请函。"
+    },
+    {
+      "slug": "nexu-io/open-design@frame-liquid-bg-hero", "installs": 3000, "tier": "recommended",
+      "tags": ["流体背景", "Hero"],
+      "summary": "液态背景主视觉。"
+    },
+    {
+      "slug": "suzheng/k2f@k2f-event-poster", "installs": 2400, "tier": "recommended",
+      "tags": ["活动海报", "k2f"],
+      "summary": "活动海报。"
+    },
+    {
+      "slug": "k-dense-ai/scientific-agent-skills@latex-posters", "installs": 2400, "tier": "recommended",
+      "tags": ["学术海报", "LaTeX"],
+      "summary": "用 LaTeX 做学术海报。"
+    },
+    {
+      "slug": "k-dense-ai/scientific-agent-skills@pptx-posters", "installs": 2400, "tier": "recommended",
+      "tags": ["学术海报", "PPT"],
+      "summary": "用 PPT 做学术海报。"
+    },
+    {
+      "slug": "eachlabs/skills@poster-design-generation", "installs": 2300, "tier": "recommended",
+      "tags": ["海报生成"],
+      "summary": "海报生成。"
+    },
+    {
+      "slug": "joeseesun/qiaomu-mondo-poster-design@qiaomu-mondo-poster-design", "installs": 1500, "tier": "recommended",
+      "tags": ["海报", "中文"],
+      "summary": "乔木风格海报设计。"
+    },
+    {
+      "slug": "zzzlc0405/photo-abstract-editorial@photo-abstract-editorial", "installs": 776, "tier": "longtail", "tags": ["编辑风", "摄影抽象"], "summary": "摄影抽象编辑风。"
+    },
+    {
+      "slug": "suzheng/k2f@k2f-research-poster", "installs": 767, "tier": "longtail", "tags": ["研究海报", "k2f"], "summary": "研究海报。"
+    },
+    {
+      "slug": "suzheng/k2f@k2f-event-program", "installs": 701, "tier": "longtail", "tags": ["活动手册", "k2f"], "summary": "活动手册。"
+    },
+    {
+      "slug": "wanshuiyin/auto-claude-code-research-in-sleep@paper-poster", "installs": 606, "tier": "longtail", "tags": ["论文海报"], "summary": "论文海报。"
+    },
+    {
+      "slug": "wanshuiyin/auto-claude-code-research-in-sleep@paper-poster-html", "installs": 432, "tier": "longtail", "tags": ["论文海报", "HTML"], "summary": "HTML 论文海报。"
+    },
+    {
+      "slug": "liamgvchi/gc-minimal-zine-poster@gc-minimal-zine-poster-v0-1", "installs": 521, "tier": "longtail", "tags": ["极简 Zine"], "summary": "极简 Zine 海报 v0.1。"
+    },
+    {
+      "slug": "pablostanley/designteam-app@print-designer", "installs": 348, "tier": "longtail", "tags": ["印刷设计"], "summary": "印刷设计师。"
+    },
+    {
+      "slug": "yanliudesign/mono-color-skill@mono-color", "installs": 337, "tier": "longtail", "tags": ["单色"], "summary": "单色风格。"
+    },
+    {
+      "slug": "arnavpuri/designskills@poster-design", "installs": 343, "tier": "longtail", "tags": ["海报设计"], "summary": "海报设计。"
+    },
+    {
+      "slug": "heyman333/atelier-ui@editorial-designer", "installs": 302, "tier": "longtail", "tags": ["编辑设计"], "summary": "编辑设计。"
+    },
+    {
+      "slug": "nexu-io/open-design@magazine-poster", "installs": 275, "tier": "longtail", "tags": ["杂志海报"], "summary": "杂志海报。"
+    },
+    {
+      "slug": "zstvns/design-skills@collateral-design", "installs": 274, "tier": "longtail", "tags": ["品牌物料"], "summary": "品牌物料设计。"
+    },
+    {
+      "slug": "nexu-io/open-design@image-poster", "installs": 243, "tier": "longtail", "tags": ["图像海报"], "summary": "图像海报。"
+    },
+    {
+      "slug": "meitu/meitu-skills@image-poster-generate", "installs": 170, "tier": "longtail", "tags": ["海报生成", "美图"], "summary": "海报生成。"
+    },
+    {
+      "slug": "rkreddyp/investrecipes@twitter-poster", "installs": 164, "tier": "longtail", "tags": ["Twitter 海报"], "summary": "Twitter 海报。"
+    },
+    {
+      "slug": "rkreddyp/investrecipes@slack-poster", "installs": 153, "tier": "longtail", "tags": ["Slack 海报"], "summary": "Slack 海报。"
+    },
+    {
+      "slug": "lemonface0309/charles-skills@charles-create-posters", "installs": 152, "tier": "longtail", "tags": ["海报"], "summary": "创建海报。"
+    },
+    {
+      "slug": "agentara/skills@torn-paper-collage-poster", "installs": 146, "tier": "longtail", "tags": ["拼贴"], "summary": "撕纸拼贴海报。"
+    },
+    {
+      "slug": "boraoztunc/skills@minimal-zine-poster", "installs": 144, "tier": "longtail", "tags": ["极简 Zine"], "summary": "极简 Zine 海报。"
+    },
+    {
+      "slug": "agentara/skills@video-poster-design", "installs": 282, "tier": "longtail", "tags": ["视频海报"], "summary": "视频封面海报。"
+    },
+    {
+      "slug": "zeejay0/gathered-scenes-zine-skill@morandi-cinematic-poster-zeejay", "installs": 106, "tier": "longtail", "tags": ["莫兰迪", "电影海报"], "summary": "莫兰迪电影感海报。"
+    }
+  ]
+}

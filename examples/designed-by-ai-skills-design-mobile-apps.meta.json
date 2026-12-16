@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "给城市骑行导航 App「慢城」做关键页面：使用者是不想跟机动车抢路的城市骑行者，需要「导航中」「路线对比」「骑行记录」三个屏幕，手机竖屏。",
+  "basis": [
+    "「If SLEEK_API_KEY is not set, use the device flow so the user never handles the raw key」：执行记录步骤 1 如实写出本应发送的 POST /api/v1/device/start（body {\"source\":\"design-atlas-case\"}）与后续 device/poll 轮询，全部标注「未发送」——环境无 Key 且无用户可完成授权，按 SKILL.md 的前置条件停步，而不是伪造调用。",
+    "「Send the full intent as a single message in the user's own terms」：步骤 3 展示的 chat/messages 请求体把三个屏幕的完整需求写进单条 message.text，没有替 Sleek 预先拆屏；header 预选幂等键 mancheng-initial-01，对应 Safe retries 要求。",
+    "「A style direction is a single comprehensive paragraph, included in the message, covering mood (2–3 adjectives), color strategy (the logic, not hex codes), typography feel, layout philosophy, component style (radii, borders vs shadows, nav treatment), imagery and illustration style, and one or two distinctive details.」：步骤 3 的 message.text 内嵌一段风格方向，覆盖心情（安静/清爽/可信赖）、色彩策略逻辑、字体感受、布局哲学、组件风格、图像风格与两个辨识细节；页面三屏里能看到这两个辨识细节的真实落点——「安静度」刻度条出现在路线对比的每张卡片与骑行记录的每条列表项上，导航中的转向提示是整宽绿底横幅（导航箭头＋街道名＋剩余距离）。",
+    "「A user shot is the default render: viewport height, phone-shaped. This is the one you show the user.」与「A review shot adds fullHeight: true, one component per request.」：步骤 5 把两类截图请求按原文分别列出（user shot 每屏一张＋全项目一张；review shot fullHeight:true 一屏一请求、并行发出），并标注未发送。",
+    "「Structure, layout and styling are the spec.」与「Use the exact icons from the HTML code」（同节补语：same set, same name）：实现不依赖 API 的部分照做——设计令牌集中在 :root 一处（页面「设计令牌」节，CSS 其余位置经 var() 引用）、23 枚图标全部用 ph: 前缀的 Iconify 精确名称并从官方 @iconify-json/ph@1.2.2 数据包内联 SVG、路由树按 implementing.md 的四条信号推断并单列一节展示。"
+  ],
+  "notes": "环境无 SLEEK_API_KEY，设备授权流程需要用户在 verificationUrl 确认 userCode，执行环境无人可批准，故 Sleek 相关的 6 个请求（device/start、POST /projects、chat/messages、轮询、screenshots×2 类、components 获取）全部以原文端点与请求体展示并逐个标注「未发送」；SKILL.md 中不依赖 API 的实现规范（implementing.md）真实执行：令牌模块、Iconify 图标、路由树推断、数据驱动渲染、完成度检查逐条核对（页面「完成度检查」节分「已核验/未执行」两栏）。图标来源：api.iconify.design 不在执行环境可用网络内，按 implementing.md 自己规定的替代路径用 npm pack @iconify-json/ph@1.2.2 解包取 SVG。验证：shot.mjs 在 1100/840/800 三宽度截图无横向溢出、无 console 报错；另用 Playwright 实测路线对比卡片点选后主按钮文案联动为「开始导航 · 19 分钟（平衡混合）」、导航屏剩余距离逐秒递减（2.3→2.2 公里）。「慢城」品牌、路线与骑行数据均为案例虚构。",
+  "limits": "Sleek 的设计生成、user shot / review shot 截图、组件 HTML 获取均未执行（无 SLEEK_API_KEY、设备授权无用户可批准）；页面三屏由案例按 implementing.md 的实现规范手写，不是 Sleek 的生成结果。"
+}

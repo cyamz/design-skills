@@ -1,0 +1,19 @@
+{
+  "lead": "把一颗品牌色扩成五条色阶与两层令牌，每对文字背景都实测对比度",
+  "howItWorks": [
+    "先匹配项目的记法：老系统沿用已有令牌与格式；新系统默认 oklch()，其他记法一律用颜色库换算（color-formats.md），记法本身是项目选择不是发现。",
+    "再定结构：一条中性色阶、一条强调色阶，只建产品真的会渲染的状态色阶；每一步都必须有角色消费者，Radix 1–12 与 Tailwind 50–950 两套角色映射表见 palette-structure.md，新系统推荐 Radix 的按角色定步模型。",
+    "从品牌色出发算值：品牌色按 OKLCH L 就近落步（契约色可钉住原值）；白字压不住品牌色就保留原色、实底换更暗的步；色相全程恒定、浅端步距 0.04–0.05、中段 0.07–0.10、最小相邻 0.03，用 culori / colorjs.io / chroma.js 计算，禁止手调目测。",
+    "两层命名：原始层按「色相+步号」（--blue-600）且组件不得直接引用；语义层按角色（--color-accent-solid）指向原始步，是组件唯一引用的层；品牌用 accent、primary 只留一个含义，避免最常见的 primary 撞名。",
+    "收尾过 Before-you-finish 的 17 条模式表并按 reporting.md 汇报：无浏览器时验证令牌值、每个声明色的色域、对比度按声明令牌对计算；测不了的检查项如实标 Not verified。"
+  ],
+  "deps": "依赖：Node + 颜色库（culori / colorjs.io / chroma.js 任一，本例用 culori@4.0.2）与 APCA 实现（apca-w3@0.1.9）；无外部 API / MCP / 字体",
+  "notFor": [
+    "判断某一对文字是否被强制要求达标（AA/AAA 义务归属）——SKILL.md 自己写明：\"Whether a pair is required to pass belongs to better-accessibility\"",
+    "表面、阴影、图标用色等组件层决策——SKILL.md 同句写明归 better-ui 管"
+  ],
+  "quotes": [
+    "Never report a contrast value you did not measure, and never estimate a color you could compute.",
+    "Notation, a tinted neutral and a gradient's interpolation space are project choices, not findings. A broken role mapping, a failing pair and an out-of-gamut step are findings."
+  ]
+}

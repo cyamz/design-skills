@@ -1,0 +1,193 @@
+{
+  "group": "image",
+  "skills": [
+    {
+      "slug": "gencraft-labs/skills@ai-image-generation", "installs": 895300, "tier": "core",
+      "tags": ["图像生成", "通用"],
+      "summary": "通用 AI 图像生成技能，统一不同模型的调用方式与提示词写法。",
+      "whenToUse": ["需要在不同图像模型间切换", "把生图接进自动化流程"]
+    },
+    {
+      "slug": "openai/skills@imagegen", "installs": 7200, "tier": "core",
+      "tags": ["OpenAI", "图像生成", "官方"],
+      "summary": "OpenAI 官方图像生成技能，封装 gpt-image 的调用。",
+      "whenToUse": ["使用 OpenAI 图像模型", "需要可复现的生图脚本"]
+    },
+    {
+      "slug": "owl-listener/designer-skills@illustration-style", "installs": 3500, "tier": "core",
+      "tags": ["插画风格", "风格系统"],
+      "summary": "定义可复用的插画风格：线条、色板、构图规则，让多次生成保持一致。",
+      "whenToUse": ["产品需要一套固定风格的插画", "多次生图风格飘"]
+    },
+    {
+      "slug": "eachlabs/skills@floor-plan-generation", "installs": 1000, "tier": "core",
+      "tags": ["户型图", "平面图", "空间"],
+      "summary": "根据房间需求生成户型平面图。",
+      "whenToUse": ["装修前快速看布局", "给客户出几个户型方案"]
+    },
+    {
+      "slug": "jimliu/baoyu-skills@baoyu-image-gen", "installs": 35100, "tier": "recommended",
+      "tags": ["图像生成", "中文"],
+      "summary": "宝玉的图像生成技能，中文提示词友好。"
+    },
+    {
+      "slug": "jimliu/baoyu-skills@baoyu-article-illustrator", "installs": 33100, "tier": "recommended",
+      "tags": ["文章配图", "中文"],
+      "summary": "为文章自动配图。"
+    },
+    {
+      "slug": "jimliu/baoyu-skills@baoyu-comic", "installs": 31000, "tier": "recommended",
+      "tags": ["漫画", "中文"],
+      "summary": "生成多格漫画。"
+    },
+    {
+      "slug": "heygen-com/hyperframes@three", "installs": 69300, "tier": "recommended",
+      "tags": ["Three.js", "3D", "网页"],
+      "summary": "在网页中使用 Three.js 做 3D 场景。"
+    },
+    {
+      "slug": "cloudai-x/threejs-skills@threejs-animation", "installs": 39000, "tier": "recommended",
+      "tags": ["Three.js", "动画"],
+      "summary": "Three.js 动画。"
+    },
+    {
+      "slug": "pilioai/skills@nano-banana-2", "installs": 13500, "tier": "recommended",
+      "tags": ["Nano Banana", "图像编辑"],
+      "summary": "使用 Nano Banana 做图像编辑。"
+    },
+    {
+      "slug": "superdesigndev/superdesign-skill@superdesign", "installs": 12900, "tier": "recommended",
+      "tags": ["综合设计", "生成"],
+      "summary": "综合设计生成。"
+    },
+    {
+      "slug": "qianwen-ai/qianwen-ai@qianwen-image-generation", "installs": 6900, "tier": "recommended",
+      "tags": ["通义千问", "图像生成", "中文"],
+      "summary": "通义千问图像生成。"
+    },
+    {
+      "slug": "layerai/skills@layer-image", "installs": 6200, "tier": "recommended",
+      "tags": ["图像", "Layer"],
+      "summary": "Layer 平台图像生成。"
+    },
+    {
+      "slug": "freshtechbro/claudedesignskills@lightweight-3d-effects", "installs": 3200, "tier": "recommended",
+      "tags": ["3D 效果", "CSS"],
+      "summary": "轻量 3D 效果。"
+    },
+    {
+      "slug": "roble3/cc-blender-skill@reference-to-3d", "installs": 2900, "tier": "recommended",
+      "tags": ["Blender", "参考图转 3D"],
+      "summary": "从参考图生成 3D 模型。"
+    },
+    {
+      "slug": "iart-ai/generative-illustration-skills@generative-illustration", "installs": 2200, "tier": "recommended",
+      "tags": ["生成式插画"],
+      "summary": "生成式插画。"
+    },
+    {
+      "slug": "k-dense-ai/scientific-agent-skills@generate-image", "installs": 2400, "tier": "recommended",
+      "tags": ["科研配图"],
+      "summary": "科研配图生成。"
+    },
+    {
+      "slug": "jezweb/claude-skills@favicon-gen", "installs": 2400, "tier": "recommended",
+      "tags": ["Favicon"],
+      "summary": "生成网站图标。"
+    },
+    {
+      "slug": "qianwencloud/qwencloud-ai@qwencloud-image-generation", "installs": 2000, "tier": "recommended",
+      "tags": ["千问云", "图像生成"],
+      "summary": "千问云图像生成。"
+    },
+    {
+      "slug": "op7418/guizang-material-illustration@guizang-material-illustration", "installs": 1800, "tier": "recommended",
+      "tags": ["材质插画", "中文"],
+      "summary": "归藏的材质插画技能。"
+    },
+    {
+      "slug": "scenario-labs/skills@scenario-image-editing", "installs": 1500, "tier": "recommended",
+      "tags": ["图像编辑", "Scenario"],
+      "summary": "Scenario 图像编辑；同仓库另有 ideogram / seedream / reve / luma / mai / grok 等模型适配。"
+    },
+    {
+      "slug": "helloianneo/ian-xiaohei-illustrations@ian-xiaohei-illustrations", "installs": 1500, "tier": "recommended",
+      "tags": ["小黑插画", "中文"],
+      "summary": "小黑风格插画。"
+    },
+    {
+      "slug": "mengto/skills@illustration-ink-sketch", "installs": 1400, "tier": "recommended",
+      "tags": ["墨线插画"],
+      "summary": "墨线速写风；同仓库另有 grainy-gouache / halftone-line / one-line / line-interior / framed-panel。"
+    },
+    {
+      "slug": "mengto/skills@illustration-grainy-gouache", "installs": 1400, "tier": "longtail", "tags": ["水粉颗粒"], "summary": "颗粒水粉风。"
+    },
+    {
+      "slug": "mengto/skills@illustration-halftone-line", "installs": 1400, "tier": "longtail", "tags": ["半调网点"], "summary": "半调网点风。"
+    },
+    {
+      "slug": "mengto/skills@illustration-one-line", "installs": 1300, "tier": "longtail", "tags": ["单线"], "summary": "单线插画。"
+    },
+    {
+      "slug": "mengto/skills@illustration-line-interior", "installs": 1300, "tier": "longtail", "tags": ["室内线稿"], "summary": "室内线稿风。"
+    },
+    {
+      "slug": "mengto/skills@illustration-framed-panel", "installs": 1300, "tier": "longtail", "tags": ["分格"], "summary": "分格构图风。"
+    },
+    {
+      "slug": "eachlabs/skills@architecture-rendering", "installs": 706, "tier": "longtail", "tags": ["建筑渲染"], "summary": "建筑渲染。"
+    },
+    {
+      "slug": "samuraigpt/generative-media-skills@muapi-floor-plan-rendering", "installs": 704, "tier": "longtail", "tags": ["平面图渲染"], "summary": "平面图渲染。"
+    },
+    {
+      "slug": "wuyoscar/gpt-image2-skill@gpt-image", "installs": 699, "tier": "longtail", "tags": ["GPT Image"], "summary": "GPT Image 调用。"
+    },
+    {
+      "slug": "wanshuiyin/auto-claude-code-research-in-sleep@paper-illustration", "installs": 648, "tier": "longtail", "tags": ["论文配图"], "summary": "论文配图。"
+    },
+    {
+      "slug": "narumiruna/skills@svg-illustration", "installs": 625, "tier": "longtail", "tags": ["SVG 插画"], "summary": "SVG 插画。"
+    },
+    {
+      "slug": "haydenschmitty/floorplan@floorplan", "installs": 381, "tier": "longtail", "tags": ["平面图"], "summary": "平面图。"
+    },
+    {
+      "slug": "wanshuiyin/auto-claude-code-research-in-sleep@paper-illustration-image2", "installs": 551, "tier": "longtail", "tags": ["论文配图"], "summary": "论文配图（image2）。"
+    },
+    {
+      "slug": "markdown-viewer/skills@floor-plan", "installs": 216, "tier": "longtail", "tags": ["Markdown", "平面图"], "summary": "Markdown 平面图。"
+    },
+    {
+      "slug": "daymade/claude-code-skills@floorplan-finder", "installs": 123, "tier": "longtail", "tags": ["找房", "平面图"], "summary": "按户型找房。"
+    },
+    {
+      "slug": "agricidaniel/banana-claude@banana", "installs": 1000, "tier": "longtail", "tags": ["图像生成"], "summary": "Banana 图像生成。"
+    },
+    {
+      "slug": "narumiruna/skills@create-svg-illustrations", "installs": 421, "tier": "longtail", "tags": ["SVG 插画"], "summary": "创建 SVG 插画。"
+    },
+    {
+      "slug": "kelvinkn17/skills@fun-isometric", "installs": 318, "tier": "longtail", "tags": ["等轴测"], "summary": "趣味等轴测插画。"
+    },
+    {
+      "slug": "roble3/cc-blender-skill@contour-to-mesh", "installs": 2000, "tier": "longtail", "tags": ["Blender"], "summary": "轮廓转网格。"
+    },
+    {
+      "slug": "roble3/cc-blender-skill@atlas-uv-fitting", "installs": 1900, "tier": "longtail", "tags": ["Blender", "UV"], "summary": "图集 UV 适配。"
+    },
+    {
+      "slug": "roble3/cc-blender-skill@reference-analysis-validator", "installs": 2000, "tier": "longtail", "tags": ["Blender", "参考分析"], "summary": "参考图分析校验。"
+    },
+    {
+      "slug": "roble3/cc-blender-skill@source-part-segmentation", "installs": 1900, "tier": "longtail", "tags": ["Blender", "分割"], "summary": "部件分割。"
+    },
+    {
+      "slug": "roble3/cc-blender-skill@texture-state-animation", "installs": 1800, "tier": "longtail", "tags": ["Blender", "贴图动画"], "summary": "贴图状态动画。"
+    },
+    {
+      "slug": "roble3/cc-blender-skill@orbital-hud-motion", "installs": 1800, "tier": "longtail", "tags": ["Blender", "HUD"], "summary": "轨道 HUD 动效。"
+    }
+  ]
+}

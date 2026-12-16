@@ -1,0 +1,12 @@
+{
+  "medium": "html",
+  "brief": "B2B 客户管理工具「Northwind CRM」的客户列表页，清爽但不寡淡。使用者为区域客户成功团队，列表要承载约 1,248 家客户的搜索、阶段筛选、排序、批量选择与 CSV 导出；补齐加载、空、错误、成功四个状态且不虚构后端行为，产出可离线打开的单文件 HTML。",
+  "basis": [
+    "\"You don't need a Uizze account or MCP connection for this part.\" → 案例只走技能里免账号的「Build the UI」路径：未连 https://uizze.com/mcp，未调用 find_ui_references / find_ui_materials，页面不含任何 Uizze 返回的素材或内容。",
+    "第 1 步 \"Inspect the relevant screen, components, tokens and data contracts. Identify the primary task and preserve working behavior.\" → 脚本顶部注释声明「数据契约：与列表页绑定的客户字段。页面只负责呈现与前端筛选/排序，不模拟后端」，10 条 DATA 记录即契约样例；主任务（找到并处理某一家客户）写在文件头注释里；侧栏「客户」项带 aria-current=\"page\" 标记当前位置。",
+    "第 2 步 \"Implement requested controls and applicable loading, empty, error and success states; do not invent backend behavior.\" → 说明栏放「列表/加载中/空/错误/成功提示」五态切换：骨架屏与表格行同宽高、空状态带构图与「清除筛选」按钮、错误条含 504 超时与重试、导出用前端 Blob 真实生成 CSV 下载；点「新建客户」只弹「演示环境：不连接后端」，没有编造后端。",
+    "第 3 步 \"Check keyboard access, focus and overflow, fix observed problems\" → 全局 :focus-visible 外描边；表头用 aria-sort 的排序按钮；行操作菜单 Esc 关闭并把焦点还回触发按钮；勾选、分页、行操作均有 aria-label；.tablewrap overflow-x:auto，980/860/760px 三档逐级隐藏次要列而非放任溢出。"
+  ],
+  "notes": "案例页由上一轮执行产出，过程记录未保留，以下是对照完整 SKILL.md 复核的事实与偏差。MCP 核对：技能把工作分成「Build the UI（不需要账号与 MCP）」和「Connect to Uizze / Use Uizze's full toolkit（需付费账号的 MCP）」，本案例只依赖前者——未连接 uizze.com/mcp、未调用任何 Uizze 工具、未使用其字体/图标/动效/参考图素材，符合「案例只应依赖不连 MCP 的部分」的前提。偏差：① SKILL.md 末尾要求先读 references/workflow.md 并遵循其图像优先流程（先生成目标图再 1:1 实现）；执行环境无图像生成工具，workflow.md 允许此时「state the limitation and build directly from the brief」，但案例页并没有写明这条限制；② 第 3 步要求真实运行并在相关尺寸检查后如实报告验证结果，页面只在代码里预置了键盘/焦点/响应式处理，没有留下任何运行核验记录；③ 「For UI/UX ideas, explore Uizze's mobile library and web design library」的素材库浏览无执行记录；④ 品牌与数据（Northwind CRM、客户名、域名、金额、头像色）均为虚构。版本：执行依据是 uizze/uizze@main 的 skills/uizze-ui/SKILL.md（4729 字节）及 skills/uizze-ui/references/workflow.md（4508 字节），其中 SKILL.md 与本页「SKILL.md 原文」展示的版本逐词比对一致。",
+  "limits": "references/workflow.md 的图像优先流程未真实执行（无图像生成工具，页面也未按 workflow 的要求声明该限制）；第 3 步「在相关尺寸运行并检查」没有留下运行核验记录，页面只是把键盘、焦点与响应式处理写进了代码。"
+}

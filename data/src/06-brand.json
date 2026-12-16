@@ -1,0 +1,271 @@
+{
+  "group": "brand",
+  "skills": [
+    {
+      "slug": "anthropics/skills@brand-guidelines", "installs": 128400, "tier": "core",
+      "tags": ["品牌规范", "视觉识别", "官方"],
+      "summary": "Anthropic 官方品牌规范技能：从品牌策略产出 logo 方向、色板、字体与图像风格。",
+      "whenToUse": ["新品牌需要一套可执行的视觉规范", "已有品牌要补一份给设计师看的文档"]
+    },
+    {
+      "slug": "rknall/claude-skills@SVG Logo Designer", "installs": 10300, "tier": "core",
+      "url": "https://skills.sh/rknall/claude-skills/svg-logo-designer",
+      "tags": ["Logo", "SVG", "矢量"],
+      "summary": "直接输出可编辑 SVG 的 Logo 设计，适合需要干净矢量源文件的场景。",
+      "whenToUse": ["需要能缩放的矢量 Logo", "要在网页里直接内联使用"]
+    },
+    {
+      "slug": "op7418/logo-generator-skill@logo-generator", "installs": 4600, "tier": "core",
+      "tags": ["Logo", "中文", "生成"],
+      "summary": "归藏的 Logo 生成技能，中文指令友好，偏快速出多个方向。",
+      "whenToUse": ["需要快速看到多个 Logo 方向", "中文描述品牌气质"]
+    },
+    {
+      "slug": "arnabbagxd/brand-building-skills@brand-identity", "installs": 3600, "tier": "core",
+      "tags": ["品牌识别", "brief"],
+      "summary": "把品牌策略翻译成视觉识别 brief：logo 方向、色板、字体、图像风格与设计系统基础；同仓还有 brand-voice、brand-guidelines、brand-audit 等。",
+      "whenToUse": ["要给设计师或代理公司写一份设计简报", "品牌策略已定，需要转成视觉方向"]
+    },
+    {
+      "slug": "iart-ai/motion-design-skills@logo-animation", "installs": 9000, "tier": "recommended",
+      "tags": ["Logo 动画"],
+      "summary": "Logo 动画制作。",
+      "whenToUse": ["品牌片头、App 启动动画"]
+    },
+    {
+      "slug": "affaan-m/ecc@brand-discovery", "installs": 7800, "tier": "recommended",
+      "tags": ["品牌探索"],
+      "summary": "品牌探索与定位梳理。"
+    },
+    {
+      "slug": "kaankiziltug/logo-design-skill@logo-design", "installs": 5200, "tier": "recommended",
+      "tags": ["Logo 设计"],
+      "summary": "Logo 设计流程。"
+    },
+    {
+      "slug": "claude-office-skills/skills@Brand Guidelines Generator", "installs": 5100, "tier": "recommended",
+      "url": "https://skills.sh/claude-office-skills/skills/brand-guidelines-generator",
+      "tags": ["品牌规范", "生成"],
+      "summary": "生成品牌规范文档。"
+    },
+    {
+      "slug": "s1dashu/ip-as-logo-skill@ip-as-logo", "installs": 4200, "tier": "recommended",
+      "tags": ["IP 形象", "Logo", "中文"],
+      "summary": "把 IP 形象转化为 Logo。"
+    },
+    {
+      "slug": "samuraigpt/generative-media-skills@muapi-logo-creator", "installs": 3400, "tier": "recommended",
+      "tags": ["Logo 生成"],
+      "summary": "Logo 生成。"
+    },
+    {
+      "slug": "resciencelab/opc-skills@logo-creator", "installs": 3400, "tier": "recommended",
+      "tags": ["Logo 创作"],
+      "summary": "Logo 创作。"
+    },
+    {
+      "slug": "nexu-io/open-design@frame-logo-outro", "installs": 3000, "tier": "recommended",
+      "tags": ["Logo 片尾"],
+      "summary": "Logo 片尾动画。"
+    },
+    {
+      "slug": "stark-ai-de/agent-skills@animated-readme-logo", "installs": 2700, "tier": "recommended",
+      "tags": ["README", "Logo 动画"],
+      "summary": "给 README 做动态 Logo。"
+    },
+    {
+      "slug": "mengto/skills@company-logos", "installs": 2600, "tier": "recommended",
+      "tags": ["公司 Logo", "素材"],
+      "summary": "公司 Logo 库与使用方式。"
+    },
+    {
+      "slug": "arnabbagxd/brand-building-skills@brand-voice", "installs": 2600, "tier": "recommended",
+      "tags": ["品牌语气"],
+      "summary": "品牌语气定义。"
+    },
+    {
+      "slug": "arnabbagxd/brand-building-skills@brand-guidelines", "installs": 2600, "tier": "recommended",
+      "tags": ["品牌规范"],
+      "summary": "品牌规范编写。"
+    },
+    {
+      "slug": "roble3/cc-blender-skill@mascot-logo-reconstruction", "installs": 1900, "tier": "recommended",
+      "tags": ["吉祥物", "Blender"],
+      "summary": "用 Blender 重建吉祥物 Logo。"
+    },
+    {
+      "slug": "leonxlnx/imagegen-skills@brandkit", "installs": 2400, "tier": "recommended",
+      "tags": ["品牌套件"],
+      "summary": "生成品牌套件。"
+    },
+    {
+      "slug": "arnabbagxd/brand-building-skills@brand-packaging", "installs": 2400, "tier": "recommended",
+      "tags": ["包装"],
+      "summary": "品牌包装设计。"
+    },
+    {
+      "slug": "arnabbagxd/brand-building-skills@brand-audit", "installs": 2400, "tier": "recommended",
+      "tags": ["品牌审计"],
+      "summary": "品牌一致性审计。"
+    },
+    {
+      "slug": "arnabbagxd/brand-building-skills@competitor-branding", "installs": 2400, "tier": "recommended",
+      "tags": ["竞品"],
+      "summary": "竞品品牌分析。"
+    },
+    {
+      "slug": "arnabbagxd/brand-building-skills@rebranding", "installs": 2300, "tier": "recommended",
+      "tags": ["品牌重塑"],
+      "summary": "品牌重塑流程。"
+    },
+    {
+      "slug": "kostja94/marketing-skills@branding", "installs": 2100, "tier": "recommended",
+      "tags": ["品牌"],
+      "summary": "品牌营销基础。"
+    },
+    {
+      "slug": "ferdinandobons/startup-skill@startup-design", "installs": 2000, "tier": "recommended",
+      "tags": ["初创", "设计"],
+      "summary": "初创公司设计起步。"
+    },
+    {
+      "slug": "travisjneuman/.claude@brand-identity", "installs": 1800, "tier": "recommended",
+      "tags": ["品牌识别"],
+      "summary": "品牌识别。"
+    },
+    {
+      "slug": "kostja94/marketing-skills@brand-visual-generator", "installs": 1500, "tier": "recommended",
+      "tags": ["品牌视觉"],
+      "summary": "生成品牌视觉。"
+    },
+    {
+      "slug": "nexscope-ai/ecommerce-skills@ecommerce-branding", "installs": 1500, "tier": "recommended",
+      "tags": ["电商", "品牌"],
+      "summary": "电商品牌。"
+    },
+    {
+      "slug": "kostja94/marketing-skills@logo-generator", "installs": 1300, "tier": "recommended",
+      "tags": ["Logo 生成"],
+      "summary": "Logo 生成。"
+    },
+    {
+      "slug": "nexscope-ai/ecommerce-skills@tiktok-shop-branding", "installs": 1300, "tier": "recommended",
+      "tags": ["TikTok Shop", "品牌"],
+      "summary": "TikTok 小店品牌。"
+    },
+    {
+      "slug": "daffy0208/ai-dev-standards@brand-designer", "installs": 1300, "tier": "recommended",
+      "tags": ["品牌设计师"],
+      "summary": "扮演品牌设计师。"
+    },
+    {
+      "slug": "ailabs-393/ai-labs-claude-skills@brand-analyzer", "installs": 1100, "tier": "recommended",
+      "tags": ["品牌分析"],
+      "summary": "分析现有品牌。"
+    },
+    {
+      "slug": "neonwatty/logo-designer-skill@logo-designer", "installs": 1100, "tier": "recommended",
+      "tags": ["Logo 设计"],
+      "summary": "Logo 设计师技能。"
+    },
+    {
+      "slug": "dylantarre/animation-principles@brand-marketing", "installs": 724, "tier": "longtail", "tags": ["品牌营销"], "summary": "品牌营销动画。"
+    },
+    {
+      "slug": "samuraigpt/generative-media-skills@muapi-3d-logo-animation", "installs": 688, "tier": "longtail", "tags": ["3D Logo 动画"], "summary": "3D Logo 动画。"
+    },
+    {
+      "slug": "samuraigpt/generative-media-skills@muapi-logo-branding", "installs": 680, "tier": "longtail", "tags": ["Logo 品牌"], "summary": "Logo 品牌化。"
+    },
+    {
+      "slug": "mengto/skills@generate-ledger-logo-register", "installs": 647, "tier": "longtail", "tags": ["Logo 注册"], "summary": "生成 Logo 台账。"
+    },
+    {
+      "slug": "dylantarre/animation-principles@brand-strategist", "installs": 660, "tier": "longtail", "tags": ["品牌策略"], "summary": "品牌策略。"
+    },
+    {
+      "slug": "ssheleg/super-ux@brand-voice", "installs": 591, "tier": "longtail", "tags": ["品牌语气"], "summary": "品牌语气。"
+    },
+    {
+      "slug": "cofoundy/brand-skills@brand-identity", "installs": 565, "tier": "longtail", "tags": ["品牌识别"], "summary": "品牌识别。"
+    },
+    {
+      "slug": "cofoundy/brand-skills@brand-context", "installs": 553, "tier": "longtail", "tags": ["品牌背景"], "summary": "品牌背景梳理。"
+    },
+    {
+      "slug": "rampstackco/claude-skills@brand-style-guide", "installs": 546, "tier": "longtail", "tags": ["品牌风格指南"], "summary": "品牌风格指南。"
+    },
+    {
+      "slug": "cofoundy/brand-skills@brand-voice", "installs": 543, "tier": "longtail", "tags": ["品牌语气"], "summary": "品牌语气。"
+    },
+    {
+      "slug": "cofoundy/brand-skills@rebranding", "installs": 517, "tier": "longtail", "tags": ["品牌重塑"], "summary": "品牌重塑。"
+    },
+    {
+      "slug": "design.how@make-logo", "installs": 531, "tier": "longtail", "tags": ["Logo"], "summary": "做 Logo。"
+    },
+    {
+      "slug": "zernie/vigiles@generate-logo", "installs": 414, "tier": "longtail", "tags": ["Logo"], "summary": "生成 Logo。"
+    },
+    {
+      "slug": "tasteskill/tasteskill@brandkit", "installs": 378, "tier": "longtail", "tags": ["品牌套件"], "summary": "品牌套件。"
+    },
+    {
+      "slug": "luongnv89/skills@logo-designer", "installs": 382, "tier": "longtail", "tags": ["Logo 设计"], "summary": "Logo 设计。"
+    },
+    {
+      "slug": "alirezarezvani/claude-skills@brand-guidelines", "installs": 778, "tier": "longtail", "tags": ["品牌规范"], "summary": "品牌规范。"
+    },
+    {
+      "slug": "rampstackco/claude-skills@brand-identity", "installs": 804, "tier": "longtail", "tags": ["品牌识别"], "summary": "品牌识别。"
+    },
+    {
+      "slug": "rampstackco/claude-skills@art-direction", "installs": 962, "tier": "longtail", "tags": ["艺术指导"], "summary": "艺术指导。"
+    },
+    {
+      "slug": "rampstackco/claude-skills@logo-design", "installs": 685, "tier": "longtail", "tags": ["Logo 设计"], "summary": "Logo 设计。"
+    },
+    {
+      "slug": "zstvns/design-skills@brand", "installs": 248, "tier": "longtail", "tags": ["品牌"], "summary": "品牌设计。"
+    },
+    {
+      "slug": "zstvns/design-skills@brand-strategy", "installs": 229, "tier": "longtail", "tags": ["品牌策略"], "summary": "品牌策略。"
+    },
+    {
+      "slug": "zstvns/design-skills@logo-design", "installs": 225, "tier": "longtail", "tags": ["Logo 设计"], "summary": "Logo 设计。"
+    },
+    {
+      "slug": "glebis/claude-skills@brand-agency", "installs": 279, "tier": "longtail", "tags": ["品牌代理"], "summary": "品牌代理工作流。"
+    },
+    {
+      "slug": "shipshitdev/skills@brand-architect", "installs": 264, "tier": "longtail", "tags": ["品牌架构"], "summary": "品牌架构。"
+    },
+    {
+      "slug": "rheinmir/setup@brandkit", "installs": 241, "tier": "longtail", "tags": ["品牌套件"], "summary": "品牌套件。"
+    },
+    {
+      "slug": "omer-metin/skills-for-antigravity@branding", "installs": 217, "tier": "longtail", "tags": ["品牌"], "summary": "品牌设计。"
+    },
+    {
+      "slug": "mike-coulbourn/claude-vibes@visual-identity-direction", "installs": 174, "tier": "longtail", "tags": ["视觉识别"], "summary": "视觉识别方向。"
+    },
+    {
+      "slug": "seb1n/awesome-ai-agent-skills@logo-design", "installs": 157, "tier": "longtail", "tags": ["Logo 设计"], "summary": "Logo 设计。"
+    },
+    {
+      "slug": "discountry/logo-maker@svg-logo-maker", "installs": 146, "tier": "longtail", "tags": ["SVG Logo"], "summary": "SVG Logo 制作。"
+    },
+    {
+      "slug": "thatrebeccarae/claude-marketing@brand-dna", "installs": 153, "tier": "longtail", "tags": ["品牌 DNA"], "summary": "品牌 DNA。"
+    },
+    {
+      "slug": "mike-coulbourn/claude-vibes@brand-voice-development", "installs": 82, "tier": "longtail", "tags": ["品牌语气"], "summary": "品牌语气开发。"
+    },
+    {
+      "slug": "sanky369/vibe-building-skills@brand-asset", "installs": 116, "tier": "longtail", "tags": ["品牌资产"], "summary": "品牌资产。"
+    },
+    {
+      "slug": "taste-ai/skills@brand-adherence", "installs": 114, "tier": "longtail", "tags": ["品牌遵循"], "summary": "检查是否遵循品牌规范。"
+    }
+  ]
+}

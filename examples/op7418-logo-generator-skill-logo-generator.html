@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>半山雾 BANSHANWU · Logo 与展示图提案</title>
+<style>
+  :root{
+    --ink:#22252a; --paper:#f7f5ef; --mist:#e6e3d8; --tea:#2f4f43; --clay:#b4694a;
+    --sans:"Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --serif:Georgia, "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+    --mono:ui-monospace, "SFMono-Regular", Consolas, "Courier New", monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:16px; line-height:1.75;}
+  .basis-bar{background:#ece8dc; color:#5f5c52; border-bottom:1px solid var(--mist); font-family:var(--sans); font-size:11px; padding:7px 20px; line-height:1.5;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 48px 72px;}
+  h1,h2,h3,h4{font-family:var(--sans); margin:0;}
+  p{margin:0 0 1em;}
+  .mono{font-family:var(--mono);}
+
+  .cover{padding:56px 0 32px; border-bottom:1px solid var(--ink);}
+  .kicker{font-family:var(--sans); font-size:11px; letter-spacing:.26em; color:var(--clay); font-weight:600;}
+  .cover h1{font-size:54px; line-height:1.05; margin:16px 0 4px; letter-spacing:.08em;}
+  .cover .en{font-family:var(--sans); font-size:12px; letter-spacing:.4em; color:#6c6a60;}
+  .cover .sub{font-size:17px; color:#3f443f; max-width:660px; margin-top:18px;}
+  .meta-line{display:flex; gap:34px; flex-wrap:wrap; margin-top:24px; font-family:var(--sans); font-size:12px; color:#5f5c52;}
+  .meta-line b{display:block; font-size:10px; letter-spacing:.16em; color:var(--clay); margin-bottom:2px;}
+
+  section{padding-top:48px;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; border-top:1px solid var(--ink); padding-top:12px; margin-bottom:20px;}
+  .sec-no{font-family:var(--sans); font-size:12px; letter-spacing:.12em; color:var(--clay); font-weight:700;}
+  .sec-head h2{font-size:27px;}
+  .sec-head .en{font-family:var(--sans); font-size:10px; letter-spacing:.2em; color:#8b8779; margin-left:auto; text-transform:uppercase;}
+  .lede{font-size:16.5px; max-width:760px; color:#3f443f;}
+
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .panel{background:#fffdf7; border:1px solid var(--mist); padding:18px 20px;}
+  .panel h3{font-size:14px; margin-bottom:8px;}
+  .panel p{font-size:13.5px; line-height:1.7; margin-bottom:0;}
+  .kv{display:grid; grid-template-columns:88px 1fr; gap:4px 12px; font-size:13.5px; margin:0;}
+  .kv dt{font-family:var(--sans); font-size:11px; color:#7d796c; padding-top:2px;}
+  .kv dd{margin:0;}
+
+  .variants{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .variant{background:#fffdf7; border:1px solid var(--mist); padding:16px;}
+  .variant .stage{height:128px; display:flex; align-items:center; justify-content:center; background:var(--paper); border:1px solid #ece8dc; color:var(--tea);}
+  .variant h4{font-family:var(--sans); font-size:12.5px; margin-top:10px;}
+  .variant .pat{font-family:var(--mono); font-size:10px; color:#8b8779; margin-top:2px;}
+  .variant p{font-size:12.5px; line-height:1.6; color:#4a4f49; margin:8px 0 0;}
+  .variant.sel{border:2px solid var(--tea);}
+  .variant .sel-tag{display:inline-block; background:var(--tea); color:#f7f5ef; font-family:var(--sans); font-size:9.5px; letter-spacing:.12em; padding:2px 7px; margin-bottom:8px;}
+
+  .style-table{width:100%; border-collapse:collapse; font-size:13px; margin-top:6px;}
+  .style-table th,.style-table td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--mist); vertical-align:top;}
+  .style-table th{font-family:var(--sans); font-size:10.5px; letter-spacing:.1em; color:#7d796c; font-weight:600;}
+
+  .prompt-card{border:1px solid var(--ink); margin-top:16px; background:#fffdf7;}
+  .prompt-head{display:flex; align-items:baseline; gap:12px; padding:14px 18px; border-bottom:1px solid var(--mist); background:var(--paper);}
+  .prompt-head .nm{font-family:var(--sans); font-size:14px; font-weight:600;}
+  .prompt-head .en{font-family:var(--sans); font-size:10px; letter-spacing:.16em; color:#8b8779;}
+  .prompt-head .tag{margin-left:auto; font-family:var(--sans); font-size:10px; letter-spacing:.08em; color:var(--clay); border:1px solid #d8c3b6; padding:2px 8px;}
+  .prompt-body{display:grid; grid-template-columns:1.55fr 1fr; gap:0;}
+  .prompt-body pre{margin:0; background:#22252a; color:#ece8dc; padding:18px 20px; overflow:auto; font-family:var(--mono); font-size:11.5px; line-height:1.65;}
+  .prompt-side{padding:18px 20px; border-left:1px solid var(--mist); background:#fbf9f2;}
+  .prompt-side h4{font-family:var(--sans); font-size:11px; letter-spacing:.1em; color:#7d796c; margin-bottom:6px;}
+  .prompt-side p{font-size:12.5px; line-height:1.65; color:#3f443f; margin-bottom:12px;}
+  .prompt-side p:last-child{margin-bottom:0;}
+
+  .deliver{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .deliver div{border:1px solid var(--mist); background:#fffdf7; padding:14px; font-size:12.5px; line-height:1.6;}
+  .deliver b{font-family:var(--sans); font-size:11px; display:block; margin-bottom:4px; color:var(--tea);}
+
+  .note-box{border-left:3px solid var(--clay); background:#fbf6ef; padding:14px 18px; font-size:13px; line-height:1.7; margin-top:18px;}
+
+  .shot{width:100%; max-width:340px; height:auto; display:block; border:1px solid var(--mist); background:var(--paper);}
+  .img-cap{font-family:var(--sans); font-size:10.5px; letter-spacing:.06em; color:#7d796c; margin:6px 0 12px;}
+  .ref-shot{width:168px; max-width:100%; height:auto; display:block; border:1px solid var(--mist); background:#fff; margin-top:10px;}
+
+  footer{margin-top:60px; border-top:1px solid var(--ink); padding-top:14px; font-family:var(--sans); font-size:11px; color:#6c6a60; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap;}
+
+  @media (max-width:900px){
+    .wrap{padding:0 22px 52px;}
+    .cover h1{font-size:38px;}
+    .grid2,.variants{grid-template-columns:1fr;}
+    .prompt-body{grid-template-columns:1fr;}
+    .prompt-side{border-left:0; border-top:1px solid var(--mist);}
+    .deliver{grid-template-columns:1fr 1fr;}
+  }
+</style>
+
+<style data-atlas-narrow>
+/* 图谱窄屏适配（视口不超过 480px 时生效）：网格允许收缩、长串折行、代码块与表格在自身内横向滚动。更宽的屏幕上呈现不变。 */
+@media (max-width:480px){
+*,*::before,*::after{min-width:0}
+body{overflow-wrap:anywhere}
+pre{max-width:100%;overflow-x:auto}
+td pre,th pre{white-space:pre-wrap;overflow-x:visible}
+/* 表格保留舒适列宽（自然宽度，最宽 560px），放不下时在上一级容器里横向滚动，而不是把列压到只剩一个字 */
+:has(> table){overflow-x:auto}
+table{display:table;width:max-content;max-width:max(560px,100%);min-width:100%}
+img,video,canvas{max-width:100%;height:auto}
+svg[viewBox]{max-width:100%;height:auto}
+.deliver,.prompt-body,.grid2,.variants{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="basis-bar">产出依据：Logo Generator（op7418/logo-generator-skill@logo-generator） · 需求：为中式茶饮品牌「半山雾」生成 logo 与高端展示图</div>
+
+<div class="wrap">
+
+  <header class="cover">
+    <div class="kicker">Logo &amp; Showcase · 中式茶饮 · 展示图已出图</div>
+    <h1>半山雾</h1>
+    <div class="en">BANSHANWU&nbsp;&nbsp;·&nbsp;&nbsp;CHINESE&nbsp;&nbsp;TEA</div>
+    <p class="sub">茶山在半山，雾在杯口。这个案例按 Logo Generator 的五个阶段执行：先问四件事，再出六个变体，选定后导出参考图 PNG；展示图未走技能脚本，而是把四条提示词拿到 Gemini 网页版（Nano Banana）里手动出图，结果见 04 节。</p>
+    <div class="meta-line">
+      <div><b>变体</b>6 个 SVG 方向</div>
+      <div><b>选定</b>02 单线山雾</div>
+      <div><b>展示图</b>4 张已出图 · 2048×2048</div>
+      <div><b>版本</b>v1.0 · 2026.12</div>
+    </div>
+  </header>
+
+  <!-- 01 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>需求拆解</h2><span class="en">Phase 1 · Information</span></div>
+    <p class="lede">技能要求只问四件事：品牌名（必填）、行业、核心概念、设计偏好。下面是本次收集到的答案，以及由此确定的六条设计原则。</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>四项输入</h3>
+        <dl class="kv">
+          <dt>品牌名</dt><dd>半山雾 / BANSHANWU</dd>
+          <dt>行业</dt><dd>中式茶饮 · 冷萃与轻乳茶 · 高山茶园直采</dd>
+          <dt>核心概念</dt><dd>山、雾、留白；「半山」是海拔，也是分寸</dd>
+          <dt>风格</dt><dd>极简、单线、有机；避免龙凤、水墨、茶壶剪影等 cliché</dd>
+          <dt>颜色</dt><dd>以墨绿单色为主，可加一个陶土色点；需要单色版本</dd>
+          <dt>情绪</dt><dd>安静、清冽、不甜腻</dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>六条设计原则（技能原文）</h3>
+        <p>1. 极致简洁：最多 1–2 个核心元素<br>
+        2. 慷慨留白：至少 40–50% 空白画布<br>
+        3. 精准比例：线宽 2.5–4px，间距合理<br>
+        4. 视觉张力：有意的不对称<br>
+        5. 克制而非装饰：每个元素都要有存在理由<br>
+        6. 单一焦点：清晰的视觉层级</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>六个 SVG 变体</h2><span class="en">Phase 2 · Variants</span></div>
+    <p class="lede">技能要求「至少 6 个、彼此不同、不是参数微调」，并统一使用 <span class="mono">viewBox="0 0 100 100"</span> 与 <span class="mono">currentColor</span>。下面六个分别用了点阵、单线、负空间、几何、线条系统与混合构图。</p>
+
+    <div class="variants">
+      <div class="variant">
+        <div class="stage">
+          <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="变体一：点阵山">
+            <defs><pattern id="dots-bmw" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="currentColor"/></pattern></defs>
+            <path d="M50 14 L72 52 H28 Z" fill="url(#dots-bmw)"/>
+            <path d="M24 62 H76 L88 84 H12 Z" fill="url(#dots-bmw)"/>
+          </svg>
+        </div>
+        <h4>01 点阵山</h4><div class="pat">dot matrix</div>
+        <p>山被拆成点阵，雾是两段山之间的空带。缩到 16px 时点会融成灰面，适合大尺寸。</p>
+      </div>
+
+      <div class="variant sel">
+        <span class="sel-tag">选定</span>
+        <div class="stage">
+          <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="变体二：单线山雾">
+            <path d="M10 72 H28 L40 50 L50 62 L63 36 L74 52 H90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 84 H90" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+            <circle cx="79" cy="28" r="5.5" fill="#b4694a"/>
+          </svg>
+        </div>
+        <h4>02 单线山雾</h4><div class="pat">monoline</div>
+        <p>一条线走完三座山，末端拉平成雾；下方一条浅线是水面。笔画最少，缩到 16px 仍可读。</p>
+      </div>
+
+      <div class="variant">
+        <div class="stage">
+          <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="变体三：杯中山">
+            <path d="M24 30 H70 V60 a14 14 0 0 1 -14 14 H38 a14 14 0 0 1 -14 -14 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M70 38 h5 a9 9 0 0 1 0 18 h-5" fill="none" stroke="currentColor" stroke-width="3"/>
+            <path d="M32 56 L42 40 L50 49 L58 36 L66 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h4>03 杯中山</h4><div class="pat">negative space</div>
+        <p>杯口就是山脚，杯里是一条山脊线。茶饮属性最直白，但杯子轮廓在同行里出现率高。</p>
+      </div>
+
+      <div class="variant">
+        <div class="stage">
+          <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="变体四：几何山与日">
+            <path d="M8 78 L34 38 L48 58 L66 30 L92 78 Z" fill="currentColor"/>
+            <circle cx="74" cy="20" r="7" fill="#b4694a"/>
+          </svg>
+        </div>
+        <h4>04 几何山日</h4><div class="pat">geometric solid</div>
+        <p>实心几何山 + 一轮日，最像徽章。力量感强，但「半山雾」的轻，被实心块压住了。</p>
+      </div>
+
+      <div class="variant">
+        <div class="stage">
+          <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="变体五：雾线">
+            <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M14 34 V66"/><path d="M22 28 V72"/><path d="M30 22 V78"/><path d="M38 30 V70"/>
+              <path d="M46 18 V82"/><path d="M54 26 V74"/><path d="M62 20 V80"/><path d="M70 32 V68"/>
+              <path d="M78 26 V74"/><path d="M86 36 V64"/>
+            </g>
+          </svg>
+        </div>
+        <h4>05 雾线</h4><div class="pat">line system</div>
+        <p>十条竖线用长短做出雾的浓淡，像雨量图。气质最「天气」，但与茶的关联需要文案补。</p>
+      </div>
+
+      <div class="variant">
+        <div class="stage">
+          <svg width="96" height="96" viewBox="0 0 100 100" role="img" aria-label="变体六：环山">
+            <circle cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
+            <path d="M24 66 L42 42 L52 54 L66 32 L80 66" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="66" cy="32" r="4" fill="#b4694a"/>
+          </svg>
+        </div>
+        <h4>06 环山</h4><div class="pat">mixed composition</div>
+        <p>外圈是杯口，里面是山与日。混合构图最完整，但元素到三个，已经贴近「克制」的上限。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>选定与迭代</h2><span class="en">Phase 3 · Refinement</span></div>
+    <p class="lede">技能的迭代原则是「选定 2–3 个后做针对性调整，不要全部重生成」。本次从 6 个缩到 2 个（02 与 03），最终选 02，做了三处参数调整。</p>
+    <div class="grid2">
+      <div class="panel">
+        <h3>为什么选 02 单线山雾</h3>
+        <p>它同时说清三件事：山（三段折线）、雾（拉平的末端）、半（山峰只画到一半就收进雾里）。笔画只有两条线一个点，符合「极致简洁」；16px 下轮廓仍成立，符合「可缩放」。</p>
+      </div>
+      <div class="panel">
+        <h3>三处调整</h3>
+        <p>线宽 2.5 → 3px；雾线长度从 60 拉到 80；日点从 r=4 放到 r=5.5，并上移到山峰右上角，让「半山」的缺口更明显。未改动山的折线角度。</p>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>关于参考图：</strong>技能的展示图环节需要一张由 SVG 导出的 PNG 作为参考图（<span class="mono">banshanwu-logo-variant-02.png</span>，1024×1024，透明底）。这张参考图已导出——把上面「变体二：单线山雾」的 SVG 用无头浏览器渲染截图得到，即 <span class="mono">assets/examples/op7418-logo-generator-skill-logo-generator-ref.png</span>；它不是技能 <span class="mono">svg_to_png.py</span> 的产物（该脚本未运行）。提示词仍保留「reference image」的写法与一段 LOGO DEFINITION 作为无参考图时的兜底描述，这次出图实际上传了这张参考图。<br>
+      <img class="ref-shot" src="../assets/examples/op7418-logo-generator-skill-logo-generator-ref.png" alt="参考图：变体二单线山雾，1024×1024 透明底黑色单线，右上陶土色日点" width="1024" height="1024" loading="lazy">
+      <div class="img-cap">参考图 banshanwu-logo-variant-02.png · 1024×1024 透明底</div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>展示图提示词与生成结果</h2><span class="en">Phase 4 · Prompts &amp; Output</span></div>
+    <p class="lede">技能要求按产品类型与情绪推荐 4 种背景，并解释每种为什么合适。茶饮属于「生活方式 + 经典」，因此选纸本编辑、晨雾光域、瑞士扁平，再加一个磨砂穹顶用来做高端款。四条提示词均已出图，结果见各卡片右侧。</p>
+    <div class="note-box">
+      <strong>替代 / 手动执行（Phase 4）：</strong>技能指定的后端就是 Nano Banana（Gemini 图像 API），但执行环境没有 GEMINI_API_KEY，<span class="mono">generate_showcase.py</span> 未运行。4 张展示图改为在 Gemini 网页版的图片生成（Nano Banana，<span class="mono">gemini.google.com/image</span>）里手动完成：每张都先上传参考图，再把下方对应的提示词原样填入输入框（未改动），宽高比下拉选 1:1，发送后一条提示词出一张，用页面上的下载按钮取回全尺寸 JPEG。出图日期 2026-12-10。
+    </div>
+    <table class="style-table">
+      <thead><tr><th>背景</th><th>类型</th><th>为什么适合半山雾</th></tr></thead>
+      <tbody>
+        <tr><td>EDITORIAL PAPER 纸本编辑</td><td>浅色</td><td>纸张质感对应茶包与杯纸，人文气质对应「独立茶馆」</td></tr>
+        <tr><td>MORNING AURA 晨雾光域</td><td>浅色</td><td>暖象牙 + 低饱和薄雾，几乎就是「半山雾」四个字的画面</td></tr>
+        <tr><td>SWISS FLAT 瑞士扁平</td><td>浅色</td><td>纯色零效果，适合把墨绿与陶土色做成经典包装</td></tr>
+        <tr><td>FROSTED HORIZON 磨砂穹顶</td><td>深色</td><td>钛灰与雾化光晕，用于礼盒与高端线；深底自动改用白色 logo</td></tr>
+      </tbody>
+    </table>
+
+    <!-- prompt 1 -->
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="nm">01 纸本编辑</span><span class="en">EDITORIAL PAPER</span><span class="tag">浅底 · 黑色 logo</span></div>
+      <div class="prompt-body">
+<pre>Extract the core graphic from the reference image as a pure flat single-color vector structure, removing all decorations. Use high-contrast atmosphere background, delicate film grain noise, and rigorous micro-typography to create a cutting-edge, restrained, and highly digital order showcase effect.
+
+LOGO PROCESSING:
+- Strip background and outer frames
+- Extract core graphic only, preserve graphic details
+- Extremely flat: 100% solid color flat vector in pure black (#000000)
+- Sharp, clear edges
+- The logo MUST be rendered in pure black (#000000) to ensure maximum contrast with the background
+
+LOGO DEFINITION (reference image: banshanwu-logo-variant-02.png):
+A single monoline path rises from the lower left, folds into three overlapping mountain peaks, and flattens into a horizontal mist band; a small solid circle sits above the rightmost peak. Monoline, 3px stroke at 100px viewBox, no fill except the sun dot.
+
+BACKGROUND CONSTRUCTION:
+EDITORIAL PAPER (纸本编辑)
+Off-white, alabaster, or pearl white base (not pure white). High-grade watercolor or rough art paper texture suggesting physical paper tactile quality. Natural light diffuse reflection with slight warm gray vignette in corners. Humanistic, independent magazine aesthetic.
+
+TYPOGRAPHY AND LAYOUT:
+Use classic Swiss-style typography logic with extreme proportion contrast.
+
+- Main subject centered: Place the pure flat logo graphic at the absolute visual center with huge breathing space
+- Micro-typography: Remove any large, obtrusive titles. Use extremely small font size (6pt to 9pt) and clean sans-serif fonts (Inter, Helvetica, Geist) in corners or bottom center
+- Text content suggestions (strictly aligned):
+  Left corner: BANSHANWU
+  Right corner: v. 1.0.0 // 2026
+  Bottom center: BANSHANWU · CHINESE TEA
+
+CRITICAL: The logo graphic MUST be pure black (#000000), perfectly centered, extracted from the reference image, rendered as pure flat vector with sharp edges.</pre>
+        <div class="prompt-side">
+          <h4>生成结果</h4>
+          <img class="shot" src="../assets/examples/op7418-logo-generator-skill-logo-generator-1.jpg" alt="EDITORIAL PAPER 生成结果：米白纸底上的黑色单线山雾 logo" width="2048" height="2048" loading="lazy">
+          <div class="img-cap">EDITORIAL PAPER · Nano Banana 生成 · 2026-12-10 · 2048×2048</div>
+          <p>米白纸底带轻微颗粒，四角有轻微暖灰暗角；黑色单线山雾居中，留白过半，仍是独立杂志版权页的气质。左上 BANSHANWU、右上 v. 1.0.0 // 2026、底部居中 BANSHANWU · CHINESE TEA，三处微排版齐全。</p>
+          <h4>依据</h4>
+          <p>background_styles.md：EDITORIAL PAPER 适用于「Fashion/Lifestyle」与「Humanistic」品牌；脚本规定浅色背景用纯黑 logo。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- prompt 2 -->
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="nm">02 晨雾光域</span><span class="en">MORNING AURA</span><span class="tag">浅底 · 黑色 logo</span></div>
+      <div class="prompt-body">
+<pre>Extract the core graphic from the reference image as a pure flat single-color vector structure, removing all decorations. Use high-contrast atmosphere background, delicate film grain noise, and rigorous micro-typography to create a cutting-edge, restrained, and highly digital order showcase effect.
+
+LOGO PROCESSING:
+- Strip background and outer frames
+- Extract core graphic only, preserve graphic details
+- Extremely flat: 100% solid color flat vector in pure black (#000000)
+- Sharp, clear edges
+- The logo MUST be rendered in pure black (#000000) to ensure maximum contrast with the background
+
+LOGO DEFINITION (reference image: banshanwu-logo-variant-02.png):
+A single monoline path rises from the lower left, folds into three overlapping mountain peaks, and flattens into a horizontal mist band; a small solid circle sits above the rightmost peak. Monoline, 3px stroke at 100px viewBox, no fill except the sun dot.
+
+BACKGROUND CONSTRUCTION:
+MORNING AURA (晨雾光域)
+Warm ivory or extremely light cream color base. Soft noise blending into base like morning mist or dust, creating thin layer of atmospheric haze. Large area blurred low-saturation pastel colors (mint green, baby blue, dawn orange) dissolving into warm white. Warm, intelligent, pressure-free atmosphere.
+
+TYPOGRAPHY AND LAYOUT:
+Use classic Swiss-style typography logic with extreme proportion contrast.
+
+- Main subject centered: Place the pure flat logo graphic at the absolute visual center with huge breathing space
+- Micro-typography: Remove any large, obtrusive titles. Use extremely small font size (6pt to 9pt) and clean sans-serif fonts (Inter, Helvetica, Geist) in corners or bottom center
+- Text content suggestions (strictly aligned):
+  Left corner: BANSHANWU
+  Right corner: v. 1.0.0 // 2026
+  Bottom center: BANSHANWU · CHINESE TEA
+
+CRITICAL: The logo graphic MUST be pure black (#000000), perfectly centered, extracted from the reference image, rendered as pure flat vector with sharp edges.</pre>
+        <div class="prompt-side">
+          <h4>生成结果</h4>
+          <img class="shot" src="../assets/examples/op7418-logo-generator-skill-logo-generator-2.jpg" alt="MORNING AURA 生成结果：暖象牙薄雾底上的黑色单线山雾 logo" width="2048" height="2048" loading="lazy">
+          <div class="img-cap">MORNING AURA · Nano Banana 生成 · 2026-12-10 · 2048×2048</div>
+          <p>暖象牙底，薄荷绿、浅蓝与晨橙化成低饱和雾层，黑色 logo 悬在雾上，仍是「清晨半山腰的第一眼」，适合公众号头图与冷萃上市；三处微排版齐全。</p>
+          <h4>依据</h4>
+          <p>background_styles.md：MORNING AURA 适用于「AI softness / approachable」与「Warm/Approachable」情绪；低饱和、低对比。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- prompt 3 -->
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="nm">03 瑞士扁平</span><span class="en">SWISS FLAT</span><span class="tag">深色底 · 白色 logo</span></div>
+      <div class="prompt-body">
+<pre>Extract the core graphic from the reference image as a pure flat single-color vector structure, removing all decorations. Use high-contrast atmosphere background, delicate film grain noise, and rigorous micro-typography to create a cutting-edge, restrained, and highly digital order showcase effect.
+
+LOGO PROCESSING:
+- Strip background and outer frames
+- Extract core graphic only, preserve graphic details
+- Extremely flat: 100% solid color flat vector in pure white (#FFFFFF)
+- Sharp, clear edges
+- The logo MUST be rendered in pure white (#FFFFFF) to ensure maximum contrast with the background
+
+LOGO DEFINITION (reference image: banshanwu-logo-variant-02.png):
+A single monoline path rises from the lower left, folds into three overlapping mountain peaks, and flattens into a horizontal mist band; a small solid circle sits above the rightmost peak. Monoline, 3px stroke at 100px viewBox, no fill except the sun dot.
+
+BACKGROUND CONSTRUCTION:
+SWISS FLAT (瑞士扁平)
+100% pure solid color background - deep vintage green, rich burgundy, or classic navy. Absolutely no gradients, no noise, no effects. Pure graphic design with zero tricks. Just perfect color and form. Extreme confidence and timeless authority. Classic Swiss International Style with absolute flatness.
+
+TYPOGRAPHY AND LAYOUT:
+Use classic Swiss-style typography logic with extreme proportion contrast.
+
+- Main subject centered: Place the pure flat logo graphic at the absolute visual center with huge breathing space
+- Micro-typography: Remove any large, obtrusive titles. Use extremely small font size (6pt to 9pt) and clean sans-serif fonts (Inter, Helvetica, Geist) in corners or bottom center
+- Text content suggestions (strictly aligned):
+  Left corner: BANSHANWU
+  Right corner: v. 1.0.0 // 2026
+  Bottom center: BANSHANWU · CHINESE TEA
+
+CRITICAL: The logo graphic MUST be pure white (#FFFFFF), perfectly centered, extracted from the reference image, rendered as pure flat vector with sharp edges.</pre>
+        <div class="prompt-side">
+          <h4>生成结果</h4>
+          <img class="shot" src="../assets/examples/op7418-logo-generator-skill-logo-generator-3.jpg" alt="SWISS FLAT 生成结果：深墨绿纯色底上的白色单线山雾 logo" width="2048" height="2048" loading="lazy">
+          <div class="img-cap">SWISS FLAT · Nano Banana 生成 · 2026-12-10 · 2048×2048</div>
+          <p>整幅深墨绿纯色，没有渐变与噪点；白色 logo 居中（这张即按白色 logo 提示词出图），四角与底部只有极小的白字，三处齐全，仍是 1970 年代瑞士海报的气质。</p>
+          <h4>依据</h4>
+          <p>background_styles.md：SWISS FLAT 适用于「Classic/Timeless」与「Environmental/Classic」，高对比、极简。注意：generate_showcase.py 把 swiss_flat 归在 light_styles、会输出黑色 logo，但 background_styles.md 的 Implementation Notes 规定「dark backgrounds use white logos」；深墨绿属于深色底，本页按文档规则改用白色 logo。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- prompt 4 -->
+    <div class="prompt-card">
+      <div class="prompt-head"><span class="nm">04 磨砂穹顶</span><span class="en">FROSTED HORIZON</span><span class="tag">深底 · 白色 logo</span></div>
+      <div class="prompt-body">
+<pre>Extract the core graphic from the reference image as a pure flat single-color vector structure, removing all decorations. Use high-contrast atmosphere background, delicate film grain noise, and rigorous micro-typography to create a cutting-edge, restrained, and highly digital order showcase effect.
+
+LOGO PROCESSING:
+- Strip background and outer frames
+- Extract core graphic only, preserve graphic details
+- Extremely flat: 100% solid color flat vector in pure white (#FFFFFF)
+- Sharp, clear edges
+- The logo MUST be rendered in pure white (#FFFFFF) to ensure maximum contrast with the background
+
+LOGO DEFINITION (reference image: banshanwu-logo-variant-02.png):
+A single monoline path rises from the lower left, folds into three overlapping mountain peaks, and flattens into a horizontal mist band; a small solid circle sits above the rightmost peak. Monoline, 3px stroke at 100px viewBox, no fill except the sun dot.
+
+BACKGROUND CONSTRUCTION:
+FROSTED HORIZON (磨砂穹顶)
+Deep titanium gray or midnight slate gray base, not pure black. Organic film-like dust noise texture, resembling unpolished rough metal or stone surface. Large area but extremely low saturation cold-toned light halo (low-saturation gray-blue), edges completely dissolved like mist.
+
+TYPOGRAPHY AND LAYOUT:
+Use classic Swiss-style typography logic with extreme proportion contrast.
+
+- Main subject centered: Place the pure flat logo graphic at the absolute visual center with huge breathing space
+- Micro-typography: Remove any large, obtrusive titles. Use extremely small font size (6pt to 9pt) and clean sans-serif fonts (Inter, Helvetica, Geist) in corners or bottom center
+- Text content suggestions (strictly aligned):
+  Left corner: BANSHANWU
+  Right corner: v. 1.0.0 // 2026
+  Bottom center: BANSHANWU · CHINESE TEA
+
+CRITICAL: The logo graphic MUST be pure white (#FFFFFF), perfectly centered, extracted from the reference image, rendered as pure flat vector with sharp edges.</pre>
+        <div class="prompt-side">
+          <h4>生成结果</h4>
+          <img class="shot" src="../assets/examples/op7418-logo-generator-skill-logo-generator-4.jpg" alt="FROSTED HORIZON 生成结果：深钛灰底上的白色单线山雾 logo，带低饱和灰蓝光晕" width="2048" height="2048" loading="lazy">
+          <div class="img-cap">FROSTED HORIZON · Nano Banana 生成 · 2026-12-10 · 2048×2048</div>
+          <p>深钛灰底带未抛光金属般的尘噪，logo 后方一片低饱和灰蓝光晕，边缘像雾一样散掉；白色 logo 居中，三处微排版为浅色小字、齐全。适合高端礼盒、投资人与加盟提案。</p>
+          <h4>依据</h4>
+          <p>background_styles.md：FROSTED HORIZON 适用于「Premium products / design-focused brands」；脚本对深色背景强制使用纯白 logo。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <strong>四张的共性：</strong>logo 都由模型按参考图重绘，结构与「变体二」一致（三峰折线、拉平的雾线、水面横线、日点），四张之间彼此同构；但不是矢量原样合成——日点按提示词并入单色（参考图里是陶土色点），水面横线比参考图的 35% 透明度更实，线条比例与 SVG 有细微出入。左上 BANSHANWU、右上 v. 1.0.0 // 2026、底部居中 BANSHANWU · CHINESE TEA 三处微排版在四张中齐全。
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section>
+    <div class="sec-head"><span class="sec-no">05</span><h2>交付清单</h2><span class="en">Phase 5 · Delivery</span></div>
+    <div class="deliver">
+      <div><b>交互式展示页</b>6 个变体网格 + 悬停放大 + 设计理由，模板取自 assets/showcase_template.html。</div>
+      <div><b>SVG 文件</b>6 个可编辑矢量，统一 viewBox 0 0 100 100，颜色用 currentColor。</div>
+      <div><b>参考图 PNG</b>选定方案导出 1024×1024 透明底（无头浏览器渲染截图），上传 Gemini 网页版作参考图。</div>
+      <div><b>展示图</b>4 张 2048×2048 JPEG，分别对应纸本编辑、晨雾光域、瑞士扁平、磨砂穹顶。</div>
+    </div>
+    <div class="note-box">
+      <strong>仍未按技能执行的部分：</strong>执行环境没有 GEMINI_API_KEY，<span class="mono">scripts/svg_to_png.py</span> 与 <span class="mono">generate_showcase.py</span> 均未运行；参考图是无头浏览器从选定 SVG 渲染截图导出的，4 张展示图是在 Gemini 网页版（Nano Banana）里手动生成的——两者都是替代步骤，不是技能脚本的产物。
+    </div>
+  </section>
+
+  <footer>
+    <span>半山雾 BANSHANWU · Logo 与展示图提案 v1.0 · 2026.12</span>
+    <span>依据 op7418/logo-generator-skill@logo-generator 的五阶段流程与提示词模板编写</span>
+  </footer>
+</div>
+</body>
+</html>
+

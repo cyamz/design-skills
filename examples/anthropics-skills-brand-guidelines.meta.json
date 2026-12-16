@@ -1,0 +1,13 @@
+{
+  "medium": "html",
+  "brief": "为城市独立书店「纸间」写一份可直接交给设计师和店员的品牌视觉规范：品牌安静、有纸感、不文艺腔；需要色板、字体层级、标识用法和至少四类落地应用（店招、书签、会员卡、公众号头图），并给出可执行的禁用清单。",
+  "basis": [
+    "色板沿用 SKILL.md「Main Colors / Accent Colors」的角色结构：4 个中性色（Dark #141413、Light #FAF9F5、Mid Gray #B0AEA5、Light Gray #E8E6DC）加橙/蓝/绿 3 个强调色，页面 02 节逐个标出用途与面积配比。",
+    "字体层级执行 SKILL.md 的「Applies Poppins font to headings (24pt and larger)」：≥24pt 的标题用 Poppins，正文用 Lora，并按「Automatically falls back to Arial/Georgia」写出两套回退栈。",
+    "强调色按橙→蓝→绿轮换、同一组图形不混用，直接来自「Non-text shapes use accent colors / Cycles through orange, blue, and green accents」。",
+    "深底用纸色字、浅底用墨色字，并标注对比度数值，对应「Smart color selection based on background to preserve readability and visual hierarchy」。",
+    "每个色值同时给出 HEX 与 RGB，对应「Uses RGB color values for precise brand matching」。"
+  ],
+  "notes": "技能原文是 Anthropic 官方品牌规范，色值绑定 Anthropic；为不把 Anthropic 品牌色直接套给书店，本页保留其角色结构、面积规则、轮换规则与字体阈值，色值按纸间的纸/墨/书脊布气质重定，并在 02 节写明迁移关系与技能原色值。Poppins/Lora 不是系统字体且页面禁止外链字体，因此只在 font-family 中声明并让浏览器回退 Arial/Georgia；中文另补苹方/微软雅黑与宋体/思源宋体回退。标识、留白、禁用清单与应用样机是品牌规范应有的延伸，技能本身只覆盖色彩与字体，这部分按需求补齐。仓库中该技能目录只有 SKILL.md 与 LICENSE.txt，没有 logo 生成脚本，所以标识是手工绘制的示意 SVG，不是脚本产物。",
+  "limits": "技能原文是 Anthropic 自家的品牌规范；案例保留它的角色结构与规则，色值按「纸间」重定，没有套用 Anthropic 的色值。"
+}
