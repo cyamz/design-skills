@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-17T01:08:04.599Z",
+  "skills": {
+    "anthropics-skills-frontend-design": {
+      "href": "skills/anthropics-skills-frontend-design/index.html",
+      "templatesHref": null,
+      "archetype": "taste_filter",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "把「AI 模板味」逐条点名成黑名单，逼每个选择来自主题本身",
+      "updatedAt": "2026-12-17"
+    },
+    "leonxlnx-taste-skill-high-end-visual-design": {
+      "href": "skills/leonxlnx-taste-skill-high-end-visual-design/index.html",
+      "templatesHref": null,
+      "archetype": "taste_filter",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "五类廉价默认逐条封死，按固定工序产出一眼很贵的页面",
+      "updatedAt": "2026-12-17"
+    }
+  }
+}

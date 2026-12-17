@@ -3,6 +3,8 @@ window.Atlas = window.Atlas || {};
 window.Atlas.render = (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const slugId = (slug) => slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  // 已做成 PaintSkills 独立页的技能走真实页面，其余仍是站内锚点（混合渐进路由）
+  const skillHref = (s) => (s.paintPage ? s.paintPage.href : `#${s.group}/${s.id}`);
   const pad = (n) => String(n).padStart(2, '0');
   const TIER = { core: '核心', recommended: '推荐', longtail: '长尾' };
   const copyIcon =
@@ -52,7 +54,7 @@ window.Atlas.render = (function () {
       const t = tiers(g);
       const open = active.gid === g.id;
       const item = (s) =>
-        `<li><a class="sl${active.sid === s.id ? ' active' : ''}" href="#${g.id}/${s.id}"><b>${esc(s.name)}</b><em>${esc(s.installsText)}</em></a></li>`;
+        `<li><a class="sl${active.sid === s.id ? ' active' : ''}" href="${skillHref(s)}"><b>${esc(s.name)}</b><em>${esc(s.installsText)}</em></a></li>`;
       return `<li class="sg${open ? ' open' : ''}" data-g="${g.id}">
         <div class="sg-row">
           <a class="sg-head${active.gid === g.id && !active.sid ? ' active' : ''}" href="#${g.id}"><i>${pad(g.index)}</i><span>${esc(g.title)}</span></a>
@@ -115,7 +117,7 @@ window.Atlas.render = (function () {
   function playlist(p) {
     return `<article class="playlist">
       <h3>${esc(p.title)}</h3><p class="scene">${esc(p.scene)}</p>
-      <ol>${p.steps.map((s, i) => `<li><i>${pad(i + 1)}</i><div><a href="#${byId.get(s.id) ? byId.get(s.id).group : ''}/${s.id}"><b>${esc(s.name)}</b></a><span>${esc(s.note)}</span></div></li>`).join('')}</ol>
+      <ol>${p.steps.map((s, i) => { const t = byId.get(s.id); return `<li><i>${pad(i + 1)}</i><div><a href="${t ? skillHref(t) : `#/${s.id}`}"><b>${esc(s.name)}</b></a><span>${esc(s.note)}</span></div></li>`; }).join('')}</ol>
       <button class="copy" data-copy="${esc(p.steps.map((s) => byId.get(s.id)?.install || '').filter(Boolean).join('\n'))}">${copyIcon}复制全部安装命令</button>
     </article>`;
   }
@@ -158,13 +160,22 @@ window.Atlas.render = (function () {
     const t = tiers(g);
     const row = (s) => {
       const ex = s.example;
+      const paint = s.paintPage;
+      // PaintSkills 独立页的次要链接：独立锚点放在 .srow-main 之外（同 .srow-gh 的做法），
+      // 不被整行主链接的点击区域吞掉；没有可放链接时整个容器不渲染
+      const paintLinks = [];
+      if (paint) {
+        if (paint.caseCount > 0) paintLinks.push(`<a href="${esc(paint.href)}#tab=case">直看实战 →</a>`);
+        if (paint.templatesHref) paintLinks.push(`<a href="${esc(paint.templatesHref)}">模板图鉴 (${paint.presetCount}) →</a>`);
+      }
       return `<li class="srow ${s.tier}" id="${s.id}">
         ${s.gh ? `<a class="srow-gh" href="${esc(s.gh)}" target="_blank" rel="noopener" title="在 GitHub 打开 ${esc(s.owner)} 仓库">GitHub ↗</a>` : ''}
-        <a class="srow-main" href="#${g.id}/${s.id}">
-          <div class="srow-top"><b>${esc(s.name)}</b><span class="installs">${esc(s.installsText)}</span><span class="badge tier-${s.tier}">${TIER[s.tier]}</span>${(s.labels || []).map((l) => `<span class="badge label">${esc(l)}</span>`).join('')}</div>
+        <a class="srow-main" href="${skillHref(s)}">
+          <div class="srow-top"><b>${esc(s.name)}</b><span class="installs">${esc(s.installsText)}</span><span class="badge tier-${s.tier}">${TIER[s.tier]}</span>${paint ? `<span class="badge" title="有 PaintSkills 独立交互说明书">交互说明书</span>` : ''}${(s.labels || []).map((l) => `<span class="badge label">${esc(l)}</span>`).join('')}</div>
           <p class="lead">${esc((s.guide && s.guide.lead) || s.summary)}</p>
           ${ex ? `<span class="ex-tag">真实案例 · ${ex.medium === 'image' ? '图像' : ex.medium === 'html' ? '可交互页面' : ex.medium}${ex.limits ? '（有未执行或替代的步骤）' : ''}</span>` : s.tier === 'recommended' ? `<span class="ex-tag muted">${s.doc ? '未实跑 · 含原文要点' : '未实跑 · 原文不可得'}</span>` : ''}
         </a>
+        ${paintLinks.length ? `<span class="srow-paint${s.gh ? ' with-gh' : ''}">${paintLinks.join('')}</span>` : ''}
       </li>`;
     };
     return `<article class="group-page" style="--accent:${esc(g.accent)}">
@@ -229,7 +240,7 @@ window.Atlas.render = (function () {
       </section>
 
       ${(s.related.length || s.forks.length) ? `<section class="s-section two-col">
-        <div><h2>相关技能</h2><ul class="when">${s.related.map((r) => { const id = slugId(r); const t = byId.get(id); return t ? `<li><a href="#${t.group}/${t.id}">${esc(t.name)}</a></li>` : `<li>${esc(r)}</li>`; }).join('') || '<li class="muted">无</li>'}</ul></div>
+        <div><h2>相关技能</h2><ul class="when">${s.related.map((r) => { const id = slugId(r); const t = byId.get(id); return t ? `<li><a href="${skillHref(t)}">${esc(t.name)}</a></li>` : `<li>${esc(r)}</li>`; }).join('') || '<li class="muted">无</li>'}</ul></div>
         <div><h2>同仓 / 同名 fork</h2><ul class="when">${s.forks.map((f) => `<li class="mono-li">${esc(f)}</li>`).join('') || '<li class="muted">无</li>'}</ul></div>
       </section>` : ''}
 

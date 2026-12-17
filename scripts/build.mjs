@@ -113,6 +113,12 @@ const seen = new Map();
 const skills = [];
 const counts = { core: 0, recommended: 0, longtail: 0 };
 
+// PaintSkills 独立页清单（引擎 build-batch 产出，键是 design 站的规范 id）；
+// 文件不存在时按 { skills: {} } 处理，不报错——没接入任何独立页也能正常构建。
+const paintManifestFile = join(root, 'data', 'paintskills-manifest.json');
+const paintManifest = existsSync(paintManifestFile) ? readOpt(paintManifestFile) : null;
+const paintSkills = (paintManifest && paintManifest.skills) || {};
+
 for (const f of files) {
   if (f.startsWith('00-')) continue;
   const data = readJson(f);
@@ -153,10 +159,25 @@ for (const f of files) {
       source: f,
       ...attachments(id, s.tier)
     };
+    // 已做成 PaintSkills 独立页的技能：带上跳转信息，前端据此把链接换成真实页面
+    if (paintSkills[id]) {
+      const p = paintSkills[id];
+      item.paintPage = {
+        href: p.href,
+        templatesHref: p.templatesHref || null,
+        archetype: p.archetype || null,
+        caseCount: p.caseCount || 0,
+        presetCount: p.presetCount || 0
+      };
+    }
     skills.push(item);
     counts[s.tier] = (counts[s.tier] || 0) + 1;
   }
 }
+
+// manifest 里有、但 id 不在站内技能表里的条目：跳过并提示（多半是技能改名或已下架）
+const paintOrphans = Object.keys(paintSkills).filter((k) => !seen.has(k));
+if (paintOrphans.length) console.log(`PaintSkills 清单里有 ${paintOrphans.length} 个 id 不在站内技能表，已跳过：${paintOrphans.join('、')}`);
 
 // 推荐组合里的技能引用校验
 const bySlug = new Map(skills.map((s) => [s.slug, s]));
@@ -192,6 +213,8 @@ if (errors.length) {
 }
 console.log(`已生成 ${outFile}（${(readFileSync(outFile).length / 1024 / 1024).toFixed(1)} MB）`);
 console.log(`技能 ${out.stats.total} 个：核心 ${counts.core} / 推荐 ${counts.recommended} / 长尾 ${counts.longtail}；分组 ${groups.length}；推荐组合 ${playlists.length}`);
+const paintCore = skills.filter((s) => s.tier === 'core' && s.paintPage).length;
+console.log(`已接入 PaintSkills 独立页：${paintCore} / ${counts.core} 核心`);
 // 没有原文的核心/推荐技能：说明原因，构建输出里看得见
 const noDoc = skills.filter((s) => s.tier !== 'longtail' && !s.doc);
 console.log(`SKILL.md 原文：${skills.filter((s) => s.doc).length} 个${noDoc.length ? `（另有 ${noDoc.length} 个在 skills.sh 上没有正文：${noDoc.map((s) => `${s.id}（${s.docMissing ? s.docMissing.status : '未抓到'}）`).join('、')}）` : ''}；中文导读：${skills.filter((s) => s.guide).length} 个；真实案例：${withExample}/${coreSkills.length}`);
