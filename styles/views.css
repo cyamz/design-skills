@@ -98,6 +98,19 @@
 .pager a { text-decoration: none; color: var(--ink-2); }
 .pager a:hover { color: var(--ink); text-decoration: underline; }
 
+/* ---------- PaintSkills 说明书（嵌入视图） ---------- */
+/* 有交互说明书的技能不整页跳走：在详情页的位置嵌入独立页。独立页按整页宽度设计，这里让它铺满主栏 */
+.paint-page { min-width: 0; }
+.paint-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-3); font-size: 13px; color: var(--ink-2); }
+.paint-note { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-right: auto; }
+.paint-note a { text-decoration: none; color: var(--ink-2); padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.paint-note a:hover, .paint-note a.on { color: var(--ink); border-bottom-color: var(--accent); }
+.paint-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.paint-actions .copy { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
+.paint-actions .copy:hover { color: var(--ink); }
+.paint-host { border: 1px solid var(--line-strong); background: #fff; max-width: 100%; overflow-x: clip; }
+.paint-frame { display: block; width: 100%; height: 640px; border: 0; background: var(--paper); }
+
 /* ---------- 真实案例 ---------- */
 .ex { display: grid; gap: var(--s-5); }
 .ex-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-7); }

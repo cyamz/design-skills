@@ -3,8 +3,8 @@ window.Atlas = window.Atlas || {};
 window.Atlas.render = (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const slugId = (slug) => slug.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  // 已做成 PaintSkills 独立页的技能走真实页面，其余仍是站内锚点（混合渐进路由）
-  const skillHref = (s) => (s.paintPage ? s.paintPage.href : `#${s.group}/${s.id}`);
+  // 技能链接一律是站内地址：有 PaintSkills 独立页的技能由路由在详情页的位置嵌入说明书（不整页跳走）
+  const skillHref = (s) => `#${s.group}/${s.id}`;
   const pad = (n) => String(n).padStart(2, '0');
   const TIER = { core: '核心', recommended: '推荐', longtail: '长尾' };
   const copyIcon =
@@ -165,12 +165,12 @@ window.Atlas.render = (function () {
       // 不被整行主链接的点击区域吞掉；没有可放链接时整个容器不渲染
       const paintLinks = [];
       if (paint) {
-        if (paint.caseCount > 0) paintLinks.push(`<a href="${esc(paint.href)}#tab=case">直看实战 →</a>`);
-        if (paint.templatesHref) paintLinks.push(`<a href="${esc(paint.templatesHref)}">模板图鉴 (${paint.presetCount}) →</a>`);
+        if (paint.caseCount > 0) paintLinks.push(`<a href="${skillHref(s)}" data-skill-tab="case">直看实战 →</a>`);
+        if (paint.templatesHref) paintLinks.push(`<a href="${skillHref(s)}" data-skill-tab="presets">模板图鉴 (${paint.presetCount}) →</a>`);
       }
       return `<li class="srow ${s.tier}" id="${s.id}">
         ${s.gh ? `<a class="srow-gh" href="${esc(s.gh)}" target="_blank" rel="noopener" title="在 GitHub 打开 ${esc(s.owner)} 仓库">GitHub ↗</a>` : ''}
-        <a class="srow-main" href="${skillHref(s)}">
+        <a class="srow-main" href="${skillHref(s)}" data-skill="${esc(s.id)}">
           <div class="srow-top"><b>${esc(s.name)}</b><span class="installs">${esc(s.installsText)}</span><span class="badge tier-${s.tier}">${TIER[s.tier]}</span>${paint ? `<span class="badge" title="有 PaintSkills 独立交互说明书">交互说明书</span>` : ''}${(s.labels || []).map((l) => `<span class="badge label">${esc(l)}</span>`).join('')}</div>
           <p class="lead">${esc((s.guide && s.guide.lead) || s.summary)}</p>
           ${ex ? `<span class="ex-tag">真实案例 · ${ex.medium === 'image' ? '图像' : ex.medium === 'html' ? '可交互页面' : ex.medium}${ex.limits ? '（有未执行或替代的步骤）' : ''}</span>` : s.tier === 'recommended' ? `<span class="ex-tag muted">${s.doc ? '未实跑 · 含原文要点' : '未实跑 · 原文不可得'}</span>` : ''}
@@ -193,6 +193,21 @@ window.Atlas.render = (function () {
       ${t.rec.length ? `<h2 class="sub">推荐技能 <span>完整介绍与原文要点，未实跑</span></h2><ol class="skill-rows">${t.rec.map(row).join('')}</ol>` : ''}
       ${t.lt.length ? `<details class="longtail" id="longtail"${r.longtail ? ' open' : ''}><summary>长尾技能 ${t.lt.length} 个 · 安装量 &lt; 1K</summary>
         <table><tbody>${t.lt.map((s) => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a><br><span class="lt-slug">${esc(s.slug)}</span>${s.gh ? ` <a class="lt-gh" href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}</td><td class="n">${esc(s.installsText)}</td><td>${esc(s.summary)}</td></tr>`).join('')}</tbody></table></details>` : ''}
+    </article>`;
+  }
+
+  /* ---------- PaintSkills 说明书（嵌入视图） ---------- */
+  /* 有独立页的技能不整页跳走：在详情页的位置嵌入它的 PaintSkills 交互说明书，
+     侧栏、搜索、地址都留在站内。独立页自己的「返回」按钮由路由改成回分组页。 */
+  function paintShell(s, tab) {
+    const g = groupById.get(s.group);
+    return `<article class="paint-page" style="--accent:${esc(g.accent)}" data-paint-skill="${esc(s.id)}">
+      <nav class="crumb" aria-label="位置"><a href="#">首页</a><span>/</span><a href="#${g.id}">${esc(g.title)}</a><span>/</span><span>${esc(s.name)}</span></nav>
+      <div class="paint-tools">
+        <span class="paint-note">交互说明书 · <a href="${skillHref(s)}" data-skill-tab="overview">概览</a><a href="${skillHref(s)}" data-skill-tab="flow">怎么运转</a><a href="${skillHref(s)}" data-skill-tab="rules">规则清单</a>${s.paintPage.caseCount > 0 ? `<a href="${skillHref(s)}" data-skill-tab="case">实战</a>` : ''}${s.paintPage.templatesHref ? `<a href="${skillHref(s)}" data-skill-tab="presets">模板图鉴</a>` : ''}</span>
+        <span class="paint-actions"><a href="${esc(s.url)}" target="_blank" rel="noopener">skills.sh 页面 ↗</a>${s.gh ? ` <a href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub 仓库 ↗</a>` : ''}<button class="copy" data-copy="${esc(s.install)}">${copyIcon}复制安装命令</button></span>
+      </div>
+      <div class="paint-host" data-paint-host></div>
     </article>`;
   }
 
@@ -304,5 +319,5 @@ window.Atlas.render = (function () {
     return /<html[^>]*>/i.test(html) ? html.replace(/<html[^>]*>/i, (m) => m + `<head>${base}</head>`) : base + html;
   }
 
-  return { setData, sidebar, home, group, skill, esc, slugId, byId, groupById, textOf, withBase };
+  return { setData, sidebar, home, group, skill, paintShell, esc, slugId, byId, groupById, textOf, withBase };
 })();

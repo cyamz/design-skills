@@ -27,7 +27,7 @@ window.Atlas.search = (function () {
     if (!q.trim()) { panel.hidden = true; panel.innerHTML = ''; count.textContent = ''; return; }
     const shown = list.slice(0, 40);
     panel.innerHTML = `<p class="sr-head">${list.length} 个结果${list.length > shown.length ? `，显示前 ${shown.length} 个` : ''}</p>` +
-      (shown.length ? shown.map((s) => `<a class="sr-item" href="${s.paintPage ? s.paintPage.href : `#${s.group}/${s.id}`}"><span class="sr-name">${R.esc(s.name)}</span><span class="sr-grp">${R.esc(s.groupTitle)}</span><em>${R.esc(s.installsText)}</em><span class="sr-sum">${R.esc(s.summary)}</span></a>`).join('')
+      (shown.length ? shown.map((s) => `<a class="sr-item" href="#${s.group}/${s.id}"><span class="sr-name">${R.esc(s.name)}</span><span class="sr-grp">${R.esc(s.groupTitle)}</span><em>${R.esc(s.installsText)}</em><span class="sr-sum">${R.esc(s.summary)}</span></a>`).join('')
         : '<p class="sr-empty">没有匹配的技能</p>');
     panel.hidden = false;
     count.textContent = `${list.length} 个结果`;
@@ -46,10 +46,8 @@ window.Atlas.search = (function () {
       if (e.key === 'Enter') {
         const first = panel.querySelector('.sr-item');
         if (first) {
-          const href = first.getAttribute('href');
-          // 独立页是真实地址，必须整页跳转；站内技能仍是改 hash 的软路由
-          if (href.startsWith('#')) location.hash = href.slice(1);
-          else location.href = href;
+          // 技能地址一律是站内锚点（有说明书的技能由路由嵌入独立页）
+          location.hash = first.getAttribute('href').slice(1);
           input.value = ''; hide(); input.blur();
         }
       }
