@@ -164,7 +164,8 @@ window.Atlas.router = (function () {
     if (!doc.getElementById('atlas-embed-css')) {
       const css = doc.createElement('style');
       css.id = 'atlas-embed-css';
-      css.textContent = '.app-header{position:static}.header-top{display:none}.workspace{max-width:none;padding:14px 4px 24px}body{min-height:0}';
+      // 留白比独立页默认的 20px 略收（主栏宽度有限），但不能贴边：内容区自身的左右留白就是页面唯一的边距
+      css.textContent = '.app-header{position:static}.header-top{display:none}.workspace{max-width:none;padding:14px 18px 28px}body{min-height:0}';
       doc.head.appendChild(css);
       // 回报脚本：用 <script src> 引站点自己的 app/paint-embed.js（同源；fetch 在 file:// 下会被拦，script 标签两种打开方式都可用）
       const run = doc.createElement('script');
