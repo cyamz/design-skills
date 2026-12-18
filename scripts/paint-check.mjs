@@ -12,8 +12,9 @@ import { launch } from './paint-cdp-lib.mjs';
 const SITE = resolve(import.meta.dirname, '..');
 const SHOTS = process.argv[2] || 'E:/my/paintskills-upgrade-plan/.sdd/staging/t4.2-shots';
 mkdirSync(SHOTS, { recursive: true });
-// 站点里已接入说明书的技能数：T4.2 的 2 个 + W5 的 28 个 = 30；再接入技能时同步更新
-const EXPECTED_PAINT_PAGES = 2;
+// 站点里已接入说明书的技能数：T4.2 的 2 个 + 已通过自动验收的 W5 技能；再接入技能时同步更新
+// （W5 全部完成后是 30 = 2 + 28）
+const EXPECTED_PAINT_PAGES = 14;
 
 const results = [];
 const report = (n, name, ok, detail) => {
