@@ -1735,7 +1735,7 @@ a.cs-chip:hover { background: var(--cs-light); border-color: var(--cs-light); co
         <button class="main-tab" id="tabbtn-flow" data-tab="tab-flow" role="tab" aria-selected="false" aria-controls="tab-flow" tabindex="-1" title="交互流转：一步步看它如何处理你的请求">② 怎么运转</button>
         <button class="main-tab" id="tabbtn-rules" data-tab="tab-rules" role="tab" aria-selected="false" aria-controls="tab-rules" tabindex="-1" title="全量规则：它遵守的所有规则，可搜索">③ 规则清单</button>
         <button class="main-tab" id="tabbtn-presets" data-tab="tab-presets" role="tab" aria-selected="false" aria-controls="tab-presets" tabindex="-1" title="模板图鉴：该 Skill 内置的模板与选项一览" hidden>模板图鉴 <span class="tab-count" id="tabPresetsCount"></span></button>
-        <button class="main-tab" id="tabbtn-case" data-tab="tab-case" role="tab" aria-selected="false" aria-controls="tab-case" tabindex="-1" title="实战表现：真实跑一次的例子和前后对比">④ 实际效果 <span class="tab-count" id="tabCaseCount"></span></button>
+        <button class="main-tab" id="tabbtn-case" data-tab="tab-case" role="tab" aria-selected="false" aria-controls="tab-case" tabindex="-1" title="实战表现：真实跑一次的例子">④ 实际效果 <span class="tab-count" id="tabCaseCount"></span></button>
         <button class="main-tab" id="tabbtn-disclosure" data-tab="tab-disclosure" role="tab" aria-selected="false" aria-controls="tab-disclosure" tabindex="-1" title="透明交代：哪些是模拟的、哪些省略了、文件和阅读量构成">⑤ 哪些没验证</button>
       </nav>
     </div>
@@ -2688,7 +2688,7 @@ function createFlowAnimator({ getSvg, getNodeCenter, getRejectPos, getSpeedMs })
           '<img class="cs-img" src="' + esc(u) + '" alt="' + esc(c.title || "生成结果") + " " + (i + 1) + '" loading="lazy"></button>' +
           (caps[i] ? '<details class="cs-details"><summary>第 ' + (i + 1) + ' 张的提示词原文</summary><pre class="cs-code">' + esc(caps[i]) + "</pre></details>" : "") +
         "</figure>";
-      }).join("") + "</div>" + pbdBlock(c) + downloads(a);
+      }).join("") + "</div>" + downloads(a);
     }
 
     function svgStage(a) {
@@ -4317,6 +4317,78 @@ function createFlowAnimator({ getSvg, getNodeCenter, getRejectPos, getSpeedMs })
 
 
 /* ==========================================================================
+   PaintSkills Live-Case Status — the "实际效果模块状态" disclosure line
+   --------------------------------------------------------------------------
+   The host app (Tab 5) used to hard-code "展示完整前后对比" for every attached
+   live-case, and the first-screen card "查看完整实战与对比 →" for every case. Most
+   imported cases (import-design) carry no skill-less baseline, so those sentences
+   described material the page does not show. The pure functions here look at the case
+   data and word both accordingly.
+
+   Classic script (no ES module) so a page opens from file://; the builder
+   inlines it with the other renderer modules (see src/builder.mjs MODULES).
+   Registers
+     window.PaintLiveCaseStatus = {
+       statusSentence(liveCase),  // the Tab 5 "实际效果模块状态" line
+       hasComparison(liveCase),   // does ANY case in the file carry comparison material
+       caseHasComparison(c),      // the same judgement for ONE case object
+       caseButtonLabel(c),        // the first-screen "查看完整实战…" button text
+     }
+   Pure data in, string out; nothing here touches a DOM.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  // A before/after curtain needs real material: a case that carries a baseline,
+  // or whose declared kind is itself a comparison / multi-variant layout. The
+  // v1.0 subtabs pair is the same thing pre-normalisation (normalizeCases turns
+  // it into one before_after case), so it counts too.
+  function hasComparison(liveCase) {
+    var lc = liveCase && typeof liveCase === "object" ? liveCase : {};
+    var cases = Array.isArray(lc.cases) ? lc.cases : [];
+    for (var i = 0; i < cases.length; i++) {
+      var c = cases[i];
+      if (!c || typeof c !== "object") continue;
+      if (c.baseline) return true;
+      if (c.kind === "before_after" || c.kind === "multi_variant") return true;
+    }
+    var sub = lc.subtabs;
+    if (sub && typeof sub === "object" && sub.before && sub.after) return true;
+    return false;
+  }
+
+  function statusSentence(liveCase) {
+    if (!liveCase || typeof liveCase !== "object") {
+      return "本次为默认省 Token 编译，未挂载实战包；需要时可追加 --case 重新编译。";
+    }
+    return hasComparison(liveCase)
+      ? "本次编译已显式挂载 live-case.json，展示完整前后对比与 Shadow DOM 隔离渲染。"
+      : "本次编译已显式挂载 live-case.json，展示真实案例与 Shadow DOM 隔离渲染。";
+  }
+
+  // The per-case form of the same judgement: what one case object carries.
+  function caseHasComparison(c) {
+    if (!c || typeof c !== "object") return false;
+    if (c.baseline) return true;
+    return c.kind === "before_after" || c.kind === "multi_variant";
+  }
+
+  // The first-screen card's main button: only a case with real comparison
+  // material may promise 对比 on it.
+  function caseButtonLabel(c) {
+    return caseHasComparison(c) ? "查看完整实战与对比 →" : "查看完整实战 →";
+  }
+
+  window.PaintLiveCaseStatus = {
+    statusSentence: statusSentence,
+    hasComparison: hasComparison,
+    caseHasComparison: caseHasComparison,
+    caseButtonLabel: caseButtonLabel,
+  };
+})();
+
+
+/* ==========================================================================
    PaintSkills Generic Runtime — 100% Data-Driven Renderer
    ========================================================================== */
 (function initPaintSkillsApp() {
@@ -4760,6 +4832,29 @@ function createFlowAnimator({ getSvg, getNodeCenter, getRejectPos, getSpeedMs })
       if (Array.isArray(list)) return list.length;
     }
     return realCaseList().length;
+  }
+
+  // The case an id points at, looked up the way the stage lists cases: through the stage's
+  // normaliser first (a v1.0 subtabs pair only exists as a case after normalisation), then the
+  // raw cases[] when the stage module is absent. Null when nothing matches.
+  function caseById(liveCase, id) {
+    if (!liveCase || typeof liveCase !== "object" || !id) return null;
+    const stage = window.PaintCaseStage;
+    if (stage && typeof stage.normalizeCases === "function") {
+      const list = stage.normalizeCases(liveCase);
+      const hit = Array.isArray(list) ? list.find((c) => c && c.id === id) : null;
+      if (hit) return hit;
+    }
+    return (Array.isArray(liveCase.cases) ? liveCase.cases : []).find((c) => c && c.id === id) || null;
+  }
+
+  // The Tab 5 "实际效果模块状态" sentence: the status module's when it is loaded; otherwise a
+  // fallback that still tells the truth about whether a case is attached.
+  function statusSentenceFor(statusModule, liveCase) {
+    if (statusModule && typeof statusModule.statusSentence === "function") return statusModule.statusSentence(liveCase);
+    return liveCase
+      ? "本次编译已显式挂载 live-case.json；展示内容见「④ 实际效果」页签。"
+      : "本次为默认省 Token 编译，未挂载实战包；需要时可追加 --case 重新编译。";
   }
 
   function hydrateHeader() {
@@ -5374,6 +5469,14 @@ function createFlowAnimator({ getSvg, getNodeCenter, getRejectPos, getSpeedMs })
       const thumb = safePic(hero.thumb);
       const metric = norm(hero.metric_highlight);
       const summary = norm(hero.summary);
+      // Same per-case rule as the Tab 5 line (module fn): only the case the card opens
+      // may promise 对比, and only when it really carries comparison material. The card opens
+      // the case as the stage lists it, so the lookup goes through the stage's normaliser too.
+      const heroCase = caseById(liveCase, caseId);
+      // Without the status module the card still must not promise a comparison it may not have.
+      const goLabel = window.PaintLiveCaseStatus?.caseButtonLabel
+        ? window.PaintLiveCaseStatus.caseButtonLabel(heroCase)
+        : "查看完整实战 →";
       return `
         <div class="card hv-card">
           <div class="hv-thumb${thumb ? "" : " is-blank"}">
@@ -5385,7 +5488,7 @@ function createFlowAnimator({ getSvg, getNodeCenter, getRejectPos, getSpeedMs })
             <span class="hv-kicker">效果一瞥</span>
             ${metric ? `<strong class="hv-metric">${esc(metric)}</strong>` : ""}
             ${summary ? `<p class="hv-summary">${esc(summary)}</p>` : ""}
-            <button class="btn btn-primary" type="button" data-go-tab="case" data-go-case="${esc(caseId)}">查看完整实战与对比 →</button>
+            <button class="btn btn-primary" type="button" data-go-tab="case" data-go-case="${esc(caseId)}">${goLabel}</button>
           </div>
         </div>`;
     }
@@ -6218,7 +6321,7 @@ function createFlowAnimator({ getSvg, getNodeCenter, getRejectPos, getSpeedMs })
       list.push(`<li><strong>没有单独演示的分支 · ${annotate(o.item)}：</strong>完整说明已收录于 ${annotate(o.where_documented)}。</li>`);
     });
     list.push(
-      `<li><strong>实际效果模块状态：</strong>${LIVE_CASE ? "本次编译已显式挂载 live-case.json，展示完整前后对比与 Shadow DOM 隔离渲染。" : "本次为默认省 Token 编译，未挂载实战包；需要时可追加 --case 重新编译。"}</li>`
+      `<li><strong>实际效果模块状态：</strong>${statusSentenceFor(window.PaintLiveCaseStatus, LIVE_CASE)}</li>`
     );
     if (disc.imported_from) {
       list.push(
@@ -6441,6 +6544,7 @@ function createFlowAnimator({ getSvg, getNodeCenter, getRejectPos, getSpeedMs })
   // own address parsing and URL lock instead of re-implementing them.
   window.PaintSkillsHost = Object.freeze({
     parseHash, safeUrl, safePic, ruleLevel, ruleRank, levelCount, verdictCells, verdictHtml, heroHtml, preflightHtml, suiteNavHtml,
+    statusSentenceFor,
     boundaryHtml, relatedModel, relatedHtml, ruleItems, filterRules, ruleFilter, ruleCardHtml, createTabRouter,
     TAB_IDS: Object.freeze([...TAB_IDS]), THEMES: Object.freeze([...THEMES]),
     ARCHETYPE: Object.freeze({ ...ARCHETYPE }), CATEGORY: Object.freeze({ ...CATEGORY }),

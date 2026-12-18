@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-18T15:31:26.913Z",
+  "generated_at": "2026-12-18T16:15:09.881Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -90,6 +90,16 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "把纸面争论换成可以点、可以看的临时原型，答案留下原型扔掉",
+      "updatedAt": "2026-12-18"
+    },
+    "nextlevelbuilder-ui-ux-pro-max-skill-ui-ux-pro-max": {
+      "href": "skills/nextlevelbuilder-ui-ux-pro-max-skill-ui-ux-pro-max/index.html",
+      "templatesHref": "skills/nextlevelbuilder-ui-ux-pro-max-skill-ui-ux-pro-max/templates.html",
+      "archetype": "tool_bridge",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 60,
+      "verdictHighlight": "一套本地检索，把风格、配色、字体与界面规则的取舍一次给齐",
       "updatedAt": "2026-12-18"
     },
     "nexu-io-open-design-poster-hero": {
