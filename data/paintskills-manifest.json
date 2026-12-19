@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T14:26:51.306Z",
+  "generated_at": "2026-12-19T14:44:47.791Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -160,6 +160,36 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "五组对立项加逐条应用规则，插画多次委托不走样",
+      "updatedAt": "2026-12-19"
+    },
+    "pbakaus-impeccable-colorize": {
+      "href": "skills/pbakaus-impeccable-colorize/index.html",
+      "templatesHref": null,
+      "archetype": "audit_critique",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "先审计用色机会再定策略，对比度按计算值核对",
+      "updatedAt": "2026-12-19"
+    },
+    "pbakaus-impeccable-critique": {
+      "href": "skills/pbakaus-impeccable-critique/index.html",
+      "templatesHref": null,
+      "archetype": "audit_critique",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "两份互不见面的评估，合成一份带分数的评审报告",
+      "updatedAt": "2026-12-19"
+    },
+    "pbakaus-impeccable-typeset": {
+      "href": "skills/pbakaus-impeccable-typeset/index.html",
+      "templatesHref": null,
+      "archetype": "audit_critique",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "先两份隔离评估再定字阶，改完逐项拿证据验证",
       "updatedAt": "2026-12-19"
     },
     "shadcn-ui-ui-shadcn": {
