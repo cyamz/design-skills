@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-18T16:15:09.881Z",
+  "generated_at": "2026-12-19T09:03:18.476Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
       "templatesHref": null,
-      "archetype": "media_gen",
+      "archetype": "taste_filter",
       "hasLiveCase": true,
       "caseCount": 1,
       "presetCount": 0,
-      "verdictHighlight": "官方七色与双字体规则开箱即套，缺字体自动回退不打折",
-      "updatedAt": "2026-12-18"
+      "verdictHighlight": "官方七色与双字体规则开箱即用，缺字体自动回退、照样可读",
+      "updatedAt": "2026-12-19"
     },
     "arnabbagxd-brand-building-skills-brand-identity": {
       "href": "skills/arnabbagxd-brand-building-skills-brand-identity/index.html",
@@ -20,7 +20,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "八个问题换一份设计师能直接开工的八节视觉识别 brief",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "arvindrk-extract-design-system-extract-design-system": {
       "href": "skills/arvindrk-extract-design-system-extract-design-system/index.html",
@@ -30,7 +30,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "一个公开网址换一套起始令牌：颜色、字体、间距、圆角、阴影",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "autonnel-autonnel-skills-landing-page-conversion-audit": {
       "href": "skills/autonnel-autonnel-skills-landing-page-conversion-audit/index.html",
@@ -40,7 +40,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "按预期收入影响排序的转化漏洞清单，每条指名元素、病灶与改法",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "anthropics-skills-frontend-design": {
       "href": "skills/anthropics-skills-frontend-design/index.html",
@@ -50,7 +50,17 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "把「AI 模板味」逐条点名成黑名单，逼每个选择来自主题本身",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
+    },
+    "heygen-com-hyperframes-hyperframes-animation": {
+      "href": "skills/heygen-com-hyperframes-hyperframes-animation/index.html",
+      "templatesHref": "skills/heygen-com-hyperframes-hyperframes-animation/templates.html",
+      "archetype": "template_pack",
+      "hasLiveCase": true,
+      "caseCount": 2,
+      "presetCount": 22,
+      "verdictHighlight": "48 条原子动效规则加 22 个镜头蓝图，挑几条拼成可逐帧定位的动效",
+      "updatedAt": "2026-12-19"
     },
     "leonxlnx-taste-skill-high-end-visual-design": {
       "href": "skills/leonxlnx-taste-skill-high-end-visual-design/index.html",
@@ -60,7 +70,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "五类廉价默认逐条封死，按固定工序产出一眼很贵的页面",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "jimliu-baoyu-skills-baoyu-cover-image": {
       "href": "skills/jimliu-baoyu-skills-baoyu-cover-image/index.html",
@@ -70,7 +80,7 @@
       "caseCount": 1,
       "presetCount": 37,
       "verdictHighlight": "六个维度各取一值，把文章内容写成可复现的出图提示词",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "mattpocock-skills-design-an-interface": {
       "href": "skills/mattpocock-skills-design-an-interface/index.html",
@@ -80,7 +90,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "强制三份以上互斥方案再对比，专治第一个想法定终身",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "mattpocock-skills-prototype": {
       "href": "skills/mattpocock-skills-prototype/index.html",
@@ -90,7 +100,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "把纸面争论换成可以点、可以看的临时原型，答案留下原型扔掉",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "nextlevelbuilder-ui-ux-pro-max-skill-ui-ux-pro-max": {
       "href": "skills/nextlevelbuilder-ui-ux-pro-max-skill-ui-ux-pro-max/index.html",
@@ -100,7 +110,7 @@
       "caseCount": 1,
       "presetCount": 60,
       "verdictHighlight": "一套本地检索，把风格、配色、字体与界面规则的取舍一次给齐",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "nexu-io-open-design-poster-hero": {
       "href": "skills/nexu-io-open-design-poster-hero/index.html",
@@ -110,7 +120,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "版式七个位置全定死，AI 只管填真实内容，海报不跑版",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "owl-listener-designer-skills-illustration-style": {
       "href": "skills/owl-listener-designer-skills-illustration-style/index.html",
@@ -120,7 +130,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "五组对立项加逐条应用规则，插画多次委托不走样",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "uizze-uizze-uizze-ui": {
       "href": "skills/uizze-uizze-uizze-ui/index.html",
@@ -130,7 +140,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "先出一张目标图当视觉规格，再一比一实现、渲染比对收尾",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "uxpilot-ai-frontend-design-skill-ui-design": {
       "href": "skills/uxpilot-ai-frontend-design-skill-ui-design/index.html",
@@ -140,7 +150,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "设计先上画布给你看，点头后才把屏幕落进你自己的代码",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     },
     "vercel-labs-agent-skills-web-design-guidelines": {
       "href": "skills/vercel-labs-agent-skills-web-design-guidelines/index.html",
@@ -150,7 +160,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "一次审查过一百多条界面合规规则，问题直接给到文件与行号",
-      "updatedAt": "2026-12-18"
+      "updatedAt": "2026-12-19"
     }
   }
 }
