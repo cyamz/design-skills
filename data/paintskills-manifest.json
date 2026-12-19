@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T09:03:18.476Z",
+  "generated_at": "2026-12-19T09:19:04.560Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -10,6 +10,16 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "官方七色与双字体规则开箱即用，缺字体自动回退、照样可读",
+      "updatedAt": "2026-12-19"
+    },
+    "anthropics-skills-pptx": {
+      "href": "skills/anthropics-skills-pptx/index.html",
+      "templatesHref": null,
+      "archetype": "media_gen",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 10,
+      "verdictHighlight": "新建、改模板、读内容三条路都通，成品先过三道质检再交付",
       "updatedAt": "2026-12-19"
     },
     "arnabbagxd-brand-building-skills-brand-identity": {
