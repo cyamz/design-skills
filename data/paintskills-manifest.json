@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T09:19:04.560Z",
+  "generated_at": "2026-12-19T09:59:57.592Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -20,6 +20,16 @@
       "caseCount": 1,
       "presetCount": 10,
       "verdictHighlight": "新建、改模板、读内容三条路都通，成品先过三道质检再交付",
+      "updatedAt": "2026-12-19"
+    },
+    "anthropics-skills-theme-factory": {
+      "href": "skills/anthropics-skills-theme-factory/index.html",
+      "templatesHref": null,
+      "archetype": "template_pack",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 10,
+      "verdictHighlight": "十套配好颜色与字体的现成主题，用户选定后统一套到整套工件",
       "updatedAt": "2026-12-19"
     },
     "arnabbagxd-brand-building-skills-brand-identity": {
@@ -50,6 +60,16 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "按预期收入影响排序的转化漏洞清单，每条指名元素、病灶与改法",
+      "updatedAt": "2026-12-19"
+    },
+    "figma-mcp-server-guide-figma-use": {
+      "href": "skills/figma-mcp-server-guide-figma-use/index.html",
+      "templatesHref": null,
+      "archetype": "tool_bridge",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "把在 Figma 里跑脚本的几十个坑提前写成可照做的规则",
       "updatedAt": "2026-12-19"
     },
     "anthropics-skills-frontend-design": {
@@ -140,6 +160,16 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "五组对立项加逐条应用规则，插画多次委托不走样",
+      "updatedAt": "2026-12-19"
+    },
+    "shadcn-ui-ui-shadcn": {
+      "href": "skills/shadcn-ui-ui-shadcn/index.html",
+      "templatesHref": null,
+      "archetype": "tool_bridge",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 10,
+      "verdictHighlight": "先摸清项目再用命令行装组件，几十条硬规则把界面写法管到位",
       "updatedAt": "2026-12-19"
     },
     "uizze-uizze-uizze-ui": {
