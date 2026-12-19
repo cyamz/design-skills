@@ -2,7 +2,7 @@
 // WebSocket is the transport, so there is nothing to install.
 // usage: import { launch } from "./cdp-lib.mjs"; const b = await launch({ width, height }); … await b.close();
 import { spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, isAbsolute } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -12,15 +12,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const VK = { Escape: 27, Slash: 191, "/": 191, Enter: 13, ArrowRight: 39, ArrowLeft: 37, Home: 36, End: 35 };
 
 export async function launch({ width = 1280, height = 1500 } = {}) {
-  const PORT = 9800 + Math.floor(Math.random() * 150);
+  // Port 0 makes Chrome pick a free debug port itself and report it in <user-data-dir>/DevToolsActivePort.
+  // Picking a random port is not safe on this machine: when the port is already taken by another debug
+  // Chrome, our Chrome listens elsewhere while /json/list on "our" port keeps answering with SOMEBODY
+  // ELSE's tabs, and this driver would then click around in that other browser. Reading the port back
+  // from our own profile makes the connection ours by construction.
   const profile = mkdtempSync(join(tmpdir(), "ps-cdp-"));
-  const chrome = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
+  const chrome = spawn(CHROME, ["--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
     `--window-size=${width},${height}`, "--enable-logging=stderr", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   const consoleLines = [];
   chrome.stderr.on("data", (d) => consoleLines.push(String(d)));
   let ws, seq = 0;
   const pending = new Map();
   let target = null;
+  let PORT = 0;
+  for (let i = 0; i < 80 && !PORT; i++) {
+    await sleep(250);
+    try { PORT = Number(readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0].trim()) || 0; } catch {}
+  }
+  if (!PORT) { chrome.kill(); throw new Error("Chrome did not report its debug port"); }
   for (let i = 0; i < 60 && !target; i++) {
     await sleep(250);
     try { target = (await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json()).find((t) => t.type === "page"); } catch {}
