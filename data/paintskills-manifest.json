@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-19T09:59:57.592Z",
+  "generated_at": "2026-12-19T10:23:06.685Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -119,7 +119,7 @@
       "hasLiveCase": true,
       "caseCount": 1,
       "presetCount": 0,
-      "verdictHighlight": "强制三份以上互斥方案再对比，专治第一个想法定终身",
+      "verdictHighlight": "强制三份以上截然不同的方案再对比，专治第一个想法定终身",
       "updatedAt": "2026-12-19"
     },
     "mattpocock-skills-prototype": {
@@ -170,6 +170,26 @@
       "caseCount": 1,
       "presetCount": 10,
       "verdictHighlight": "先摸清项目再用命令行装组件，几十条硬规则把界面写法管到位",
+      "updatedAt": "2026-12-19"
+    },
+    "uizze-sh-ios-design": {
+      "href": "skills/uizze-sh-ios-design/index.html",
+      "templatesHref": null,
+      "archetype": "taste_filter",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "为 iPhone 界面定导航、层级与自适应布局，并在模拟器或真机上逐个状态核对",
+      "updatedAt": "2026-12-19"
+    },
+    "uizze-sh-ui-taste": {
+      "href": "skills/uizze-sh-ui-taste/index.html",
+      "templatesHref": "skills/uizze-sh-ui-taste/templates.html",
+      "archetype": "skill_suite",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 18,
+      "verdictHighlight": "按请求分派到七本操作手册，先出图再一比一实现并留下验证回执",
       "updatedAt": "2026-12-19"
     },
     "uizze-uizze-uizze-ui": {
