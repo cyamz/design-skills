@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-20T15:28:33.405Z",
+  "generated_at": "2026-12-20T18:06:06.888Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -29,7 +29,7 @@
       "hasLiveCase": true,
       "caseCount": 1,
       "presetCount": 10,
-      "verdictHighlight": "十套配好颜色与字体的现成主题，用户选定后统一套到整套工件",
+      "verdictHighlight": "十套配好颜色与字体的现成主题，用户选定后统一套到整套产物",
       "updatedAt": "2026-12-20"
     },
     "arnabbagxd-brand-building-skills-brand-identity": {
