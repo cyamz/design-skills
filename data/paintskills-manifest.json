@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-20T08:42:25.362Z",
+  "generated_at": "2026-12-20T08:56:33.756Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -220,6 +220,16 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "两份互不见面的评估，合成一份带分数的评审报告",
+      "updatedAt": "2026-12-20"
+    },
+    "pbakaus-impeccable-impeccable": {
+      "href": "skills/pbakaus-impeccable-impeccable/index.html",
+      "templatesHref": "skills/pbakaus-impeccable-impeccable/templates.html",
+      "archetype": "skill_suite",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 26,
+      "verdictHighlight": "二十余个子命令接成一条链：定方向、构建、评审到文档收尾",
       "updatedAt": "2026-12-20"
     },
     "pbakaus-impeccable-typeset": {
