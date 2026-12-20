@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>extract-design-system · 真实案例：从样例首页反向提取设计系统</title>
+<title>extract-design-system · 执行记录：从样例首页反向提取设计系统</title>
 <style>
   :root {
     --bg: #FAF6EF; --ink: #1F2A22; --muted: #5E6B61; --line: #E6DDCE; --card: #fff;
@@ -16,8 +16,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.65; }
-  a { color: var(--brand); }
-  .notice { background: #F1EDE3; color: #6B6455; font-size: 12px; padding: 8px 24px; border-bottom: 1px solid var(--line); }
+  a { color: var(--brand); }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 32px 80px; }
   h1 { font-family: var(--serif); font-size: 34px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.2; }
   .lede { color: var(--muted); font-size: 15px; max-width: 760px; margin: 0 0 32px; }
@@ -25,7 +24,7 @@
   h2 .step { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .1em; }
   .h2-note { color: var(--muted); font-size: 13px; margin: 0 0 20px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 24px; }
-  pre { font-family: var(--mono); font-size: 12.5px; line-height: 1.6; background: #F7F3EB; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; overflow: auto; margin: 0; color: #2B3A30; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; background: #F7F3EB; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; overflow: auto; margin: 0; color: #2B3A30; }
   code { font-family: var(--mono); font-size: 12.5px; background: #F1EDE3; padding: 1px 5px; border-radius: 4px; }
   pre code { background: none; padding: 0; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -75,16 +74,14 @@
     h1 { font-size: 28px; }
   }
 </style>
-
-
 </head>
 <body>
-<div class="notice">产出依据：arvindrk/extract-design-system · 需求：从一个用 CSS 手绘的「山禾茶事」春茶订阅品牌首页（本地样例站点）反向提取设计…</div>
-<div class="wrap">
-  <h1>从一张样例首页，反向提取一套可用令牌</h1>
-  <p class="lede">本页按 <code>extract-design-system</code> 的 SKILL.md 流程真实执行：给定一个本地样例站点「山禾茶事」首页，运行 CLI 提取 → 审阅 normalized.json → 回到 raw.json 补齐 → 产出 <code>tokens.json</code> / <code>tokens.css</code> → 用令牌还原组件样张。提取结果中不完整的部分会明确标注，不会被当成"完整设计系统"。</p>
 
-  <h2><span class="step">STEP 0 · 输入</span>被提取的样例首页</h2>
+<div class="wrap">
+<h1>从一张样例首页，反向提取一套可用令牌</h1>
+  <p class="lede">本页按 <code>extract-design-system</code> 的 SKILL.md 流程真实执行：给定一个本地样例站点「山禾茶事」首页，运行 CLI 提取 → 审阅 normalized.json → 回到 raw.json 补齐 → 产出 <code>tokens.json</code> / <code>tokens.css</code> → 用令牌还原组件样张。提取结果中不完整的部分会明确标注，不会被当成"完整设计系统"。 令牌表、组件模式与还原样张见产出页，本页不重复。</p>
+
+<h2><span class="step">STEP 0 · 输入</span>被提取的样例首页</h2>
   <p class="h2-note">这是用 CSS 手绘的样例站点（品牌「山禾茶事」，虚构的春茶订阅品牌），所有颜色、字号、间距都是写死的具体值。它模拟"一个公开可达的网页"。</p>
   <div class="sample-frame">
     <div class="bar"><i></i><i></i><i></i><span>http://127.0.0.1:8765/sample-site.html</span></div>
@@ -108,7 +105,7 @@
     </div>
   </div>
 
-  <h2><span class="step">STEP 1–2 · 确认可达并运行</span>真实执行的命令与输出</h2>
+<h2><span class="step">STEP 1–2 · 确认可达并运行</span>真实执行的命令与输出</h2>
   <p class="h2-note">SKILL.md 要求先确认目标公开可达，再运行 <code>npx playwright install chromium</code> + <code>npx extract-design-system</code>。本案例用本地 HTTP 服务提供样例页（CLI 拒绝 <code>file://</code>），其余命令原样执行。</p>
   <div class="cols">
     <div class="card">
@@ -127,7 +124,7 @@ Import design-system/tokens.css into your app entrypoint when you are ready to a
     </div>
   </div>
 
-  <h2><span class="step">STEP 3 · 审阅</span>normalized.json 的总结与缺口</h2>
+<h2><span class="step">STEP 3 · 审阅</span>normalized.json 的总结与缺口</h2>
   <p class="h2-note">SKILL.md 第 3 步要求审阅 <code>.extract-design-system/normalized.json</code>，总结"可能的主/辅/强调色、字体、间距/圆角/阴影阶梯"。以下是真实审阅结果：</p>
   <div class="cols">
     <div class="card">
@@ -147,99 +144,9 @@ Import design-system/tokens.css into your app entrypoint when you are ready to a
     </div>
   </div>
 
-  <h2><span class="step">STEP 6 · 产出</span>令牌表（tokens.css 原文 + 补齐）</h2>
-  <p class="h2-note">左侧是 CLI 真实写出的 <code>design-system/tokens.css</code>；右侧是在其基础上、仅用 raw.json 里有据可查的值补齐的令牌表。</p>
-  <div class="cols">
-    <div class="card">
-      <div style="font-weight:500;margin-bottom:10px;">design-system/tokens.css <span class="badge">CLI 原样输出</span></div>
-<pre><code>:root {
-  --color-primary: rgb(47, 93, 58);
-  --font-heading: Noto Serif SC;
-  --font-body: Noto Serif SC;
-  --space-1: 4px;  --space-2: 8px;
-  --space-3: 14px; --space-4: 16px;
-  --space-5: 20px; --space-6: 24px;
-  --space-7: 28px; --space-8: 40px;
-  --space-9: 80px; --space-10: 96px;
-}</code></pre>
-    </div>
-    <div class="card">
-      <div style="font-weight:500;margin-bottom:10px;">补齐后的起始令牌 <span class="badge warn">含 raw.json 补齐项</span></div>
-      <table>
-        <tr><th>令牌</th><th>值</th><th>来源</th></tr>
-        <tr><td class="mono">--color-primary</td><td><span class="swatch" style="background:#2F5D3A"></span>rgb(47,93,58)</td><td>normalized</td></tr>
-        <tr><td class="mono">--color-text</td><td><span class="swatch" style="background:#1F2A22"></span>rgb(31,42,34)</td><td>raw · 24 次</td></tr>
-        <tr><td class="mono">--color-muted</td><td><span class="swatch" style="background:#5E6B61"></span>rgb(94,107,97)</td><td>raw · 16 次</td></tr>
-        <tr><td class="mono">--color-line</td><td><span class="swatch" style="background:#E6DDCE"></span>rgb(230,221,206)</td><td>raw · 4 次</td></tr>
-        <tr><td class="mono">--color-surface-tint</td><td><span class="swatch" style="background:#EEF3EC"></span>rgb(238,243,236)</td><td>raw · 3 次（徽章底）</td></tr>
-        <tr><td class="mono">--font-heading</td><td>Noto Serif SC</td><td>normalized</td></tr>
-        <tr><td class="mono">--space-1…8</td><td>4 · 8 · 14 · 16 · 20 · 24 · 28 · 40 px</td><td>normalized</td></tr>
-        <tr><td class="mono">--radius-1 / 2 / pill</td><td>6px · 12px · 999px</td><td>raw · button / card / badge</td></tr>
-        <tr><td class="mono">--shadow-1</td><td class="mono">0 1px 2px rgba(31,42,34,.06)</td><td>raw · card ×3</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <h2><span class="step">STEP 6 · 组件模式</span>从 raw.json 读到的组件模式</h2>
-  <p class="h2-note">SKILL.md 强调"v1 extracts tokens and starter assets, not a full component library"。下面只记录工具确实识别到的三个组件模式，不扩展为组件库。</p>
-  <div class="cols-3">
-    <div class="card">
-      <div class="badge">button · btn-primary</div>
-      <table style="margin-top:10px;">
-        <tr><td class="mono">background</td><td class="mono"><span class="swatch" style="background:#2F5D3A"></span>rgb(47,93,58)</td></tr>
-        <tr><td class="mono">color</td><td class="mono">#fff</td></tr>
-        <tr><td class="mono">padding</td><td class="mono">14px 28px</td></tr>
-        <tr><td class="mono">radius</td><td class="mono">6px</td></tr>
-        <tr><td class="mono">font</td><td class="mono">500 / 15px</td></tr>
-        <tr><td class="mono">hover / active</td><td class="mono">null（未捕获）</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <div class="badge">badge · .tag</div>
-      <table style="margin-top:10px;">
-        <tr><td class="mono">background</td><td class="mono"><span class="swatch" style="background:#EEF3EC"></span>rgb(238,243,236)</td></tr>
-        <tr><td class="mono">color</td><td class="mono">rgb(47,93,58)</td></tr>
-        <tr><td class="mono">padding</td><td class="mono">4px 10px</td></tr>
-        <tr><td class="mono">radius</td><td class="mono">999px（胶囊）</td></tr>
-        <tr><td class="mono">font</td><td class="mono">400 / 12px</td></tr>
-        <tr><td class="mono">confidence</td><td class="mono">high</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <div class="badge">link · nav / ghost</div>
-      <table style="margin-top:10px;">
-        <tr><td class="mono">nav color</td><td class="mono"><span class="swatch" style="background:#5E6B61"></span>rgb(94,107,97)</td></tr>
-        <tr><td class="mono">ghost color</td><td class="mono"><span class="swatch" style="background:#2F5D3A"></span>rgb(47,93,58)</td></tr>
-        <tr><td class="mono">decoration</td><td class="mono">none</td></tr>
-        <tr><td class="mono">weight</td><td class="mono">400 / 500</td></tr>
-        <tr><td class="mono">hover</td><td class="mono">null（未捕获）</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <h2><span class="step">还原</span>用起始令牌重画的组件样张</h2>
-  <p class="h2-note">下面这张样张不写任何裸色值，所有颜色、字体、间距、圆角、阴影都只引用上面的令牌。目的是验证"令牌能撑起一个像原站的界面"。</p>
-  <div class="sample-frame">
-    <div class="bar"><i></i><i></i><i></i><span>用 tokens.css + 补齐令牌还原</span></div>
-    <div class="ds">
-      <div class="kicker">春摘 · 2026</div>
-      <h3>一杯山场气，从武夷到你的桌上</h3>
-      <p>我们只做小产区春茶，每年限量三千份。按季配送，附带冲泡建议与产地手记。</p>
-      <span class="btn">开始订阅</span><span class="link">看本季茶单</span>
-      <div class="row">
-        <div class="mini"><span class="tag">岩茶</span><strong>慧苑坑肉桂</strong><span>中足火，桂皮香明显，回甘持久。</span></div>
-        <div class="mini"><span class="tag">红茶</span><strong>桐木关小赤甘</strong><span>花果香带松烟尾韵，汤感顺滑。</span></div>
-        <div class="mini"><span class="tag">白茶</span><strong>政和牡丹王</strong><span>毫香足，甜度清晰。</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-note">
+<div class="footer-note">
     执行说明：提取由 <code>extract-design-system</code> CLI（底层 dembrandt + Chromium）真实运行，输入为本地 HTTP 服务上的样例页；normalized.json 的缺口按 SKILL.md 安全边界处理——只从同一工具的 raw.json 补齐有据可查的值并标注来源，不推断未提取到的语义令牌，也不把单页结果称为完整设计系统。
   </div>
 </div>
-</body>
-</html>
-
 </body>
 </html>

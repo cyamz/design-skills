@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>真实案例 · prototype：「三碗」扫码点餐购物车原型</title>
+<title>「三碗」扫码点餐购物车原型（PROTOTYPE）</title>
 <!--
   PROTOTYPE · 用完即弃（throwaway，按 mattpocock/skills@prototype 的 UI.md 生成）
   问题：「三碗」扫码点餐三步流程（选店 → 选菜 → 确认）里，购物车常驻底部还是收进右上角？
   计划（UI.md 第 1 步要求写下的那句话）：三个结构不同的购物车方案（A 常驻底栏 / B 右上角徽标+抽屉 /
   C 无购物车面·确认即购物车），?variant= 切换，挂在同一条点餐流程上；状态全在内存，假数据。
   真实工程里：切换条要按 NODE_ENV !== 'production' 隐藏、变体挂在既有路由上；本文件是单文件
-  静态页的等价映射（见页面顶部说明与 meta.notes），结论写在右栏「结论」面板。
+  静态页的等价映射，结论与收尾动作写在右栏「结论」面板。
 -->
 <style>
   :root { color-scheme: light; --ink:#1F1B16; --paper:#F6F4F0; --card:#FFFFFF; --line:#E3DDD2;
@@ -18,8 +18,6 @@
   * { box-sizing: border-box; }
   body { margin:0; background:var(--paper); color:var(--ink);
     font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif; }
-  .notice { background:#EDE7DC; color:#4A4238; font-size:13px; padding:8px 16px; }
-  .notice b { color:#8C6A3F; }
   header.proto { max-width:920px; margin:0 auto; padding:18px 16px 6px; }
   .badges { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px; }
   .tag { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em;
@@ -138,7 +136,7 @@
   <div class="badges">
     <span class="tag">PROTOTYPE · 用完即弃</span>
     <span class="tag ghost">假数据 · 状态只在内存 · 不接任何后端</span>
-    <span class="tag ghost">分支：UI（mattpocock/skills@prototype → UI.md）</span>
+    <span class="tag ghost">分支：界面变体（prototype 技能）</span>
   </div>
   <h1>「三碗」扫码点餐 · 购物车放哪？</h1>
   <p class="q">问题：三步流程（选店 → 选菜 → 确认）里，购物车<b>常驻底部</b>还是<b>收进右上角</b>？</p>
@@ -165,7 +163,7 @@
     <div class="panel">
       <h2>完整状态（每次操作、每次切换变体后刷新）</h2>
       <pre id="stateOut">…</pre>
-      <div class="hint">UI.md 要求：每次操作后打印完整相关状态，让「什么变了」一眼可见；<code>lastAction</code> 就是最近一次变化。刷新页面状态会清零（无持久化），只有 <code>?variant=</code> 会留在地址里。</div>
+      <div class="hint">原型技能的要求：每次操作后都打印完整相关状态，让「什么变了」一眼可见；<code>lastAction</code> 就是最近一次变化。刷新页面状态会清零（无持久化），只有 <code>?variant=</code> 会留在地址里。</div>
     </div>
 
     <div class="panel">
@@ -179,7 +177,7 @@
     </div>
 
     <div class="panel verdict">
-      <h2>结论（操作完三个变体后记录，UI.md 第 6 步）</h2>
+      <h2>结论（操作完三个变体后记录）</h2>
       <div class="v-line">判定：<em>A「常驻底栏」胜出</em>，并从 B、C 各偷一个细节。</div>
       <ol>
         <li><b>A</b>：加购后件数与总价始终在拇指可达区，选菜 → 确认零额外点击；菜单滚到底部自然落在底栏上，流程没有断点。</li>

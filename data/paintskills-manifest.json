@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-20T03:37:55.843Z",
+  "generated_at": "2026-12-20T08:42:25.362Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -62,6 +62,36 @@
       "verdictHighlight": "按预期收入影响排序的转化漏洞清单，每条指名元素、病灶与改法",
       "updatedAt": "2026-12-20"
     },
+    "designed-by-ai-skills-design-mobile-apps": {
+      "href": "skills/designed-by-ai-skills-design-mobile-apps/index.html",
+      "templatesHref": null,
+      "archetype": "tool_bridge",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "用 Sleek 从一句话设计手机屏幕，再实现成 App",
+      "updatedAt": "2026-12-20"
+    },
+    "emilkowalski-skills-animate": {
+      "href": "skills/emilkowalski-skills-animate/index.html",
+      "templatesHref": null,
+      "archetype": "taste_filter",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "先过该不该动这道闸，再按顺序定参数并写出代码",
+      "updatedAt": "2026-12-20"
+    },
+    "emilkowalski-skills-apple-design": {
+      "href": "skills/emilkowalski-skills-apple-design/index.html",
+      "templatesHref": null,
+      "archetype": "taste_filter",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 0,
+      "verdictHighlight": "按 Apple 流体界面原则，把网页做成跟手、可打断的手感",
+      "updatedAt": "2026-12-20"
+    },
     "figma-mcp-server-guide-figma-use": {
       "href": "skills/figma-mcp-server-guide-figma-use/index.html",
       "templatesHref": null,
@@ -112,6 +142,16 @@
       "verdictHighlight": "六个维度各取一值，把文章内容写成可复现的出图提示词",
       "updatedAt": "2026-12-20"
     },
+    "leonxlnx-taste-skill-design-taste-frontend": {
+      "href": "skills/leonxlnx-taste-skill-design-taste-frontend/index.html",
+      "templatesHref": "skills/leonxlnx-taste-skill-design-taste-frontend/templates.html",
+      "archetype": "taste_filter",
+      "hasLiveCase": true,
+      "caseCount": 1,
+      "presetCount": 64,
+      "verdictHighlight": "九条家规加真实浏览器门禁，建出不像模板的公司官网",
+      "updatedAt": "2026-12-20"
+    },
     "mattpocock-skills-design-an-interface": {
       "href": "skills/mattpocock-skills-design-an-interface/index.html",
       "templatesHref": null,
@@ -129,7 +169,7 @@
       "hasLiveCase": true,
       "caseCount": 1,
       "presetCount": 0,
-      "verdictHighlight": "把纸面争论换成可以点、可以看的临时原型，答案留下原型扔掉",
+      "verdictHighlight": "把纸面争论换成可以点、可以看的一次性原型，答案留下原型扔掉",
       "updatedAt": "2026-12-20"
     },
     "nextlevelbuilder-ui-ux-pro-max-skill-ui-ux-pro-max": {
@@ -239,7 +279,7 @@
       "hasLiveCase": true,
       "caseCount": 1,
       "presetCount": 0,
-      "verdictHighlight": "设计先上画布给你看，点头后才把屏幕落进你自己的代码",
+      "verdictHighlight": "设计先上画布给你看，看过稿了再把屏幕落进你自己的代码",
       "updatedAt": "2026-12-20"
     },
     "vercel-labs-agent-skills-web-design-guidelines": {

@@ -16,8 +16,7 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.65; }
-  a { color: var(--brand); }
-  .notice { background: #F1EDE3; color: #6B6455; font-size: 12px; padding: 8px 24px; border-bottom: 1px solid var(--line); }
+  a { color: var(--brand); }
   .wrap { max-width: 1100px; margin: 0 auto; padding: 40px 32px 80px; }
   h1 { font-family: var(--serif); font-size: 34px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 8px; line-height: 1.2; }
   .lede { color: var(--muted); font-size: 15px; max-width: 760px; margin: 0 0 32px; }
@@ -67,8 +66,7 @@
   .ds .mini { flex: 1 1 160px; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius-2); padding: var(--space-6); box-shadow: var(--shadow-1); }
   .ds .mini strong { font-family: var(--font-heading); font-size: 17px; display: block; margin: var(--space-2) 0 var(--space-1); }
   .ds .mini span { font-family: var(--font-body); font-size: 12px; color: var(--color-muted); }
-  .ds .tag { display: inline-block; font-family: var(--font-body); font-size: 11px; color: var(--color-primary); background: var(--color-surface-tint); padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); }
-  .footer-note { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+  .ds .tag { display: inline-block; font-family: var(--font-body); font-size: 11px; color: var(--color-primary); background: var(--color-surface-tint); padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); }
   @media (max-width: 860px) {
     .cols, .cols-3 { grid-template-columns: 1fr; }
     .wrap { padding: 28px 18px 60px; }
@@ -77,10 +75,12 @@
 </style>
 </head>
 <body>
+
 <div class="wrap">
-  <h1>反向提取的真实产出</h1>
-  <p class="lede">对「山禾茶事」样例首页真实跑完提取后的结果页：CLI 写出的令牌表、按原始结果补齐的起始令牌、识别到的组件模式，以及用这套令牌还原的组件样张。完整执行记录（样例输入、命令、审阅过程）在过程页。</p>
-<h2><span class="step">STEP 6 · 产出</span>令牌表（tokens.css 原文 + 补齐）</h2>
+<h1>反向提取的真实产出</h1>
+<p class="lede">对「山禾茶事」样例首页真实跑完提取后的结果页：先是 CLI 真实写出的 CSS 变量文件原文，和案例作者用原始结果补齐、整理的令牌表；后面的组件模式与还原样张是作者在技能产出之外自行加的，不是技能的步骤。样例输入、命令与审阅过程在过程页。</p>
+
+<h2>令牌表（tokens.css 原文 + 补齐）</h2>
   <p class="h2-note">左侧是 CLI 真实写出的 <code>design-system/tokens.css</code>；右侧是在其基础上、仅用 raw.json 里有据可查的值补齐的令牌表。</p>
   <div class="cols">
     <div class="card">
@@ -113,30 +113,7 @@
     </div>
   </div>
 
-  
-<h2><span class="step">还原</span>用起始令牌重画的组件样张</h2>
-  <p class="h2-note">下面这张样张不写任何裸色值，所有颜色、字体、间距、圆角、阴影都只引用上面的令牌。目的是验证"令牌能撑起一个像原站的界面"。</p>
-  <div class="sample-frame">
-    <div class="bar"><i></i><i></i><i></i><span>用 tokens.css + 补齐令牌还原</span></div>
-    <div class="ds">
-      <div class="kicker">春摘 · 2026</div>
-      <h3>一杯山场气，从武夷到你的桌上</h3>
-      <p>我们只做小产区春茶，每年限量三千份。按季配送，附带冲泡建议与产地手记。</p>
-      <span class="btn">开始订阅</span><span class="link">看本季茶单</span>
-      <div class="row">
-        <div class="mini"><span class="tag">岩茶</span><strong>慧苑坑肉桂</strong><span>中足火，桂皮香明显，回甘持久。</span></div>
-        <div class="mini"><span class="tag">红茶</span><strong>桐木关小赤甘</strong><span>花果香带松烟尾韵，汤感顺滑。</span></div>
-        <div class="mini"><span class="tag">白茶</span><strong>政和牡丹王</strong><span>毫香足，甜度清晰。</span></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-note">
-    执行说明：提取由 <code>extract-design-system</code> CLI（底层 dembrandt + Chromium）真实运行，输入为本地 HTTP 服务上的样例页；normalized.json 的缺口按 SKILL.md 安全边界处理——只从同一工具的 raw.json 补齐有据可查的值并标注来源，不推断未提取到的语义令牌，也不把单页结果称为完整设计系统。
-  </div>
-</div>
-
-<h2><span class="step">STEP 6 · 组件模式</span>从 raw.json 读到的组件模式</h2>
+<h2>从 raw.json 读到的组件模式</h2>
   <p class="h2-note">SKILL.md 强调"v1 extracts tokens and starter assets, not a full component library"。下面只记录工具确实识别到的三个组件模式，不扩展为组件库。</p>
   <div class="cols-3">
     <div class="card">
@@ -173,28 +150,22 @@
     </div>
   </div>
 
-  
-<h2><span class="step">STEP 1–2 · 确认可达并运行</span>真实执行的命令与输出</h2>
-  <p class="h2-note">SKILL.md 要求先确认目标公开可达，再运行 <code>npx playwright install chromium</code> + <code>npx extract-design-system</code>。本案例用本地 HTTP 服务提供样例页（CLI 拒绝 <code>file://</code>），其余命令原样执行。</p>
-  <div class="cols">
-    <div class="card">
-      <div style="font-weight:500;margin-bottom:10px;">执行的命令</div>
-<pre><code># 技能第 2 步：安装浏览器并提取
-npx playwright install chromium
-npx extract-design-system http://127.0.0.1:8765/sample-site.html</code></pre>
-    </div>
-    <div class="card">
-      <div style="font-weight:500;margin-bottom:10px;">终端实际输出（原文）</div>
-<pre><code>Running dembrandt with args: http://127.0.0.1:8765/sample-site.html --json-only --browser=chromium
-Saved 1 palette color to .extract-design-system/. Fonts detected: Noto Serif SC.
-Wrote ...\design-system\tokens.json
-Wrote ...\design-system\tokens.css
-Import design-system/tokens.css into your app entrypoint when you are ready to apply the starter tokens.</code></pre>
+<h2>用起始令牌重画的组件样张</h2>
+  <p class="h2-note">下面这张样张不写任何裸色值，所有颜色、字体、间距、圆角、阴影都只引用上面的令牌。目的是验证"令牌能撑起一个像原站的界面"。</p>
+  <div class="sample-frame">
+    <div class="bar"><i></i><i></i><i></i><span>用 tokens.css + 补齐令牌还原</span></div>
+    <div class="ds">
+      <div class="kicker">春摘 · 2026</div>
+      <h3>一杯山场气，从武夷到你的桌上</h3>
+      <p>我们只做小产区春茶，每年限量三千份。按季配送，附带冲泡建议与产地手记。</p>
+      <span class="btn">开始订阅</span><span class="link">看本季茶单</span>
+      <div class="row">
+        <div class="mini"><span class="tag">岩茶</span><strong>慧苑坑肉桂</strong><span>中足火，桂皮香明显，回甘持久。</span></div>
+        <div class="mini"><span class="tag">红茶</span><strong>桐木关小赤甘</strong><span>花果香带松烟尾韵，汤感顺滑。</span></div>
+        <div class="mini"><span class="tag">白茶</span><strong>政和牡丹王</strong><span>毫香足，甜度清晰。</span></div>
+      </div>
     </div>
   </div>
-
-  
 </div>
-</body>
 </body>
 </html>

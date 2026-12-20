@@ -28,15 +28,8 @@ svg{display:block}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:6px}
 .num{font-variant-numeric:tabular-nums}
 
-/* 图谱说明栏 + 演示状态切换 */
-.demo{display:flex;align-items:center;gap:6px}
-.demo span{margin-right:4px;color:var(--ink-2)}
-.demo button{padding:4px 10px;border-radius:999px;font-size:12px;color:var(--ink-2);box-shadow:inset 0 0 0 1px var(--line-strong);background:#fff;transition:background-color .3s var(--ease),color .3s var(--ease)}
-.demo button:hover{background:#fff;color:var(--ink)}
-.demo button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:none}
-
 /* 布局 */
-.app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:calc(100vh - 37px)}
+.app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
 .side{background:var(--surface);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:24px}
 .logo{display:flex;align-items:center;gap:10px;padding:4px 10px;font-weight:650;letter-spacing:-.01em;font-size:15px}
 .logo i{width:26px;height:26px;border-radius:8px;background:var(--ink);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px;font-weight:700}
@@ -389,12 +382,8 @@ input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--accent);
     else if (s === 'list') { render(); }
     else if (s === 'empty') { $('#s-empty').classList.add('show'); $('#emptyHint').textContent = '当前筛选：流失风险 · 关键词“苏州”'; }
     else { $('#s-' + s).classList.add('show'); }
-    document.querySelectorAll('.demo button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.state === s)); });
     if (s === 'success') showToast('已导出客户', 'northwind-客户-2026-12-08.csv · 共 10 条');
   }
-  document.querySelectorAll('.demo button').forEach(function(b){
-    b.addEventListener('click', function(){ setState(b.dataset.state); });
-  });
 
   /* 筛选、搜索、排序 */
   document.querySelectorAll('.chip').forEach(function(c){

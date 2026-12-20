@@ -54,6 +54,7 @@
   .report{font:13px/1.7 var(--mono);background:var(--paper2);border:1px solid var(--line);border-radius:6px;padding:14px 16px;white-space:pre-wrap}
   .steps{list-style:none;padding:0;margin:0;counter-reset:s}
   .steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .steps li > div{grid-column:2}
   .steps li::before{counter-increment:s;content:counter(s);font:600 12px/22px var(--sans);width:22px;height:22px;border:1px solid var(--line2);border-radius:50%;text-align:center;color:var(--ink2)}
   .steps b{font-weight:600}
   .flag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;background:var(--paper3);color:var(--ink2);margin-left:6px;vertical-align:middle}
@@ -63,7 +64,6 @@
 </style>
 </head>
 <body>
-<div class="notice">产出依据：baoyu-cover-image（宝玉 · 文章封面图） · 需求：为博客文章《为什么 AI 生成的页面都长一个样》做一张封面图。读者是产品设计师与</div>
 <div class="wrap">
 <header>
   <p class="kicker">真实案例 · 图像类 · 提示词与成图（Nano Banana 替代出图）</p>
