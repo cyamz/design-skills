@@ -7,7 +7,7 @@
 // 第 9–11 项是 T5.2 的全量检查：全部嵌入视图逐个打开、零死链、每个说明书页单独打开；
 //   这三项的截图存到下面 SHOTS_T52 指的目录。
 // 全部通过退出码 0；任何一项失败退出码 1。
-import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { launch } from './paint-cdp-lib.mjs';
 
@@ -221,7 +221,7 @@ try {
     `${[...byGroup.keys()].join(' / ')}；异常 ${embedBad.length} 个${embedBad.length ? `：${embedBad.join('；')}` : ''}`
   );
 
-  // ---- 10 零死链：每页内嵌数据（window.__PAINTSKILLS_DATA__）里实战包引用的文件都在磁盘上；成品页、过程页与矢量图里的相对地址也都在
+  // ---- 10 零死链：每页内嵌数据（window.__PAINTSKILLS_DATA__）里实战包引用的文件都在磁盘上；成品页、过程页与矢量图里的相对地址也都在（任务包里「templatesHref 不为 null 时文件也在」在这一项查）
   const assetRe = /\.(html?|png|jpe?g|gif|webp|avif|svg|mp4|webm|mov|m4v|pdf|json|css|m?js|ttf|otf|woff2?|ico|txt|csv)$/i;
   const external = /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i;
   const pageData = (file) => {
@@ -243,9 +243,11 @@ try {
       for (const v of value) collect(v, out);
       return;
     }
-    // cases[].source 是给人看的案例版本说明，不是文件引用（个别说明文字里带着 design 仓库里的文件路径）
-    for (const [k, v] of Object.entries(value)) if (k !== 'source') collect(v, out);
+    for (const [k, v] of Object.entries(value)) collect(v, out);
   };
+  // cases[].source 是给人看的案例版本说明，不是文件引用。豁免只认这一层（2026-12-20 之前是任意层级的 source 都跳过，
+  // 曾放过两页里陈旧的 design 仓库路径）；其中若出现磁盘上不存在的文件名，作为 NOTE 留痕，不判死链。
+  const sourceNotes = [];
   const dead = [];
   let refCount = 0;
   for (const [id, m] of Object.entries(manifest)) {
@@ -259,7 +261,17 @@ try {
       dead.push(`${id}（内嵌数据解析失败：${String(e.message).slice(0, 60)}）`);
     }
     const refs = [];
-    if (data) collect(data.liveCase, refs);
+    if (data) {
+      const { cases = [], ...rest } = data.liveCase || {};
+      collect(rest, refs);
+      for (const c of cases) {
+        const { source, ...restCase } = c || {};
+        collect(restCase, refs);
+        const soft = [];
+        collect(source, soft);
+        for (const s of soft) sourceNotes.push(`${id} → ${s}`);
+      }
+    }
     for (const r of new Set(refs)) {
       refCount += 1;
       if (!existsSync(join(dirname(file), r))) dead.push(`${id} → ${r}`);
@@ -284,16 +296,23 @@ try {
     10,
     `${Object.keys(manifest).length} 个说明书页零死链：引用的文件都在磁盘上`,
     Object.keys(manifest).length === EXPECTED_PAINT_PAGES && refCount > 0 && dead.length === 0,
-    `引用 ${refCount} 处；缺失 ${dead.length} 处${dead.length ? `：${dead.slice(0, 8).join('；')}` : ''}`
+    `引用 ${refCount} 处；缺失 ${dead.length} 处${dead.length ? `：${dead.slice(0, 8).join('；')}` : ''}${dead.length > 8 ? `（完整清单见 ${join(SHOTS_T52, 'dead-links.txt')}）` : ''}`
   );
+  if (dead.length > 8) {
+    mkdirSync(SHOTS_T52, { recursive: true });
+    writeFileSync(join(SHOTS_T52, 'dead-links.txt'), dead.join('\n') + '\n', 'utf8');
+  }
+  for (const s of sourceNotes) console.log(`NOTE ${s} 出现在 cases[].source 的说明文字里，磁盘上不存在`);
 
   // ---- 11 每个说明书页单独打开（不靠站点外壳，即双击文件）：没有新的控制台异常、页签齐、概览有内容；有实战的切到实战页签后有看得见的成品（内嵌页、图片或视频），图片没有加载失败的
   const aloneBad = [];
   let shotCount = 0;
   for (const [id, m] of Object.entries(manifest)) {
+    // 单页加载或取值出错时记为这一页不达标，不让整份检查中断（2026-12-20 之前会抛未捕获异常）
+    try {
     const before = b.issues().length;
     await b.open(join(SITE, m.href));
-    const ready = await until(`document.querySelectorAll('.main-tab:not([hidden])').length >= 5 && document.querySelector('#tab-overview').innerText.trim().length > 200`);
+    const ready = await until(`document.querySelector('#tab-overview') !== null && document.querySelectorAll('.main-tab:not([hidden])').length >= 5 && document.querySelector('#tab-overview').innerText.trim().length > 200`);
     const a = await b.ev(`(() => ({ tabs: document.querySelectorAll('.main-tab:not([hidden])').length, title: document.title.trim(), sel: (document.querySelector('[data-tab="tab-overview"]') || {}).getAttribute ? document.querySelector('[data-tab="tab-overview"]').getAttribute('aria-selected') : null }))()`);
     let caseSel = null;
     let shown = [];
@@ -324,6 +343,9 @@ try {
     const ok = ready && extra.length === 0 && a.tabs >= 5 && a.title.length > 0 && a.sel === 'true' && brokenImgs === 0 && (m.caseCount === 0 || (caseSel === 'true' && shown.length > 0));
     if (!ok) {
       aloneBad.push(`${id}（页签=${a.tabs} 标题=${a.title || '空'} 概览选中=${a.sel}${m.caseCount > 0 ? ` 实战选中=${caseSel} 看得见的成品=${shown.join('/') || `无（面板文字 ${caseText} 字）`}` : ''}${brokenImgs ? ` 加载失败的图片=${brokenImgs}` : ''} 新控制台输出=${extra.length}）`);
+    }
+    } catch (e) {
+      aloneBad.push(`${id}（页面加载或取值失败：${String(e.message).slice(0, 80)}）`);
     }
   }
   report(
