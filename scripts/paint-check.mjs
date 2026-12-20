@@ -3,18 +3,19 @@
 // 用本机 Chrome 无头 + DevTools 协议做真实输入（驱动在 scripts/paint-cdp-lib.mjs，零依赖），
 // 按 file:// 打开站点——即「双击本地 index.html」的使用方式，所以同时验证了离线打开。
 // 用法：node scripts/paint-check.mjs [截图输出目录]
-//   截图默认存到 E:/my/paintskills-upgrade-plan/.sdd/staging/t4.2-shots/
+//   截图默认存到系统临时目录下的 design-skills-paint-check/（不往仓库里写）
 // 第 9–11 项是 T5.2 的全量检查：全部嵌入视图逐个打开、零死链、每个说明书页单独打开；
-//   这三项的截图存到下面 SHOTS_T52 指的目录。
+//   这三项的截图存到 SHOTS_T52（给了截图目录时是它的 t52/ 子目录）。
 // 全部通过退出码 0；任何一项失败退出码 1。
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import { launch } from './paint-cdp-lib.mjs';
 
 const SITE = resolve(import.meta.dirname, '..');
-const SHOTS = process.argv[2] || 'E:/my/paintskills-upgrade-plan/.sdd/staging/t4.2-shots';
+const SHOTS = process.argv[2] || join(tmpdir(), 'design-skills-paint-check', 'shots');
 // T5.2 的三项全量检查（逐个打开 / 零死链 / 单独打开）的截图目录
-const SHOTS_T52 = 'E:/my/paintskills-upgrade-plan/.sdd/staging/t5.2-shots';
+const SHOTS_T52 = process.argv[2] ? join(process.argv[2], 't52') : join(tmpdir(), 'design-skills-paint-check', 't52');
 mkdirSync(SHOTS, { recursive: true });
 mkdirSync(SHOTS_T52, { recursive: true });
 // 站点里已接入说明书的技能数：T4.2 的 2 个 + 已通过自动验收的 W5 技能；再接入技能时同步更新
