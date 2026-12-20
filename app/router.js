@@ -79,11 +79,14 @@ window.Atlas.router = (function () {
   function parse() {
     const raw = decodeURIComponent(location.hash.slice(1));
     if (!raw) return { view: 'home' };
-    const [gid, sid] = raw.split('/');
+    const [gid, sid, tab] = raw.split('/');
     if (sid === 'longtail') return { view: 'group', gid, longtail: true };
     if (sid) {
       const s = window.Atlas.render.byId.get(sid);
-      return s ? { view: 'skill', gid: s.group, sid } : { view: 'group', gid };
+      if (!s) return { view: 'group', gid };
+      // 有 PaintSkills 说明书的技能走嵌入视图；地址第三段是指定页签（如 #taste/<id>/case）
+      if (s.paintPage) return { view: 'paint', gid: s.group, sid, tab: PAINT_TABS.includes(tab) ? tab : '' };
+      return { view: 'skill', gid: s.group, sid };
     }
     return window.Atlas.render.groupById.has(gid) ? { view: 'group', gid } : { view: 'home' };
   }
@@ -132,6 +135,48 @@ window.Atlas.router = (function () {
     setTimeout(() => { f.dataset.settled = '1'; fitFrame(f); }, 1000);
   }
 
+  /* ---------- PaintSkills 说明书：把独立页嵌入到详情页的位置 ---------- */
+  // 嵌入框里跑的是编译好的独立页。它默认按「单独打开」设计：整页宽度、带自己的顶栏和「返回首页」。
+  // 嵌入时在地址后面加 #embed（同源），由独立页里的脚本据此收起自己的顶栏、把高度回报给站点。
+  const PAINT_TABS = ['overview', 'flow', 'rules', 'presets', 'case', 'disclosure'];
+
+  /** 嵌入地址：独立页地址 + #embed，可再带 &tab=<页签> */
+  function paintSrc(r, s) {
+    return s.paintPage.href + '#embed' + (r.tab ? '&tab=' + encodeURIComponent(r.tab) : '');
+  }
+
+  function mountPaint(r) {
+    const host = document.querySelector('[data-paint-host]');
+    const R = window.Atlas.render;
+    const s = R.byId.get(r.sid);
+    if (!host || !s || !s.paintPage) return;
+    host.innerHTML = '<iframe class="paint-frame" data-paint="' + R.esc(s.id) + '" src="' + R.esc(paintSrc(r, s)) + '" title="' + R.esc(s.name) + ' 交互说明书"></iframe>';
+    // 独立页是同源页面：加载后由站点这边调整它的呈现（收起它自己的顶栏），不改动编译出来的页面本身
+    const f = host.querySelector('iframe');
+    f.addEventListener('load', () => fitPaint(f, r.tab));
+  }
+
+  /** 独立页加载后：在它里面注入嵌入样式与回报脚本（同源才能做），不改动编译出来的页面本身 */
+  function fitPaint(f, tab) {
+    let doc;
+    try { doc = f.contentDocument; } catch (e) { return; }
+    if (!doc || !doc.body) return;
+    if (!doc.getElementById('atlas-embed-css')) {
+      const css = doc.createElement('style');
+      css.id = 'atlas-embed-css';
+      // 留白比独立页默认的 20px 略收（主栏宽度有限），但不能贴边：内容区自身的左右留白就是页面唯一的边距
+      css.textContent = '.app-header{position:static}.header-top{display:none}.workspace{max-width:none;padding:14px 18px 28px}body{min-height:0}';
+      doc.head.appendChild(css);
+      // 回报脚本：用 <script src> 引站点自己的 app/paint-embed.js（同源；fetch 在 file:// 下会被拦，script 标签两种打开方式都可用）
+      const run = doc.createElement('script');
+      run.src = new URL('app/paint-embed.js', document.baseURI).href;
+      run.onerror = () => { /* 脚本没加载上时嵌入框保持默认高度，页面仍可用 */ };
+      doc.body.appendChild(run);
+    }
+    // 地址里带页签时（如 #taste/<id>/case）：页面渲染完再切过去，等它自己的初始化跑完
+    if (tab) setTimeout(() => f.contentWindow.postMessage({ __paintTab: tab }, '*'), 300);
+  }
+
   function render() {
     const r = parse();
     const R = window.Atlas.render;
@@ -146,14 +191,19 @@ window.Atlas.router = (function () {
     } else if (r.view === 'group') {
       const g = R.groupById.get(r.gid);
       main.innerHTML = R.group(g, r);
-      document.title = `${g.title} · 设计审美技能图谱`;
+      document.title = (g ? g.title : '') + ' · 设计审美技能图谱';
+    } else if (r.view === 'paint') {
+      const s = R.byId.get(r.sid);
+      main.innerHTML = R.paintShell(s, r.tab);
+      document.title = s.name + ' · ' + R.groupById.get(s.group).title + ' · 设计审美技能图谱';
     } else {
       const s = R.byId.get(r.sid);
       main.innerHTML = R.skill(s);
-      document.title = `${s.name} · ${R.groupById.get(s.group).title} · 设计审美技能图谱`;
+      document.title = s.name + ' · ' + R.groupById.get(s.group).title + ' · 设计审美技能图谱';
     }
     toTop();
     mountFrames();
+    if (r.view === 'paint') mountPaint(r);
     if (r.view === 'group' && r.longtail) {
       const lt = document.getElementById('longtail');
       if (lt) requestAnimationFrame(() => lt.scrollIntoView({ block: 'start' }));
@@ -163,8 +213,15 @@ window.Atlas.router = (function () {
     main.classList.add('view-in');
   }
 
+
   function init() {
     window.addEventListener('hashchange', render);
+    // 说明书页（嵌入的独立页）回报自己的内容高度：让嵌入框跟着长，页面只有一条滚动条
+    window.addEventListener('message', (e) => {
+      if (!e.data || e.data.__paintHeight == null) return;
+      const f = document.querySelector('iframe[data-paint]');
+      if (f && f.contentWindow === e.source) f.style.height = Math.max(480, Math.ceil(e.data.__paintHeight)) + 'px';
+    });
     window.addEventListener('message', (e) => {
       if (!e.data || !e.data.__exHeight) return;
       const f = [...document.querySelectorAll('iframe[data-ex]')].find((x) => x.contentWindow === e.source);
@@ -178,5 +235,21 @@ window.Atlas.router = (function () {
     window.addEventListener('load', () => { const r = parse(); if (r.longtail) { const lt = document.getElementById('longtail'); if (lt) lt.scrollIntoView({ block: 'start' }); } }, { once: true });
   }
 
-  return { init, render, parse, fitFrame, expandFrame };
+  /** 带页签的链接（「直看实战」等）：
+      已经在这个技能的说明书视图上 → 只通知嵌入页切页签，不重渲染；
+      在别的视图上（如分组页、另一个技能）→ 走正常路由，地址带上页签 */
+  function openTab(tab, href) {
+    const target = String(href || '').replace(/^#/, '');
+    const r = parse();
+    const f = document.querySelector('iframe[data-paint]');
+    if (r.view === 'paint' && f && '#' + r.gid + '/' + r.sid === '#' + target) {
+      history.replaceState(null, '', '#' + [target, tab].join('/'));
+      toTop();
+      f.contentWindow.postMessage({ __paintTab: tab }, '*');
+      return;
+    }
+    location.hash = target + '/' + tab;
+  }
+
+  return { init, render, parse, fitFrame, expandFrame, openTab };
 })();

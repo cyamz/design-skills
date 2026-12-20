@@ -43,7 +43,14 @@ window.Atlas.search = (function () {
     input.addEventListener('focus', () => { if (input.value.trim()) show(input.value); });
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { input.value = ''; hide(); input.blur(); }
-      if (e.key === 'Enter') { const first = panel.querySelector('.sr-item'); if (first) { location.hash = first.getAttribute('href').slice(1); input.value = ''; hide(); input.blur(); } }
+      if (e.key === 'Enter') {
+        const first = panel.querySelector('.sr-item');
+        if (first) {
+          // 技能地址一律是站内锚点（有说明书的技能由路由嵌入独立页）
+          location.hash = first.getAttribute('href').slice(1);
+          input.value = ''; hide(); input.blur();
+        }
+      }
     });
     panel.addEventListener('click', (e) => { if (e.target.closest('.sr-item')) { input.value = ''; hide(); } });
     document.addEventListener('click', (e) => { if (!e.target.closest('.searchbar')) hide(); });

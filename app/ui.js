@@ -51,6 +51,9 @@ window.Atlas.ui = (function () {
       }
       const menu = e.target.closest('#menu-btn');
       if (menu) { document.getElementById('side').classList.toggle('open'); return; }
+      // 「直看实战」「概览」这类带页签的链接：交给路由切页签，不让浏览器先改地址（否则页面会先重渲染、嵌入框被重建）
+      const tabLink = e.target.closest('[data-skill-tab]');
+      if (tabLink) { e.preventDefault(); window.Atlas.router.openTab(tabLink.dataset.skillTab, tabLink.getAttribute('href')); return; }
       const side = document.getElementById('side');
       // 移动端抽屉：点了目录里的链接就收起（点的可能是当前页，hash 不变、路由不会重渲染）；展开/收起分组的按钮不算
       if (e.target.closest('.side a[href]')) side.classList.remove('open');

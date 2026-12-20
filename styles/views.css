@@ -35,6 +35,12 @@
 /* 行右侧的 GitHub 仓库跳转链接（独立锚点，不嵌进 srow-main 的大链接里）；站点发布型技能没有仓库，不渲染 */
 .srow-gh { position: absolute; top: 17px; right: 0; font-family: var(--mono); font-size: 11px; color: var(--ink-3); text-decoration: none; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
 .srow-gh:hover { color: var(--accent); border-color: currentColor; }
+/* 行右侧的 PaintSkills 独立页次要链接（独立锚点，不嵌进 srow-main 的大链接里）；
+   配色沿用 .srow-gh，GitHub 链接存在时向下错开一行 */
+.srow-paint { position: absolute; top: 17px; right: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
+.srow-paint.with-gh { top: 46px; }
+.srow-paint a { font-family: var(--mono); font-size: 11px; color: var(--ink-3); text-decoration: none; padding: 2px 8px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+.srow-paint a:hover { color: var(--accent); border-color: currentColor; }
 .srow-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .srow-top b { font-family: var(--serif); font-weight: 400; font-size: 20px; }
 .srow .lead { margin-top: 2px; font-size: 14.5px; color: var(--ink-2); }
@@ -91,6 +97,19 @@
 .pager { margin-top: var(--s-6); font-size: 14px; }
 .pager a { text-decoration: none; color: var(--ink-2); }
 .pager a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- PaintSkills 说明书（嵌入视图） ---------- */
+/* 有交互说明书的技能不整页跳走：在详情页的位置嵌入独立页。独立页按整页宽度设计，这里让它铺满主栏 */
+.paint-page { min-width: 0; }
+.paint-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-3); font-size: 13px; color: var(--ink-2); }
+.paint-note { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-right: auto; }
+.paint-note a { text-decoration: none; color: var(--ink-2); padding-bottom: 2px; border-bottom: 1px solid transparent; }
+.paint-note a:hover, .paint-note a.on { color: var(--ink); border-bottom-color: var(--accent); }
+.paint-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.paint-actions .copy { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
+.paint-actions .copy:hover { color: var(--ink); }
+.paint-host { border: 1px solid var(--line-strong); background: #fff; max-width: 100%; overflow-x: clip; }
+.paint-frame { display: block; width: 100%; height: 640px; border: 0; background: var(--paper); }
 
 /* ---------- 真实案例 ---------- */
 .ex { display: grid; gap: var(--s-5); }
@@ -171,6 +190,8 @@
   /* 窄屏：GitHub 小链接收小一点，给标题让出右侧空间 */
   .srow-main { padding-right: 76px; }
   .srow-gh { top: 14px; font-size: 10px; padding: 1px 6px; }
+  .srow-paint.with-gh { top: 42px; }
+  .srow-paint a { font-size: 10px; padding: 1px 6px; }
   /* 窄屏下长命令、长标识符允许在任意处折行，不撑宽页面 */
   .skill-page, .group-page { overflow-wrap: anywhere; }
   /* 标题旁的小标签放不下时整条换到下一行，别把「真实案例」拆成两行 */
