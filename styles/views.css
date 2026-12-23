@@ -30,6 +30,7 @@
 .skill-rows { display: grid; }
 .srow { border-bottom: 1px solid var(--line); position: relative; }
 .srow-main { display: block; padding: 14px 92px 14px 14px; text-decoration: none; border-left: 2px solid transparent; margin-left: -16px; transition: border-color var(--t-fast), background var(--t-fast); }
+.srow.has-paint .srow-main { padding-right: 142px; }
 .srow.core .srow-main { border-left-color: var(--accent); }
 .srow-main:hover { background: var(--paper-2); }
 /* 行右侧的 GitHub 仓库跳转链接（独立锚点，不嵌进 srow-main 的大链接里）；站点发布型技能没有仓库，不渲染 */
@@ -108,7 +109,7 @@
 .paint-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
 .paint-actions .copy { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink-2); text-decoration: none; }
 .paint-actions .copy:hover { color: var(--ink); }
-.paint-host { border: 1px solid var(--line-strong); background: #fff; max-width: 100%; overflow-x: clip; }
+.paint-host { border: 1px solid var(--line-strong); background: var(--paper); max-width: 100%; overflow-x: clip; }
 .paint-frame { display: block; width: 100%; height: 640px; border: 0; background: var(--paper); }
 
 /* ---------- 真实案例 ---------- */
@@ -189,6 +190,7 @@
   .s-head h1 { font-size: 34px; }
   /* 窄屏：GitHub 小链接收小一点，给标题让出右侧空间 */
   .srow-main { padding-right: 76px; }
+  .srow.has-paint .srow-main { padding-right: 118px; }
   .srow-gh { top: 14px; font-size: 10px; padding: 1px 6px; }
   .srow-paint.with-gh { top: 42px; }
   .srow-paint a { font-size: 10px; padding: 1px 6px; }

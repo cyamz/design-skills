@@ -7,8 +7,9 @@ window.Atlas.search = (function () {
 
   function haystack(s) {
     if (textCache.has(s.id)) return textCache.get(s.id);
-    const doc = s.doc ? ' ' + R.textOf(s.doc.html).slice(0, 4000) : '';
-    const h = [s.name, s.slug, s.groupTitle, (s.tags || []).join(' '), s.summary, (s.whenToUse || []).join(' '), s.guide && s.guide.lead, doc].join(' ').toLowerCase();
+    const doc = s.doc ? ' ' + R.textOf(s.doc.html).slice(0, 4000) : (s.searchText ? ' ' + s.searchText : '');
+    const paint = s.paintPage && s.paintPage.verdictHighlight ? ' ' + s.paintPage.verdictHighlight : '';
+    const h = [s.name, s.slug, s.groupTitle, (s.tags || []).join(' '), s.summary, (s.whenToUse || []).join(' '), s.guide && s.guide.lead, paint, doc].join(' ').toLowerCase();
     textCache.set(s.id, h);
     return h;
   }

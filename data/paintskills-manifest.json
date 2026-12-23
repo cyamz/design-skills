@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-20T18:06:06.888Z",
+  "generated_at": "2026-12-22T16:38:23.708Z",
   "skills": {
     "anthropics-skills-brand-guidelines": {
       "href": "skills/anthropics-skills-brand-guidelines/index.html",
@@ -10,7 +10,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "官方七色与双字体规则开箱即用，缺字体自动回退、照样可读",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "anthropics-skills-pptx": {
       "href": "skills/anthropics-skills-pptx/index.html",
@@ -20,7 +20,7 @@
       "caseCount": 1,
       "presetCount": 10,
       "verdictHighlight": "新建、改模板、读内容三条路都通，成品先过三道质检再交付",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "anthropics-skills-theme-factory": {
       "href": "skills/anthropics-skills-theme-factory/index.html",
@@ -30,7 +30,7 @@
       "caseCount": 1,
       "presetCount": 10,
       "verdictHighlight": "十套配好颜色与字体的现成主题，用户选定后统一套到整套产物",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "arnabbagxd-brand-building-skills-brand-identity": {
       "href": "skills/arnabbagxd-brand-building-skills-brand-identity/index.html",
@@ -40,7 +40,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "八个问题换一份设计师能直接开工的八节视觉识别 brief",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "arvindrk-extract-design-system-extract-design-system": {
       "href": "skills/arvindrk-extract-design-system-extract-design-system/index.html",
@@ -50,7 +50,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "一个公开网址换一套起始令牌：颜色、字体、间距、圆角、阴影",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "autonnel-autonnel-skills-landing-page-conversion-audit": {
       "href": "skills/autonnel-autonnel-skills-landing-page-conversion-audit/index.html",
@@ -60,7 +60,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "按预期收入影响排序的转化漏洞清单，每条指名元素、病灶与改法",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "designed-by-ai-skills-design-mobile-apps": {
       "href": "skills/designed-by-ai-skills-design-mobile-apps/index.html",
@@ -70,7 +70,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "用 Sleek 从一句话设计手机屏幕，再实现成 App",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "emilkowalski-skills-animate": {
       "href": "skills/emilkowalski-skills-animate/index.html",
@@ -80,7 +80,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "先过该不该动这道闸，再按顺序定参数并写出代码",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "emilkowalski-skills-apple-design": {
       "href": "skills/emilkowalski-skills-apple-design/index.html",
@@ -90,7 +90,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "按 Apple 流体界面原则，把网页做成跟手、可打断的手感",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "figma-mcp-server-guide-figma-use": {
       "href": "skills/figma-mcp-server-guide-figma-use/index.html",
@@ -100,7 +100,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "把在 Figma 里跑脚本的几十个坑提前写成可照做的规则",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "anthropics-skills-frontend-design": {
       "href": "skills/anthropics-skills-frontend-design/index.html",
@@ -110,7 +110,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "把「AI 模板味」逐条点名成黑名单，逼每个选择来自主题本身",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "heygen-com-hyperframes-hyperframes-animation": {
       "href": "skills/heygen-com-hyperframes-hyperframes-animation/index.html",
@@ -120,7 +120,7 @@
       "caseCount": 2,
       "presetCount": 22,
       "verdictHighlight": "48 条原子动效规则加 22 个镜头蓝图，挑几条拼成可逐帧定位的动效",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "leonxlnx-taste-skill-high-end-visual-design": {
       "href": "skills/leonxlnx-taste-skill-high-end-visual-design/index.html",
@@ -130,7 +130,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "五类廉价默认逐条封死，按固定工序产出一眼很贵的页面",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "jimliu-baoyu-skills-baoyu-cover-image": {
       "href": "skills/jimliu-baoyu-skills-baoyu-cover-image/index.html",
@@ -140,7 +140,7 @@
       "caseCount": 1,
       "presetCount": 37,
       "verdictHighlight": "六个维度各取一值，把文章内容写成可复现的出图提示词",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "leonxlnx-taste-skill-design-taste-frontend": {
       "href": "skills/leonxlnx-taste-skill-design-taste-frontend/index.html",
@@ -150,7 +150,7 @@
       "caseCount": 1,
       "presetCount": 64,
       "verdictHighlight": "九条家规加真实浏览器门禁，建出不像模板的公司官网",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "mattpocock-skills-design-an-interface": {
       "href": "skills/mattpocock-skills-design-an-interface/index.html",
@@ -160,7 +160,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "强制三份以上截然不同的方案再对比，专治第一个想法定终身",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "mattpocock-skills-prototype": {
       "href": "skills/mattpocock-skills-prototype/index.html",
@@ -170,7 +170,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "把纸面争论换成可以点、可以看的一次性原型，答案留下原型扔掉",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "nextlevelbuilder-ui-ux-pro-max-skill-ui-ux-pro-max": {
       "href": "skills/nextlevelbuilder-ui-ux-pro-max-skill-ui-ux-pro-max/index.html",
@@ -180,7 +180,7 @@
       "caseCount": 1,
       "presetCount": 60,
       "verdictHighlight": "一套本地检索，把风格、配色、字体与界面规则的取舍一次给齐",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "nexu-io-open-design-poster-hero": {
       "href": "skills/nexu-io-open-design-poster-hero/index.html",
@@ -190,7 +190,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "版式七个位置全定死，AI 只管填真实内容，海报不跑版",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "owl-listener-designer-skills-illustration-style": {
       "href": "skills/owl-listener-designer-skills-illustration-style/index.html",
@@ -200,7 +200,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "五组对立项加逐条应用规则，插画多次委托不走样",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "pbakaus-impeccable-colorize": {
       "href": "skills/pbakaus-impeccable-colorize/index.html",
@@ -210,7 +210,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "先审计用色机会再定策略，对比度按计算值核对",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "pbakaus-impeccable-critique": {
       "href": "skills/pbakaus-impeccable-critique/index.html",
@@ -220,7 +220,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "两份互不见面的评估，合成一份带分数的评审报告",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "pbakaus-impeccable-impeccable": {
       "href": "skills/pbakaus-impeccable-impeccable/index.html",
@@ -230,7 +230,7 @@
       "caseCount": 1,
       "presetCount": 26,
       "verdictHighlight": "二十余个子命令接成一条链：定方向、构建、评审到文档收尾",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "pbakaus-impeccable-typeset": {
       "href": "skills/pbakaus-impeccable-typeset/index.html",
@@ -240,7 +240,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "先两份隔离评估再定字阶，改完逐项拿证据验证",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "shadcn-ui-ui-shadcn": {
       "href": "skills/shadcn-ui-ui-shadcn/index.html",
@@ -250,7 +250,7 @@
       "caseCount": 1,
       "presetCount": 10,
       "verdictHighlight": "先摸清项目再用命令行装组件，几十条硬规则把界面写法管到位",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "uizze-sh-ios-design": {
       "href": "skills/uizze-sh-ios-design/index.html",
@@ -260,7 +260,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "为 iPhone 界面定导航、层级与自适应布局，并在模拟器或真机上逐个状态核对",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "uizze-sh-ui-taste": {
       "href": "skills/uizze-sh-ui-taste/index.html",
@@ -270,7 +270,7 @@
       "caseCount": 1,
       "presetCount": 18,
       "verdictHighlight": "按请求分派到七本操作手册，先出图再一比一实现并留下验证回执",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "uizze-uizze-uizze-ui": {
       "href": "skills/uizze-uizze-uizze-ui/index.html",
@@ -280,7 +280,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "先出一张目标图当视觉规格，再一比一实现、渲染比对收尾",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "uxpilot-ai-frontend-design-skill-ui-design": {
       "href": "skills/uxpilot-ai-frontend-design-skill-ui-design/index.html",
@@ -290,7 +290,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "设计先上画布给你看，看过稿了再把屏幕落进你自己的代码",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     },
     "vercel-labs-agent-skills-web-design-guidelines": {
       "href": "skills/vercel-labs-agent-skills-web-design-guidelines/index.html",
@@ -300,7 +300,7 @@
       "caseCount": 1,
       "presetCount": 0,
       "verdictHighlight": "一次审查过一百多条界面合规规则，问题直接给到文件与行号",
-      "updatedAt": "2026-12-20"
+      "updatedAt": "2026-12-22"
     }
   }
 }

@@ -30,19 +30,30 @@ function findImage(id, n) {
   return '';
 }
 
-/** 技能附加内容：SKILL.md 原文（文档缓存）、中文导读、真实案例 */
-function attachments(id, tier) {
+function textExcerpt(html, limit = 2000) {
+  return String(html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim().slice(0, limit);
+}
+
+/** 技能附加内容：SKILL.md 原文（文档缓存）、中文导读、真实案例。
+ *  已接入 PaintSkills 独立页（hasPaint）的技能由嵌入页渲染原文与案例，不再把大段 doc.html / example.html 重复塞进 data/skills.js，
+ *  仅保留轻量搜索摘录（searchText）和案例元信息（供分组行徽标与 stats 统计使用）。 */
+function attachments(id, tier, hasPaint = false) {
   const out = {};
   if (tier === 'core' || tier === 'recommended') {
     const d = readOpt(join(docsDir, `${id}.json`));
     if (d && d.ok) {
-      out.doc = {
-        title: d.title || '',
-        description: d.description || '',
-        // 去掉正文开头的 h1，页面头部已经显示名称
-        html: (d.html || '').replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '').trim(),
-        fetchedAt: d.fetchedAt
-      };
+      const cleanHtml = (d.html || '').replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>/, '').trim();
+      if (hasPaint) {
+        out.searchText = textExcerpt(cleanHtml, 2000);
+      } else {
+        out.doc = {
+          title: d.title || '',
+          description: d.description || '',
+          // 去掉正文开头的 h1，页面头部已经显示名称
+          html: cleanHtml,
+          fetchedAt: d.fetchedAt
+        };
+      }
     } else if (d && d.missing) {
       // skills.sh 上没有这个技能的正文：带上页面自己给的原因与原话，详情页如实转述
       out.docMissing = { status: d.status, text: d.missing };
@@ -55,7 +66,7 @@ function attachments(id, tier) {
     if (m && m.medium) {
       const ex = { medium: m.medium, brief: m.brief || '', basis: m.basis || [], notes: m.notes || '', limits: m.limits || '', prompt: m.prompt || '', prompts: m.prompts || [], files: [] };
       // html 类：页面就是案例本体；image 类：页面是执行说明页（选型、请求、执行记录），排在图片之后
-      if (existsSync(join(exDir, `${id}.html`))) ex.html = readFileSync(join(exDir, `${id}.html`), 'utf8');
+      if (!hasPaint && existsSync(join(exDir, `${id}.html`))) ex.html = readFileSync(join(exDir, `${id}.html`), 'utf8');
       if (m.medium === 'image') {
         // 逐张对应 prompts；找不到图片的位置留空串，页面显示「待生成」
         const count = Math.max(1, ex.prompts.length);
@@ -157,7 +168,7 @@ for (const f of files) {
       forks: s.forks || [],
       install,
       source: f,
-      ...attachments(id, s.tier)
+      ...attachments(id, s.tier, Boolean(paintSkills[id]))
     };
     // 已做成 PaintSkills 独立页的技能：带上跳转信息，前端据此把链接换成真实页面
     if (paintSkills[id]) {
@@ -167,7 +178,8 @@ for (const f of files) {
         templatesHref: p.templatesHref || null,
         archetype: p.archetype || null,
         caseCount: p.caseCount || 0,
-        presetCount: p.presetCount || 0
+        presetCount: p.presetCount || 0,
+        verdictHighlight: p.verdictHighlight || ''
       };
     }
     skills.push(item);
@@ -216,6 +228,6 @@ console.log(`技能 ${out.stats.total} 个：核心 ${counts.core} / 推荐 ${co
 const paintCore = skills.filter((s) => s.tier === 'core' && s.paintPage).length;
 console.log(`已接入 PaintSkills 独立页：${paintCore} / ${counts.core} 核心`);
 // 没有原文的核心/推荐技能：说明原因，构建输出里看得见
-const noDoc = skills.filter((s) => s.tier !== 'longtail' && !s.doc);
-console.log(`SKILL.md 原文：${skills.filter((s) => s.doc).length} 个${noDoc.length ? `（另有 ${noDoc.length} 个在 skills.sh 上没有正文：${noDoc.map((s) => `${s.id}（${s.docMissing ? s.docMissing.status : '未抓到'}）`).join('、')}）` : ''}；中文导读：${skills.filter((s) => s.guide).length} 个；真实案例：${withExample}/${coreSkills.length}`);
+const noDoc = skills.filter((s) => s.tier !== 'longtail' && !s.doc && !s.searchText);
+console.log(`SKILL.md 原文：${skills.filter((s) => s.doc || s.searchText).length} 个${noDoc.length ? `（另有 ${noDoc.length} 个在 skills.sh 上没有正文：${noDoc.map((s) => `${s.id}（${s.docMissing ? s.docMissing.status : '未抓到'}）`).join('、')}）` : ''}；中文导读：${skills.filter((s) => s.guide).length} 个；真实案例：${withExample}/${coreSkills.length}`);
 if (missing.length) console.log(`尚无案例的核心技能：${missing.join(', ')}`);

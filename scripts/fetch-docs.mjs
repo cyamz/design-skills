@@ -112,13 +112,15 @@ function extractReadme(html) {
   return { preview: resolveHtml(preview.value, chunks), rest: rest ? resolveHtml(rest.value, chunks) : '' };
 }
 
-/** 清洗正文：去脚本/样式/事件，图片改为占位，相对链接指回技能页 */
+/** 清洗正文：去脚本/样式/嵌入/危险标签与全部内联事件，图片改为占位，相对链接指回技能页 */
 function sanitize(html, baseUrl) {
   let out = html
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
     .replace(/<iframe[\s\S]*?<\/iframe>/gi, '')
-    .replace(/\son\w+="[^"]*"/g, '');
+    .replace(/<(?:object|embed|svg)[\s\S]*?<\/(?:object|embed|svg)>/gi, '')
+    .replace(/<(?:object|embed)\b[^>]*\/?>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
   out = out.replace(/<img\b[^>]*alt="([^"]*)"[^>]*>/gi, (_, alt) => `<span class="doc-img">[图${alt ? '：' + alt : ''}]</span>`)
     .replace(/<img\b[^>]*>/gi, '<span class="doc-img">[图]</span>');
   out = out.replace(/<a\b([^>]*?)href="(?!https?:|mailto:|#)([^"]*)"([^>]*)>/gi, (_, a, href, b) => `<a${a}href="${baseUrl}"${b} data-was="${href}">`);

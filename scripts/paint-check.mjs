@@ -88,21 +88,22 @@ try {
   );
   await b.shot(join(SHOTS, 'paint-embedded-overview.png'));
 
-  // ---- 3 嵌入的说明书：自己的顶栏收起、页签保留；嵌入框高度随页签变化
+  // ---- 3 嵌入的说明书：原生 #embed 隐藏品牌与返回首页、保留术语表与主题切换；嵌入框高度随页签变化
   await b.sleep(1200);
-  const inner = await b.ev(`(() => { const d = ${frame}.contentDocument; const ht = d.querySelector('.header-top'); return { css: Boolean(d.getElementById('atlas-embed-css')), headerTop: ht ? getComputedStyle(ht).display : null, tabs: d.querySelectorAll('.main-tab:not([hidden])').length }; })()`);
+  const inner = await b.ev(`(() => { const d = ${frame}.contentDocument; const brand = d.querySelector('.header-top .brand'); const home = d.querySelector('#homeBtn'); const themes = d.querySelector('.theme-switcher'); return { embed: d.documentElement.classList.contains('is-embed'), brand: brand ? getComputedStyle(brand).display : null, home: home ? getComputedStyle(home).display : null, themes: themes ? getComputedStyle(themes).display : null, tabs: d.querySelectorAll('.main-tab:not([hidden])').length }; })()`);
   const h1 = await b.ev(`Math.round(${frame}.getBoundingClientRect().height)`);
   await b.ev(`${frame}.contentDocument.querySelector('[data-tab="tab-case"]').click()`);
   await b.sleep(2500);
   const h2 = await b.ev(`Math.round(${frame}.getBoundingClientRect().height)`);
+  const hashCase = await b.ev('location.hash');
   await b.ev(`${frame}.contentDocument.querySelector('[data-tab="tab-overview"]').click()`);
   await b.sleep(2000);
   const h3 = await b.ev(`Math.round(${frame}.getBoundingClientRect().height)`);
   report(
     3,
-    '说明书自己的顶栏收起、页签保留；嵌入框高度随内容变化',
-    inner.css && inner.headerTop === 'none' && inner.tabs >= 5 && h1 > 400 && h2 > 400 && h1 !== h2 && h1 === h3,
-    `顶栏=${inner.headerTop}，页签=${inner.tabs}，高度 概览=${h1} 实战=${h2} 回概览=${h3}`
+    '说明书原生 #embed：隐藏品牌与返回键、保留主题切换与页签；高度自适应且同步父地址',
+    inner.embed && inner.brand === 'none' && inner.home === 'none' && inner.themes !== 'none' && inner.tabs >= 5 && h1 > 400 && h2 > 400 && h1 !== h2 && h1 === h3 && hashCase === `#taste/${HEVD}/case`,
+    `embed=${inner.embed}，品牌=${inner.brand}，返回=${inner.home}，主题=${inner.themes}，页签=${inner.tabs}，实战同步地址=${hashCase}，高度 概览=${h1} 实战=${h2} 回概览=${h3}`
   );
 
   // ---- 4 分组页 taste 的技能行有「交互说明书」与「直看实战 →」；点它站内切到实战页签
@@ -131,12 +132,12 @@ try {
   );
   await b.shot(join(SHOTS, 'paint-embedded-case.png'));
 
-  // ---- 5 面包屑上的页签链接（「概览」）切回概览，不重载页面
-  await b.ev(`document.querySelector('[data-skill-tab="overview"]').click()`);
+  // ---- 5 在嵌入说明书内点击「一眼看懂」页签：切回概览并同步父地址（不重载页面）
+  await b.ev(`${frame}.contentDocument.querySelector('[data-tab="tab-overview"]').click()`);
   await b.sleep(900);
   const ovTab = await b.ev(embeddedTab('overview'));
   const hash5 = await b.ev('location.hash');
-  report(5, '面包屑上的「概览」切回概览页签', ovTab === 'true' && hash5 === `#taste/${HEVD}/overview`, `概览选中=${ovTab}，地址=${hash5}`);
+  report(5, '嵌入说明书内切换页签同步更新父地址', ovTab === 'true' && hash5 === `#taste/${HEVD}/overview`, `概览选中=${ovTab}，地址=${hash5}`);
 
   // ---- 6 搜索 frontend-design 回车：留在站内并嵌入它的说明书
   await b.open(join(SITE, 'index.html'));

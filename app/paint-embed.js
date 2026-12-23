@@ -9,6 +9,8 @@
   window.__atlasEmbedBridge = true;
 
   var last = -1;
+  var raf = 0;
+  var timer = 0;
   function contentHeight() {
     var b = document.body;
     var n = 0;
@@ -24,22 +26,26 @@
     return Math.ceil(n);
   }
   function report() {
+    raf = 0;
     var n = contentHeight();
     if (n !== last) { last = n; parent.postMessage({ __paintHeight: n }, '*'); }
   }
   function schedule() {
-    requestAnimationFrame(report);
-    setTimeout(report, 80);
-    setTimeout(report, 400);
-    setTimeout(report, 1500);
+    if (!raf) raf = requestAnimationFrame(report);
+    clearTimeout(timer);
+    timer = setTimeout(report, 260);
   }
 
   window.addEventListener('resize', schedule);
   window.addEventListener('load', schedule);
-  // 页面里的页签切换、展开折叠、搜索过滤都会改变高度
-  if (document.body && 'MutationObserver' in window) {
-    new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, attributes: true });
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(schedule);
+    ['.app-header', '.workspace', '.page-foot'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (el) ro.observe(el);
+    });
   }
+  document.addEventListener('toggle', schedule, true);
   window.addEventListener('message', function (e) {
     var d = e.data;
     if (!d) return;

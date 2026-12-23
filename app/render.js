@@ -141,7 +141,7 @@ window.Atlas.render = (function () {
     const noDocRec = [...byId.values()].filter((s) => s.tier === 'recommended' && !s.doc).length;
     return `<div class="section-head"><h2 id="about-title">关于这份数据</h2></div>
       <div class="prose">
-        <p>条目来自 2026 年 12 月 8 日对 skills.sh 的 18 组关键词检索（design、logo、poster、brand、figma、ui ux、mobile app、typography、color、slides、floor plan、illustration、design system、motion、landing page、wireframe、critique、image generation、interior），去掉了与视觉设计无关的条目，并把同名 fork 折叠到原仓库下。「安装量」是 skills.sh 的生态累计数，反映流行度，不等于质量。</p>
+        <p>条目来自 2026 年 12 月 8 日对 skills.sh 的 19 组关键词检索（design、logo、poster、brand、figma、ui ux、mobile app、typography、color、slides、floor plan、illustration、design system、motion、landing page、wireframe、critique、image generation、interior），去掉了与视觉设计无关的条目，并把同名 fork 折叠到原仓库下。「安装量」是 skills.sh 的生态累计数，反映流行度，不等于质量。</p>
         <p>核心技能的「真实案例」是把该技能的 SKILL.md 当作操作手册、对一条具体需求真实执行后的产出，执行环境与偏差在每个案例下注明；推荐技能展示 SKILL.md 原文要点，未实跑${noDocRec ? `（其中 ${noDocRec} 个在 skills.sh 上已经没有原文，详情页只有摘要并注明原因）` : ''}；中文导读与分组说明为本页撰写。</p>
         <h3>Figma 相关的三条路线</h3>
         <div class="sources">
@@ -166,9 +166,9 @@ window.Atlas.render = (function () {
       const paintLinks = [];
       if (paint) {
         if (paint.caseCount > 0) paintLinks.push(`<a href="${skillHref(s)}" data-skill-tab="case">直看实战 →</a>`);
-        if (paint.templatesHref) paintLinks.push(`<a href="${skillHref(s)}" data-skill-tab="presets">模板图鉴 (${paint.presetCount}) →</a>`);
+        if (paint.presetCount > 0) paintLinks.push(`<a href="${skillHref(s)}" data-skill-tab="presets">模板图鉴 (${paint.presetCount}) →</a>`);
       }
-      return `<li class="srow ${s.tier}" id="${s.id}">
+      return `<li class="srow ${s.tier}${paintLinks.length ? ' has-paint' : ''}" id="${s.id}">
         ${s.gh ? `<a class="srow-gh" href="${esc(s.gh)}" target="_blank" rel="noopener" title="在 GitHub 打开 ${esc(s.owner)} 仓库">GitHub ↗</a>` : ''}
         <a class="srow-main" href="${skillHref(s)}" data-skill="${esc(s.id)}">
           <div class="srow-top"><b>${esc(s.name)}</b><span class="installs">${esc(s.installsText)}</span><span class="badge tier-${s.tier}">${TIER[s.tier]}</span>${paint ? `<span class="badge" title="有 PaintSkills 独立交互说明书">交互说明书</span>` : ''}${(s.labels || []).map((l) => `<span class="badge label">${esc(l)}</span>`).join('')}</div>
@@ -201,10 +201,11 @@ window.Atlas.render = (function () {
      侧栏、搜索、地址都留在站内。独立页自己的「返回」按钮由路由改成回分组页。 */
   function paintShell(s, tab) {
     const g = groupById.get(s.group);
+    const standaloneHref = s.paintPage.href + (tab ? '#tab=' + encodeURIComponent(tab) : '');
     return `<article class="paint-page" style="--accent:${esc(g.accent)}" data-paint-skill="${esc(s.id)}">
       <nav class="crumb" aria-label="位置"><a href="#">首页</a><span>/</span><a href="#${g.id}">${esc(g.title)}</a><span>/</span><span>${esc(s.name)}</span></nav>
       <div class="paint-tools">
-        <span class="paint-note">交互说明书 · <a href="${skillHref(s)}" data-skill-tab="overview">概览</a><a href="${skillHref(s)}" data-skill-tab="flow">怎么运转</a><a href="${skillHref(s)}" data-skill-tab="rules">规则清单</a>${s.paintPage.caseCount > 0 ? `<a href="${skillHref(s)}" data-skill-tab="case">实战</a>` : ''}${s.paintPage.templatesHref ? `<a href="${skillHref(s)}" data-skill-tab="presets">模板图鉴</a>` : ''}</span>
+        <span class="paint-note">交互说明书 · <a href="${esc(standaloneHref)}" target="_blank" rel="noopener">独立页面打开 ↗</a>${s.paintPage.templatesHref ? `<a href="${esc(s.paintPage.templatesHref)}" target="_blank" rel="noopener">独立模板页 (${s.paintPage.presetCount}) ↗</a>` : ''}</span>
         <span class="paint-actions"><a href="${esc(s.url)}" target="_blank" rel="noopener">skills.sh 页面 ↗</a>${s.gh ? ` <a href="${esc(s.gh)}" target="_blank" rel="noopener">GitHub 仓库 ↗</a>` : ''}<button class="copy" data-copy="${esc(s.install)}">${copyIcon}复制安装命令</button></span>
       </div>
       <div class="paint-host" data-paint-host></div>
@@ -279,7 +280,7 @@ window.Atlas.render = (function () {
   // 案例附带的 HTML 页面，以 iframe（srcdoc）嵌入
   function frameBlock(s, ex) {
     return `<div class="ex-tools"><button class="copy" data-ex-open="${s.id}">新窗口打开</button><button class="copy" data-ex-code="${s.id}">查看代码</button>${ex.files.map((f) => `<a class="copy" href="${esc(f.href)}" download>${esc(f.label)} 下载</a>`).join('')}</div>
-      <div class="ex-media"><iframe class="ex-frame" data-ex="${s.id}" title="${esc(s.name)} 真实案例"></iframe></div>
+      <div class="ex-media"><iframe class="ex-frame" data-ex="${s.id}" sandbox="allow-scripts allow-same-origin allow-popups allow-downloads" title="${esc(s.name)} 真实案例"></iframe></div>
       <div class="ex-more" data-ex-more="${s.id}" hidden><p class="ex-more-clip">案例页较长，这里先显示前面一部分。</p><p class="ex-more-locked">这个案例的版式会跟随窗口高度，页内只显示前面一部分。</p><button class="copy" data-ex-expand="${s.id}">在页内展开全部</button><button class="copy" data-ex-open="${s.id}">新窗口打开</button></div>
       <pre class="ex-code" data-ex-src="${s.id}" hidden>${esc(ex.html || '')}</pre>`;
   }

@@ -136,13 +136,16 @@ window.Atlas.router = (function () {
   }
 
   /* ---------- PaintSkills 说明书：把独立页嵌入到详情页的位置 ---------- */
-  // 嵌入框里跑的是编译好的独立页。它默认按「单独打开」设计：整页宽度、带自己的顶栏和「返回首页」。
-  // 嵌入时在地址后面加 #embed（同源），由独立页里的脚本据此收起自己的顶栏、把高度回报给站点。
+  // 嵌入框里跑的是编译好的独立页。地址带 #embed[&tab=<页签>][&scheme=dark]：
+  // 新版 PaintSkills 原生识别 #embed，自行收起品牌/返回按钮（保留术语表与四主题切换），
+  // 并通过 postMessage 回报内容高度与页签变化——http:// 与真实双击 file:// 都原生可用。
   const PAINT_TABS = ['overview', 'flow', 'rules', 'presets', 'case', 'disclosure'];
+  const darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-  /** 嵌入地址：独立页地址 + #embed，可再带 &tab=<页签> */
+  /** 嵌入地址：独立页地址 + #embed，可带 &tab=<页签> 与 &scheme=dark */
   function paintSrc(r, s) {
-    return s.paintPage.href + '#embed' + (r.tab ? '&tab=' + encodeURIComponent(r.tab) : '');
+    const dark = Boolean(darkMql && darkMql.matches);
+    return s.paintPage.href + '#embed' + (r.tab ? '&tab=' + encodeURIComponent(r.tab) : '') + (dark ? '&scheme=dark' : '');
   }
 
   function mountPaint(r) {
@@ -151,29 +154,26 @@ window.Atlas.router = (function () {
     const s = R.byId.get(r.sid);
     if (!host || !s || !s.paintPage) return;
     host.innerHTML = '<iframe class="paint-frame" data-paint="' + R.esc(s.id) + '" src="' + R.esc(paintSrc(r, s)) + '" title="' + R.esc(s.name) + ' 交互说明书"></iframe>';
-    // 独立页是同源页面：加载后由站点这边调整它的呈现（收起它自己的顶栏），不改动编译出来的页面本身
     const f = host.querySelector('iframe');
     f.addEventListener('load', () => fitPaint(f, r.tab));
   }
 
-  /** 独立页加载后：在它里面注入嵌入样式与回报脚本（同源才能做），不改动编译出来的页面本身 */
+  /** 兼容兜底：新版独立页自带 #embed 协议（html.is-embed）；只有遇到未重编的旧页且同源可读时才注入旧桥接脚本 */
   function fitPaint(f, tab) {
+    try { f.contentWindow.postMessage({ __paintAsk: true }, '*'); } catch (e) { /* ignore */ }
     let doc;
     try { doc = f.contentDocument; } catch (e) { return; }
-    if (!doc || !doc.body) return;
+    if (!doc || !doc.body || doc.documentElement.classList.contains('is-embed')) return;
     if (!doc.getElementById('atlas-embed-css')) {
       const css = doc.createElement('style');
       css.id = 'atlas-embed-css';
-      // 留白比独立页默认的 20px 略收（主栏宽度有限），但不能贴边：内容区自身的左右留白就是页面唯一的边距
       css.textContent = '.app-header{position:static}.header-top{display:none}.workspace{max-width:none;padding:14px 18px 28px}body{min-height:0}';
       doc.head.appendChild(css);
-      // 回报脚本：用 <script src> 引站点自己的 app/paint-embed.js（同源；fetch 在 file:// 下会被拦，script 标签两种打开方式都可用）
       const run = doc.createElement('script');
       run.src = new URL('app/paint-embed.js', document.baseURI).href;
-      run.onerror = () => { /* 脚本没加载上时嵌入框保持默认高度，页面仍可用 */ };
+      run.onerror = () => {};
       doc.body.appendChild(run);
     }
-    // 地址里带页签时（如 #taste/<id>/case）：页面渲染完再切过去，等它自己的初始化跑完
     if (tab) setTimeout(() => f.contentWindow.postMessage({ __paintTab: tab }, '*'), 300);
   }
 
@@ -216,12 +216,31 @@ window.Atlas.router = (function () {
 
   function init() {
     window.addEventListener('hashchange', render);
-    // 说明书页（嵌入的独立页）回报自己的内容高度：让嵌入框跟着长，页面只有一条滚动条
+    // 说明书页（嵌入的独立页）回报内容高度与页签变化：高度自适应，地址栏同步当前页签
     window.addEventListener('message', (e) => {
-      if (!e.data || e.data.__paintHeight == null) return;
+      if (!e.data || typeof e.data !== 'object') return;
       const f = document.querySelector('iframe[data-paint]');
-      if (f && f.contentWindow === e.source) f.style.height = Math.max(480, Math.ceil(e.data.__paintHeight)) + 'px';
+      if (!f || f.contentWindow !== e.source) return;
+      if (e.data.__paintHeight != null) {
+        f.style.height = Math.max(480, Math.ceil(e.data.__paintHeight)) + 'px';
+      }
+      if (typeof e.data.__paintTabChanged === 'string' && PAINT_TABS.includes(e.data.__paintTabChanged)) {
+        const r = parse();
+        if (r.view === 'paint') {
+          const nextHash = '#' + r.gid + '/' + r.sid + '/' + e.data.__paintTabChanged;
+          if (location.hash !== nextHash) history.replaceState(null, '', nextHash);
+          const openLink = document.querySelector('.paint-note a[target="_blank"]');
+          const s = window.Atlas.render.byId.get(r.sid);
+          if (openLink && s && s.paintPage) openLink.href = s.paintPage.href + '#tab=' + encodeURIComponent(e.data.__paintTabChanged);
+        }
+      }
     });
+    if (darkMql && darkMql.addEventListener) {
+      darkMql.addEventListener('change', (ev) => {
+        const f = document.querySelector('iframe[data-paint]');
+        if (f && f.contentWindow) f.contentWindow.postMessage({ __paintScheme: ev.matches ? 'dark' : 'light' }, '*');
+      });
+    }
     window.addEventListener('message', (e) => {
       if (!e.data || !e.data.__exHeight) return;
       const f = [...document.querySelectorAll('iframe[data-ex]')].find((x) => x.contentWindow === e.source);
